@@ -1,0 +1,8 @@
+{
+  "about": "Rarest Finds clips: rendered and queued in Buffer. One clip a day, posted the day after its Daily (spoiler rule).",
+  "clips": [
+    {"day": 1, "card": "bigger-than-texas", "file": "clips/rf-001-bigger-than-texas.mp4", "post": "2026-12-03"},
+    {"day": 2, "card": "drives-on-left", "file": "clips/rf-002-drives-on-left.mp4", "post": "2026-12-04"},
+    {"day": 3, "card": "borders-russia", "file": "clips/rf-003-borders-russia.mp4", "post": "2026-12-05"}
+  ]
+}
