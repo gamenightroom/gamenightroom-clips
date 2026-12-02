@@ -217,19 +217,22 @@ const SEARCH = (() => {
   const z = clamp(zFit, zHome * 1.3, zHome * 2.4);
   return { z, f: [(bx0 + bx1) / 2, (by0 + by1) / 2], s: [(VIEW.x0 + VIEW.x1) / 2, (VIEW.y0 + VIEW.y1) / 2] };
 })();
-const REVEAL = (() => { // the whole view again, nudged so the pick sits above the floor and below the prompt
+let REVEAL_ = null;
+function getReveal() { // the whole view again, nudged so the pick sits above the floor and below the prompt
+  if (REVEAL_) return REVEAL_;
   const last = pin[pin.length - 1], py = HOME.s[1] + (projection([last.lon, last.lat])[1] - HOME.f[1]) * HOME.z;
-  const lo = STYLE === 'B' ? 560 : HEAD + 280, hi = STYLE === 'B' ? 1300 : FLOOR_Y - 160;
+  const twoLines = STYLE !== 'B' && promptFit(createCanvas(8, 8).getContext('2d')).lines.length > 1;
+  const lo = STYLE === 'B' ? 560 : HEAD + (twoLines ? 370 : 290), hi = STYLE === 'B' ? 1300 : FLOOR_Y - 160;
   const shift = py > hi ? hi - py : py < lo ? lo - py : 0;
-  return { z: HOME.z, f: HOME.f, s: [HOME.s[0], HOME.s[1] + shift] };
-})();
+  return (REVEAL_ = { z: HOME.z, f: HOME.f, s: [HOME.s[0], HOME.s[1] + shift] });
+}
 const cam = (a) => ({ z: a.z, fx: a.f[0], fy: a.f[1], sx: a.s[0], sy: a.s[1] });
 function mix(a, b, k) {
   return { z: a.z * Math.pow(b.z / a.z, k), fx: lerp(a.fx, b.fx, k), fy: lerp(a.fy, b.fy, k), sx: lerp(a.sx, b.sx, k), sy: lerp(a.sy, b.sy, k) };
 }
 function camAt(t) {
   const kin = prog(t, T.zin, 1.0, easeInOut), kout = prog(t, T.zoomOut, 0.7, easeInOut);
-  return mix(mix(cam(HOME), cam(SEARCH), kin), cam(REVEAL), kout);
+  return mix(mix(cam(HOME), cam(SEARCH), kin), cam(getReveal()), kout);
 }
 const toScreen = ([x, y], c) => [c.sx + (x - c.fx) * c.z, c.sy + (y - c.fy) * c.z];
 
@@ -242,6 +245,17 @@ function hoverAt(p) {
 const LABEL = Object.fromEntries(card.answers.map((a) => [a.map, a.name]));
 const SHORT = { 'United States of America': 'USA', 'Dem. Rep. Congo': 'DR Congo', 'Bosnia and Herz.': 'Bosnia' };
 const labelFor = (name) => (LABEL[name] || SHORT[name] || name || '').toUpperCase();
+Object.assign(SHORT, { 'São Tomé and Principe': 'São Tomé', 'Central African Rep.': 'CAR', 'St. Vin. and Gren.': 'St Vincent',
+  'Antigua and Barb.': 'Antigua', 'Trinidad and Tobago': 'Trinidad', 'S. Geo. and the Is.': 'South Georgia', 'Solomon Is.': 'Solomon Islands' });
+const tagLabel = (name) => { const l = labelFor(name); return l.length > 15 && SHORT[name] ? SHORT[name].toUpperCase() : l; };
+function measureSpaced(ctx, text, fam, size, em) {
+  setFont(ctx, fam, size); const chars = [...text];
+  return chars.reduce((a, c) => a + ctx.measureText(c).width, 0) + size * em * (chars.length - 1);
+}
+function fitSize(ctx, text, fam, size, em, maxW, min = 18) {
+  while (size > min && measureSpaced(ctx, text, fam, size, em) > maxW) size -= 1;
+  return size;
+}
 
 // ---------------------------------------------------------------- grain, drawn once
 const grain = createCanvas(W, H);
@@ -335,10 +349,13 @@ function drawPin(ctx, t, c) {
   const name = t < T.reveal ? hoverAt(p) : pickName;
   if (!name) return;
   const a = prog(t, T.land + 0.15, 0.25);
-  const locked = t >= T.lock, label = labelFor(name);
-  setFont(ctx, 'Jost', 32);
-  const tw = ctx.measureText(label).width + 32 * 0.08 * label.length;
-  const w = tw + 78, h = 62, flip = x + 48 + w > W - 18, tx = flip ? x - 48 - w : x + 48, ty = gy - h / 2;
+  const locked = t >= T.lock, label = tagLabel(name);
+  const roomR = W - 18 - (x + 48), roomL = x - 48 - 18;
+  let fs = 32, tw = measureSpaced(ctx, label, 'Jost', fs, 0.08);
+  const flip = tw + 78 > roomR && roomL > roomR;
+  while (fs > 20 && tw + 78 > (flip ? roomL : roomR)) { fs -= 1; tw = measureSpaced(ctx, label, 'Jost', fs, 0.08); }
+  const w = tw + 78, h = 62;
+  const tx = clamp(flip ? x - 48 - w : x + 48, 18, W - 18 - w), ty = gy - h / 2;
   ctx.save(); ctx.globalAlpha = a;
   ctx.strokeStyle = NAVY; ctx.lineWidth = 2.6; ctx.beginPath();
   if (flip) { ctx.moveTo(x - 24, gy); ctx.lineTo(tx + w - 6, gy); } else { ctx.moveTo(x + 24, gy); ctx.lineTo(tx + 6, gy); }
@@ -349,7 +366,7 @@ function drawPin(ctx, t, c) {
   ctx.fillStyle = fill; rr(ctx, tx, ty, w, h, 10); ctx.fill();
   ctx.strokeStyle = NAVY; ctx.lineWidth = 2.8; rr(ctx, tx, ty, w, h, 10); ctx.stroke();
   ctx.fillStyle = OCEAN; ctx.beginPath(); ctx.arc(flip ? tx + w - 23 : tx + 23, gy, 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  spaced(ctx, label, flip ? tx + 30 : tx + 46, gy + 12, 'Jost', 32, ink, 0.08, 'left');
+  spaced(ctx, label, flip ? tx + 30 : tx + 46, gy + fs * 0.37, 'Jost', fs, ink, 0.08, 'left');
   ctx.restore();
 }
 
@@ -400,6 +417,17 @@ function legendAndCards(ctx, t, top, alpha) { // the tier legend and the loot ca
   ctx.globalAlpha = 1;
 }
 
+let _pf = null;
+function promptFit(ctx) { // the prompt at 86 px on one line, else two lines at up to 76 px
+  if (_pf) return _pf;
+  if (measureSpaced(ctx, card.prompt, 'Fig900', 86, 0) <= 980) return (_pf = { lines: [card.prompt], size: 86 });
+  for (let size = 76; size >= 52; size -= 2) {
+    setFont(ctx, 'Fig900', size);
+    const lines = wrap(ctx, card.prompt, 980);
+    if (lines.length <= 2) return (_pf = { lines, size });
+  }
+  setFont(ctx, 'Fig900', 52); return (_pf = { lines: wrap(ctx, card.prompt, 980), size: 52 });
+}
 // ---------------------------------------------------------------- A and C: the game screen (header, prompt on the map, floor)
 function gameScreen(ctx, t) {
   const ui = prog(t, T.ui, 0.35, easeOut);
@@ -408,8 +436,9 @@ function gameScreen(ctx, t) {
   if (pp > 0) {
     ctx.save(); ctx.globalAlpha = Math.min(1, pp * 1.4);
     ctx.translate(W / 2, HEAD + 150); ctx.scale(0.9 + 0.1 * pp, 0.9 + 0.1 * pp); ctx.translate(-W / 2, -(HEAD + 150));
-    outlined(ctx, card.eyebrow.toUpperCase(), W / 2, HEAD + 92, 'Fig900', 30, RED, 0.14, 10);
-    outlined(ctx, card.prompt, W / 2, HEAD + 186, 'Fig900', 86, NAVY, 0, 16);
+    outlined(ctx, card.eyebrow.toUpperCase(), W / 2, HEAD + 92, 'Fig900', fitSize(ctx, card.eyebrow.toUpperCase(), 'Fig900', 30, 0.14, 980), RED, 0.14, 10);
+    const pf = promptFit(ctx);
+    pf.lines.forEach((l, i) => outlined(ctx, l, W / 2, HEAD + (pf.lines.length > 1 ? 166 : 186) + i * pf.size * 1.04, 'Fig900', pf.size, NAVY, 0, 16));
     ctx.restore();
   }
   // the header bar
@@ -575,7 +604,7 @@ function takeover(ctx, t) {
   }
   // the eyebrow
   ctx.globalAlpha = prog(t, T.take + 0.2, 0.4);
-  spaced(ctx, card.clip.line.toUpperCase(), W / 2, 330, 'Fig800', 31, '#6B4A0B', 0.16);
+  spaced(ctx, card.clip.line.toUpperCase(), W / 2, 330, 'Fig800', fitSize(ctx, card.clip.line.toUpperCase(), 'Fig800', 31, 0.16, 1000), '#6B4A0B', 0.16);
   // the big Legendary card
   const s2 = 2.2, cw = 220 * s2, ch = 304 * s2;
   ctx.save(); ctx.globalAlpha = Math.min(1, into * 1.4);
