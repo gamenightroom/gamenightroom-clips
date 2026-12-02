@@ -147,12 +147,15 @@ function lockup(ctx, y, s, alpha = 1) { // GAMENIGHTROOM · RAREST FINDS · PIN 
 }
 
 // ---------------------------------------------------------------- layout per look
-const HEAD = STYLE === 'B' ? 0 : 168;          // the header bar
-const FLOOR_Y = STYLE === 'B' ? H : 1500;      // where the floor starts
+const HEAD = STYLE === 'B' ? 0 : 350;          // the header bar (its top 230 px sit under the apps' own bars)
+const FLOOR_Y = STYLE === 'B' ? H : 1250;      // where the floor starts (the apps' captions cover y > ~1620)
 const MAPH = FLOOR_Y;                           // the map runs from the top to the floor
 const VIEW = STYLE === 'B'
   ? { x0: 130, x1: W - 130, y0: 520, y1: 1460 }
-  : { x0: 130, x1: W - 130, y0: HEAD + 300, y1: FLOOR_Y - 110 };
+  : { x0: 120, x1: 840, y0: HEAD + 270, y1: FLOOR_Y - 70 };
+// safe zones: the apps crop ~50 px a side, cover the top ~230 px, the bottom below ~1620,
+// and the right edge (x > ~880) between y 950 and 1650 with their buttons
+const SAFE = { l: 70, r: W - 70, rBand: 872, bandTop: 900 };
 
 // ---------------------------------------------------------------- the map, turned to face the pick
 const topo = JSON.parse(fs.readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8'));
@@ -206,8 +209,8 @@ function pinAt(t) {
 }
 // home: the world fills the map's height, centered on the pick's longitude
 const yTop = projection([L, 84])[1], yBot = projection([L, -62])[1];
-const zHome = MAPH / (yBot - yTop);
-const HOME = { z: zHome, f: [projection([L, 0])[0], (yTop + yBot) / 2], s: [W / 2, MAPH / 2] };
+const zHome = (FLOOR_Y - HEAD) / (yBot - yTop);
+const HOME = { z: zHome, f: [projection([L, 0])[0], (yTop + yBot) / 2], s: [W / 2, (HEAD + FLOOR_Y) / 2] };
 // search: fit the pin's whole flight into the open part of the screen
 const SEARCH = (() => {
   const pts = pin.map((p) => projection([p.lon, p.lat]));
@@ -222,7 +225,7 @@ function getReveal() { // the whole view again, nudged so the pick sits above th
   if (REVEAL_) return REVEAL_;
   const last = pin[pin.length - 1], py = HOME.s[1] + (projection([last.lon, last.lat])[1] - HOME.f[1]) * HOME.z;
   const twoLines = STYLE !== 'B' && promptFit(createCanvas(8, 8).getContext('2d')).lines.length > 1;
-  const lo = STYLE === 'B' ? 560 : HEAD + (twoLines ? 370 : 290), hi = STYLE === 'B' ? 1300 : FLOOR_Y - 160;
+  const lo = STYLE === 'B' ? 560 : HEAD + (twoLines ? 360 : 280), hi = STYLE === 'B' ? 1300 : FLOOR_Y - 90;
   const shift = py > hi ? hi - py : py < lo ? lo - py : 0;
   return (REVEAL_ = { z: HOME.z, f: HOME.f, s: [HOME.s[0], HOME.s[1] + shift] });
 }
@@ -350,12 +353,13 @@ function drawPin(ctx, t, c) {
   if (!name) return;
   const a = prog(t, T.land + 0.15, 0.25);
   const locked = t >= T.lock, label = tagLabel(name);
-  const roomR = W - 18 - (x + 48), roomL = x - 48 - 18;
+  const rb = gy > SAFE.bandTop ? SAFE.rBand : SAFE.r;
+  const roomR = rb - (x + 48), roomL = x - 48 - SAFE.l;
   let fs = 32, tw = measureSpaced(ctx, label, 'Jost', fs, 0.08);
   const flip = tw + 78 > roomR && roomL > roomR;
   while (fs > 20 && tw + 78 > (flip ? roomL : roomR)) { fs -= 1; tw = measureSpaced(ctx, label, 'Jost', fs, 0.08); }
   const w = tw + 78, h = 62;
-  const tx = clamp(flip ? x - 48 - w : x + 48, 18, W - 18 - w), ty = gy - h / 2;
+  const tx = clamp(flip ? x - 48 - w : x + 48, SAFE.l, rb - w), ty = gy - h / 2;
   ctx.save(); ctx.globalAlpha = a;
   ctx.strokeStyle = NAVY; ctx.lineWidth = 2.6; ctx.beginPath();
   if (flip) { ctx.moveTo(x - 24, gy); ctx.lineTo(tx + w - 6, gy); } else { ctx.moveTo(x + 24, gy); ctx.lineTo(tx + 6, gy); }
@@ -399,20 +403,22 @@ function lockButton(ctx, t, x, y, w, h) {
 }
 function legendAndCards(ctx, t, top, alpha) { // the tier legend and the loot cards, dealt one tier at a time
   ctx.globalAlpha = alpha;
-  let lx = 70; const ly = top + 72;
+  const gameLayout = STYLE !== 'B';
+  let lx = 76; const ly = top + (gameLayout ? 62 : 72), lsz = gameLayout ? 23 : 28;
   TIERS.forEach((tr, i) => {
     const on = prog(t, tierAt(i), 0.3);
     ctx.globalAlpha = alpha * (0.3 + 0.7 * on);
     ctx.save(); ctx.translate(lx + 9, ly - 10); ctx.rotate(Math.PI / 4); ctx.fillStyle = tr.tint; rr(ctx, -9, -9, 18, 18, 4); ctx.fill(); ctx.restore();
-    lx += spaced(ctx, tr.name.toUpperCase(), lx + 28, ly, 'Fig900', 28, tr.body, 0.08, 'left') + 52;
+    lx += spaced(ctx, tr.name.toUpperCase(), lx + 26, ly, 'Fig900', lsz, tr.body, 0.08, 'left') + (gameLayout ? 38 : 52);
   });
-  const xs = [120, 300, 480, 660, 840], rots = [-6, -3, 0, 3, 6];
+  const xs = gameLayout ? [140, 290, 440, 590, 740] : [120, 300, 480, 660, 840], rots = [-6, -3, 0, 3, 6];
+  const cy0 = gameLayout ? 196 : 250, cs = gameLayout ? 1.8 : 2.25;
   TIERS.forEach((tr, i) => {
     const p = prog(t, tierAt(i), 0.5, back);
     if (p <= 0) return;
     ctx.globalAlpha = alpha * Math.min(1, p * 1.5);
     const lift = tr.k === pick.tier && t > tierAt(4) ? -18 * prog(t, tierAt(4) + 0.4, 0.3) : 0;
-    lootCard(ctx, tr, xs[i], top + 250 + (1 - p) * 120 + lift, 2.25 * (0.85 + 0.15 * p), rots[i] * p);
+    lootCard(ctx, tr, xs[i], top + cy0 + (1 - p) * 120 + lift, cs * (0.85 + 0.15 * p), rots[i] * p);
   });
   ctx.globalAlpha = 1;
 }
@@ -420,13 +426,13 @@ function legendAndCards(ctx, t, top, alpha) { // the tier legend and the loot ca
 let _pf = null;
 function promptFit(ctx) { // the prompt at 86 px on one line, else two lines at up to 76 px
   if (_pf) return _pf;
-  if (measureSpaced(ctx, card.prompt, 'Fig900', 86, 0) <= 980) return (_pf = { lines: [card.prompt], size: 86 });
+  if (measureSpaced(ctx, card.prompt, 'Fig900', 86, 0) <= 920) return (_pf = { lines: [card.prompt], size: 86 });
   for (let size = 76; size >= 52; size -= 2) {
     setFont(ctx, 'Fig900', size);
-    const lines = wrap(ctx, card.prompt, 980);
+    const lines = wrap(ctx, card.prompt, 920);
     if (lines.length <= 2) return (_pf = { lines, size });
   }
-  setFont(ctx, 'Fig900', 52); return (_pf = { lines: wrap(ctx, card.prompt, 980), size: 52 });
+  setFont(ctx, 'Fig900', 52); return (_pf = { lines: wrap(ctx, card.prompt, 920), size: 52 });
 }
 // ---------------------------------------------------------------- A and C: the game screen (header, prompt on the map, floor)
 function gameScreen(ctx, t) {
@@ -436,20 +442,20 @@ function gameScreen(ctx, t) {
   if (pp > 0) {
     ctx.save(); ctx.globalAlpha = Math.min(1, pp * 1.4);
     ctx.translate(W / 2, HEAD + 150); ctx.scale(0.9 + 0.1 * pp, 0.9 + 0.1 * pp); ctx.translate(-W / 2, -(HEAD + 150));
-    outlined(ctx, card.eyebrow.toUpperCase(), W / 2, HEAD + 92, 'Fig900', fitSize(ctx, card.eyebrow.toUpperCase(), 'Fig900', 30, 0.14, 980), RED, 0.14, 10);
+    outlined(ctx, card.eyebrow.toUpperCase(), W / 2, HEAD + 78, 'Fig900', fitSize(ctx, card.eyebrow.toUpperCase(), 'Fig900', 30, 0.14, 920), RED, 0.14, 10);
     const pf = promptFit(ctx);
-    pf.lines.forEach((l, i) => outlined(ctx, l, W / 2, HEAD + (pf.lines.length > 1 ? 166 : 186) + i * pf.size * 1.04, 'Fig900', pf.size, NAVY, 0, 16));
+    pf.lines.forEach((l, i) => outlined(ctx, l, W / 2, HEAD + (pf.lines.length > 1 ? 150 : 168) + i * pf.size * 1.04, 'Fig900', pf.size, NAVY, 0, 16));
     ctx.restore();
   }
   // the header bar
   ctx.save(); ctx.translate(0, -(1 - ui) * (HEAD + 20));
   ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, HEAD);
   ctx.fillStyle = CREAM; ctx.fillRect(0, HEAD - 4, W, 4);
-  mark(ctx, 48 + 28 * 1.5, 52, 1.5);
-  setFont(ctx, 'Unbounded', 38); ctx.fillStyle = CREAM; ctx.textAlign = 'left'; ctx.fillText('RAREST FINDS', 152, 80);
-  spaced(ctx, `PIN DROP · DAILY #${card.clip.day ?? 1} · CARD ${card.clip.slot ?? 5} OF 5`, 153, 122, 'Fig800', 21, MUTED, 0.14, 'left');
+  mark(ctx, 76 + 28 * 1.5, HEAD - 100, 1.5);
+  setFont(ctx, 'Unbounded', 38); ctx.fillStyle = CREAM; ctx.textAlign = 'left'; ctx.fillText('RAREST FINDS', 180, HEAD - 72);
+  spaced(ctx, `PIN DROP · DAILY #${card.clip.day ?? 1} · CARD ${card.clip.slot ?? 5} OF 5`, 78, HEAD - 30, 'Fig800', 21, MUTED, 0.14, 'left');
   ctx.restore();
-  timerPill(ctx, t, 808, 46 - (1 - ui) * (HEAD + 20), 226, 76, t >= T.land ? 1 - prog(t, T.zoomOut, 0.3) : 0);
+  timerPill(ctx, t, 792, HEAD - 118 - (1 - ui) * (HEAD + 20), 214, 74, t >= T.land ? 1 - prog(t, T.zoomOut, 0.3) : 0);
   // the floor: a thin cream line, the red cheatline, then navy
   ctx.save(); ctx.translate(0, (1 - ui) * (H - FLOOR_Y + 20));
   ctx.fillStyle = CREAM; ctx.fillRect(0, FLOOR_Y, W, 4);
@@ -459,9 +465,9 @@ function gameScreen(ctx, t) {
   const a = 1 - prog(t, T.zoomOut, 0.3);
   if (a > 0) {
     ctx.globalAlpha = a;
-    setFont(ctx, 'Fig800', 46); ctx.fillStyle = CREAM; ctx.textAlign = 'left'; ctx.fillText('Drop your pin', 60, top + 82);
-    setFont(ctx, 'Fig600', 33); ctx.fillStyle = MUTED; ctx.fillText('Comment your rarest pick before time’s up', 60, top + 132);
-    lockButton(ctx, t, 60, top + 182, W - 120, 148);
+    setFont(ctx, 'Fig800', 44); ctx.fillStyle = CREAM; ctx.textAlign = 'left'; ctx.fillText('Drop your pin', 76, top + 62);
+    setFont(ctx, 'Fig600', 31); ctx.fillStyle = MUTED; ctx.fillText('Comment your rarest pick before time’s up', 76, top + 108);
+    lockButton(ctx, t, 76, top + 140, SAFE.rBand - 76, 132);
     ctx.globalAlpha = 1;
   }
   if (t >= T.reveal - 0.2) legendAndCards(ctx, t, top, prog(t, T.reveal - 0.2, 0.3));
@@ -582,7 +588,7 @@ function takeover(ctx, t) {
   const into = prog(t, T.take, 0.6, back);
   // gold field and turning rays
   ctx.fillStyle = '#F6C453'; ctx.fillRect(0, 0, W, H);
-  const cx = W / 2, cy = 860, rot = (t - T.take) * 0.25;
+  const cx = W / 2, cy = 800, rot = (t - T.take) * 0.25;
   ctx.fillStyle = '#FBE08F'; ctx.globalAlpha = 0.75;
   for (let i = 0; i < 20; i++) {
     const a0 = rot + (i / 20) * Math.PI * 2, a1 = a0 + 0.155;
@@ -604,7 +610,7 @@ function takeover(ctx, t) {
   }
   // the eyebrow
   ctx.globalAlpha = prog(t, T.take + 0.2, 0.4);
-  spaced(ctx, card.clip.line.toUpperCase(), W / 2, 330, 'Fig800', fitSize(ctx, card.clip.line.toUpperCase(), 'Fig800', 31, 0.16, 1000), '#6B4A0B', 0.16);
+  spaced(ctx, card.clip.line.toUpperCase(), W / 2, 330, 'Fig800', fitSize(ctx, card.clip.line.toUpperCase(), 'Fig800', 31, 0.16, 900), '#6B4A0B', 0.16);
   // the big Legendary card
   const s2 = 2.2, cw = 220 * s2, ch = 304 * s2;
   ctx.save(); ctx.globalAlpha = Math.min(1, into * 1.4);
@@ -632,29 +638,29 @@ function takeover(ctx, t) {
   if (sp > 0) { sparkle(ctx, cx + cw / 2 - 4, cy - ch / 2 + 6, 3.0 * sp, '#412402'); sparkle(ctx, cx - cw / 2 + 12, cy + ch / 2 - 10, 2.2 * sp, '#412402'); }
   // the fact
   ctx.globalAlpha = prog(t, T.take + 0.7, 0.4);
-  const e = para(ctx, card.clip.fact || card.fact, W / 2, 1335, 'Fig800', 46, '#412402', 880, 1.2);
-  para(ctx, card.clip.sub || card.sub, W / 2, e + 62, 'Fig600', 36, '#6B4A0B', 880, 1.25);
+  const e = para(ctx, card.clip.fact || card.fact, 520, 1262, 'Fig800', 44, '#412402', 700, 1.2);
+  para(ctx, card.clip.sub || card.sub, 520, e + 58, 'Fig600', 34, '#6B4A0B', 700, 1.25);
   ctx.globalAlpha = 1;
 }
 function ending(ctx, t) {
   wall(ctx);
   const a = prog(t, T.end, 0.4);
-  lockup(ctx, 190, 1.25, a);
+  lockup(ctx, 300, 1.25, a);
   const xs = [-136, -68, 0, 68, 136], ys = [286, 276, 272, 276, 286], rots = [-7, -3.5, 0, 3.5, 7], order = ['r', 'u', 'e', 'l', 'c'];
   order.forEach((k, i) => {
     const p = prog(t, T.end + 0.25 + i * 0.09, 0.5, back);
     if (p <= 0) return;
     ctx.globalAlpha = Math.min(1, p * 1.5);
-    lootCard(ctx, TIER[k], W / 2 + xs[i] * 2.65, 560 + (ys[i] - 272) * 2.65 + 230 + (1 - p) * 140, 2.65, rots[i] * p);
+    lootCard(ctx, TIER[k], W / 2 + xs[i] * 2.45, 600 + (ys[i] - 272) * 2.45 + 230 + (1 - p) * 140, 2.45, rots[i] * p);
   });
   ctx.globalAlpha = prog(t, T.end + 0.9, 0.4);
-  setFont(ctx, 'Fig700', 52); ctx.fillStyle = CREAM; ctx.textAlign = 'center'; ctx.fillText('Can you find a rarer one?', W / 2, 1150);
-  setFont(ctx, 'Fig600', 36); ctx.fillStyle = MUTED; ctx.fillText('Five new map cards every day. Free.', W / 2, 1210);
-  const by = 1268;
-  ctx.fillStyle = '#A9822F'; rr(ctx, 150, by + 6, 780, 140, 40); ctx.fill();
-  ctx.fillStyle = GOLD; rr(ctx, 150, by, 780, 140, 40); ctx.fill();
-  setFont(ctx, 'Fig800', 48); ctx.fillStyle = '#3A2405'; ctx.fillText('Play today’s five', W / 2, by + 86);
-  setFont(ctx, 'Fig700', 38); ctx.fillStyle = '#D8B979'; ctx.fillText('gamenightroom.com/daily', W / 2, by + 220);
+  setFont(ctx, 'Fig700', 52); ctx.fillStyle = CREAM; ctx.textAlign = 'center'; ctx.fillText('Can you find a rarer one?', W / 2, 1100);
+  setFont(ctx, 'Fig600', 36); ctx.fillStyle = MUTED; ctx.fillText('Five new map cards every day. Free.', W / 2, 1158);
+  const by = 1206;
+  ctx.fillStyle = '#A9822F'; rr(ctx, 200, by + 6, 680, 136, 40); ctx.fill();
+  ctx.fillStyle = GOLD; rr(ctx, 200, by, 680, 136, 40); ctx.fill();
+  setFont(ctx, 'Fig800', 48); ctx.fillStyle = '#3A2405'; ctx.fillText('Play today’s five', W / 2, by + 84);
+  setFont(ctx, 'Fig700', 38); ctx.fillStyle = '#D8B979'; ctx.fillText('gamenightroom.com/daily', W / 2, by + 214);
   ctx.globalAlpha = 1;
 }
 
@@ -679,6 +685,11 @@ function draw(ctx, t) {
     ctx.globalAlpha = 1 - Math.abs(t - T.end) / 0.25; ctx.fillStyle = WALL; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
   }
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.06; ctx.drawImage(grain, 0, 0); ctx.restore();
+  if (argv.includes('--guides')) {
+    ctx.save(); ctx.fillStyle = 'rgba(255,0,0,0.28)';
+    ctx.fillRect(0, 0, W, 230); ctx.fillRect(0, 1620, W, H - 1620); ctx.fillRect(0, 230, SAFE.l, 1390); ctx.fillRect(SAFE.r, 230, W - SAFE.r, 670);
+    ctx.fillRect(SAFE.rBand, 900, W - SAFE.rBand, 720); ctx.restore();
+  }
 }
 
 // ---------------------------------------------------------------- output
