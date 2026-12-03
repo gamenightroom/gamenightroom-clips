@@ -1,16 +1,109 @@
 {
-  "about": "Every clip rendered and queued in Buffer. Three posts a day on each channel at 12:00, 17:00 and 20:00 America/Los_Angeles. A Rarest Finds card only posts after its Daily is over (spoiler rule). Rarest Finds #n is played on Dec 1 + n, 2026.",
-  "slots": ["12:00", "17:00", "20:00"],
-  "posts": [
-    {"date": "2026-12-02", "slot": "now", "kind": "rarest-finds", "day": 1, "card": "bigger-than-texas", "pick": "Chile", "file": "clips/rf-001-bigger-than-texas.mp4"},
-    {"date": "2026-12-03", "slot": "12:00", "kind": "rarest-finds", "day": 1, "card": "wild-penguins", "pick": "Ecuador", "file": "clips/rf-001-wild-penguins.mp4"},
-    {"date": "2026-12-03", "slot": "17:00", "kind": "rarest-finds", "day": 1, "card": "mens-world-cup-winners", "pick": "Uruguay", "file": "clips/rf-001-mens-world-cup-winners.mp4"},
-    {"date": "2026-12-03", "slot": "20:00", "kind": "rarest-finds", "day": 1, "card": "amazon-rainforest", "pick": "France", "file": "clips/rf-001-amazon-rainforest.mp4"},
-    {"date": "2026-12-04", "slot": "12:00", "kind": "rarest-finds", "day": 1, "card": "letter-z", "pick": "Bosnia and Herz.", "file": "clips/rf-001-letter-z.mp4"},
-    {"date": "2026-12-04", "slot": "17:00", "kind": "rarest-finds", "day": 2, "card": "drives-on-left", "pick": "Suriname", "file": "clips/rf-002-drives-on-left.mp4"},
-    {"date": "2026-12-04", "slot": "20:00", "kind": "rarest-finds", "day": 2, "card": "portuguese-official", "pick": "Eq. Guinea", "file": "clips/rf-002-portuguese-official.mp4"},
-    {"date": "2026-12-05", "slot": "12:00", "kind": "rarest-finds", "day": 2, "card": "red-sea-coast", "pick": "Jordan", "file": "clips/rf-002-red-sea-coast.mp4"},
-    {"date": "2026-12-05", "slot": "17:00", "kind": "rarest-finds", "day": 3, "card": "borders-russia", "pick": "North Korea", "file": "clips/rf-003-borders-russia.mp4"},
-    {"date": "2026-12-05", "slot": "20:00", "kind": "rarest-finds", "day": 2, "card": "summer-olympics-hosts", "pick": "Finland", "file": "clips/rf-002-summer-olympics-hosts.mp4"}
-  ]
+ "about": "Every clip rendered and queued in Buffer. Three posts a day on each channel at 12:00, 17:00 and 20:00 America/Los_Angeles. A Rarest Finds card only posts after its Daily is over (spoiler rule). Rarest Finds #n is played on Dec 1 + n, 2026. From Dec 3 every clip uses the Rarest Finds 2 look (wrong try, BOARDED, take-off climb, result card); the Dec 3 to Dec 5 posts were swapped to commit 087c9fd.",
+ "slots": [
+  "12:00",
+  "17:00",
+  "20:00"
+ ],
+ "posts": [
+  {
+   "date": "2026-12-02",
+   "slot": "now",
+   "kind": "rarest-finds",
+   "day": 1,
+   "card": "bigger-than-texas",
+   "pick": "Chile",
+   "file": "clips/rf-001-bigger-than-texas.mp4"
+  },
+  {
+   "date": "2026-12-03",
+   "slot": "12:00",
+   "kind": "rarest-finds",
+   "day": 1,
+   "card": "wild-penguins",
+   "pick": "Ecuador",
+   "file": "clips/rf-001-wild-penguins.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-03",
+   "slot": "17:00",
+   "kind": "rarest-finds",
+   "day": 1,
+   "card": "mens-world-cup-winners",
+   "pick": "Uruguay",
+   "file": "clips/rf-001-mens-world-cup-winners.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-03",
+   "slot": "20:00",
+   "kind": "rarest-finds",
+   "day": 1,
+   "card": "amazon-rainforest",
+   "pick": "France",
+   "file": "clips/rf-001-amazon-rainforest.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "12:00",
+   "kind": "rarest-finds",
+   "day": 1,
+   "card": "letter-z",
+   "pick": "Bosnia and Herz.",
+   "file": "clips/rf-001-letter-z.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "17:00",
+   "kind": "rarest-finds",
+   "day": 2,
+   "card": "drives-on-left",
+   "pick": "Suriname",
+   "file": "clips/rf-002-drives-on-left.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "20:00",
+   "kind": "rarest-finds",
+   "day": 2,
+   "card": "portuguese-official",
+   "pick": "Eq. Guinea",
+   "file": "clips/rf-002-portuguese-official.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-05",
+   "slot": "12:00",
+   "kind": "rarest-finds",
+   "day": 2,
+   "card": "red-sea-coast",
+   "pick": "Jordan",
+   "file": "clips/rf-002-red-sea-coast.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-05",
+   "slot": "17:00",
+   "kind": "rarest-finds",
+   "day": 3,
+   "card": "borders-russia",
+   "pick": "North Korea",
+   "file": "clips/rf-003-borders-russia.mp4",
+   "look": "rf2"
+  },
+  {
+   "date": "2026-12-05",
+   "slot": "20:00",
+   "kind": "rarest-finds",
+   "day": 2,
+   "card": "summer-olympics-hosts",
+   "pick": "Finland",
+   "file": "clips/rf-002-summer-olympics-hosts.mp4",
+   "look": "rf2"
+  }
+ ]
 }
