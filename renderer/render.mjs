@@ -7,7 +7,7 @@ import { geoNaturalEarth1, geoPath, geoGraticule, geoContains, geoBounds, geoCen
 import { feature, mesh } from 'topojson-client';
 import fs from 'fs';
 import path from 'path';
-import { spawn } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 
 const W = 1080, H = 1920, FPS = 30;
 const F = 'node_modules/@expo-google-fonts';
@@ -713,7 +713,28 @@ if (stillsArg) {
   }
   ff.stdin.end();
   ff.on('close', (code) => {
-    if (code === 0) { fs.renameSync(tmp, out); console.log('rendered', out, frames, 'frames'); }
-    else { console.error('ffmpeg failed', code); process.exit(1); }
+    if (code !== 0) { console.error('ffmpeg failed', code); process.exit(1); }
+    if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
+    // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
+    const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
+    fs.writeFileSync(evFile, JSON.stringify({ style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    const here = path.dirname(new URL(import.meta.url).pathname);
+    const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
+    if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
+    const m = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy',
+      '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' });
+    if (m.status !== 0) { console.error('mux failed'); process.exit(1); }
+    fs.renameSync(tmp2, out);
+    for (const f of [tmp, wav, evFile]) fs.rmSync(f, { force: true });
+    console.log('rendered', out, frames, 'frames, with sound');
   });
+}
+function hoverChanges() { // when the luggage tag switches country, for the tick sound
+  const out = []; let prev = null;
+  for (let t = T.land + 0.15; t <= T.lock; t += 1 / FPS) {
+    const n = hoverAt(pinAt(t));
+    if (prev !== null && n !== prev) out.push(+t.toFixed(3));
+    prev = n;
+  }
+  return out;
 }
