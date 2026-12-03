@@ -2,7 +2,7 @@
 // Three looks: A the game screen, B the full map with floating cards, C the window seat.
 // node render3.mjs <card.json> <out.mp4> --style A
 // node render3.mjs <card.json> <outdir> --style A --stills 1,5,10
-import { createCanvas, GlobalFonts, Path2D } from '@napi-rs/canvas';
+import { createCanvas, GlobalFonts, Path2D, loadImage } from '@napi-rs/canvas';
 import { geoNaturalEarth1, geoPath, geoGraticule, geoContains, geoBounds, geoCentroid } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
 import fs from 'fs';
@@ -10,7 +10,8 @@ import path from 'path';
 import { spawn, spawnSync } from 'child_process';
 
 const W = 1080, H = 1920, FPS = 30;
-const F = 'node_modules/@expo-google-fonts';
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const F = path.join(HERE, 'node_modules/@expo-google-fonts');
 const font = (file, name) => GlobalFonts.registerFromPath(`${F}/${file}`, name);
 font('unbounded/800ExtraBold/Unbounded_800ExtraBold.ttf', 'Unbounded');
 font('figtree/500Medium/Figtree_500Medium.ttf', 'Fig500');
@@ -20,6 +21,9 @@ font('figtree/800ExtraBold/Figtree_800ExtraBold.ttf', 'Fig800');
 font('figtree/900Black/Figtree_900Black.ttf', 'Fig900');
 font('big-shoulders-display/BigShouldersDisplay_900Black.ttf', 'BigShoulders');
 font('jost/600SemiBold/Jost_600SemiBold.ttf', 'Jost');
+font('jost/700Bold/Jost_700Bold.ttf', 'Jost7');
+font('jost/500Medium/Jost_500Medium.ttf', 'Jost5');
+font('yellowtail/400Regular/Yellowtail_400Regular.ttf', 'Yellowtail');
 
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
@@ -48,6 +52,15 @@ const T = {
   zoomOut: 6.9, reveal: 7.5, step: 0.8, wipe: 12.1, take: 12.5, end: 16.5, fin: 20.0
 };
 if (STYLE === 'C') Object.assign(T, { ui: 1.45, prompt: 1.57, drop: 1.75, land: 2.25, zin: 2.15 });
+// Rarest Finds 2 (Dec 3): a wrong try, the lock, then the take-off; no answer map, no takeover
+{
+  const pickT = (card.answers.find((a) => a.map === card.clip.pick) || {}).tier || 'l';
+  const climbDur = { c: 1.2, u: 1.4, r: 1.6, e: 1.8, l: 2.2 }[pickT];
+  const lock = card.clip.lock ?? 6.1;
+  Object.assign(T, { try: card.clip.try ?? null, lock, zoomOut: 999, reveal: 999, wipe: 999, take: 999,
+    climb0: lock + 0.75, climb1: lock + 0.75 + climbDur });
+  T.card = T.climb1 + 0.05; T.end = T.card + 3.4; T.fin = T.end + 4.2;
+}
 const tierAt = (i) => T.reveal + i * T.step;
 
 // ---------------------------------------------------------------- easing
@@ -147,12 +160,12 @@ function lockup(ctx, y, s, alpha = 1) { // GAMENIGHTROOM · RAREST FINDS · PIN 
 }
 
 // ---------------------------------------------------------------- layout per look
-const HEAD = STYLE === 'B' ? 0 : 350;          // the header bar (its top 230 px sit under the apps' own bars)
-const FLOOR_Y = STYLE === 'B' ? H : 1250;      // where the floor starts (the apps' captions cover y > ~1620)
+const HEAD = STYLE === 'B' ? 0 : 495;          // the header bar (its top 230 px sit under the apps' own bars)
+const FLOOR_Y = STYLE === 'B' ? H : 1330;      // where the floor starts (the apps' captions cover y > ~1620)
 const MAPH = FLOOR_Y;                           // the map runs from the top to the floor
 const VIEW = STYLE === 'B'
   ? { x0: 130, x1: W - 130, y0: 520, y1: 1460 }
-  : { x0: 120, x1: 840, y0: HEAD + 270, y1: FLOOR_Y - 70 };
+  : { x0: 120, x1: 840, y0: HEAD + 90, y1: FLOOR_Y - 70 };
 // safe zones: the apps crop ~50 px a side, cover the top ~230 px, the bottom below ~1620,
 // and the right edge (x > ~880) between y 950 and 1650 with their buttons
 const SAFE = { l: 70, r: W - 70, rBand: 872, bandTop: 900 };
@@ -295,7 +308,7 @@ function drawMap(ctx, t, c) {
   ctx.fillStyle = LAND; ctx.fill(landAll);
   if (t >= T.land && t < T.reveal) { // the country under the pin
     const x = byName.get(hoverAt(pinAt(t)));
-    if (x) { ctx.fillStyle = 'rgba(242,92,140,0.28)'; ctx.fill(x.path); }
+    if (x) { ctx.fillStyle = '#F3DFA2'; ctx.fill(x.path); }
   }
   for (const a of answers) { // the right answers light up, tier by tier
     const tr = TIER[a.tier], p = prog(t, tierAt(tr.i), 0.35);
@@ -323,7 +336,7 @@ function clouds(ctx, t) { // flat clouds drifting over the map
 }
 
 // ---------------------------------------------------------------- the pin: drops in from the sky, then searches
-function drawPin(ctx, t, c) {
+function drawPinV3(ctx, t, c) {
   if (t < T.drop || t >= T.take) return;
   const p = pinAt(t);
   const [x, gy] = toScreen(projection([p.lon, p.lat]), c);
@@ -435,7 +448,7 @@ function promptFit(ctx) { // the prompt at 86 px on one line, else two lines at 
   setFont(ctx, 'Fig900', 52); return (_pf = { lines: wrap(ctx, card.prompt, 920), size: 52 });
 }
 // ---------------------------------------------------------------- A and C: the game screen (header, prompt on the map, floor)
-function gameScreen(ctx, t) {
+function gameScreenV3(ctx, t) {
   const ui = prog(t, T.ui, 0.35, easeOut);
   // the prompt sits on the map, with a crisp cream outline
   const pp = prog(t, T.prompt, 0.4, back);
@@ -642,7 +655,7 @@ function takeover(ctx, t) {
   para(ctx, card.clip.sub || card.sub, 520, e + 58, 'Fig600', 34, '#6B4A0B', 700, 1.25);
   ctx.globalAlpha = 1;
 }
-function ending(ctx, t) {
+function endingV3(ctx, t) {
   wall(ctx);
   const a = prog(t, T.end, 0.4);
   lockup(ctx, 300, 1.25, a);
@@ -665,7 +678,7 @@ function ending(ctx, t) {
 }
 
 // ---------------------------------------------------------------- one frame
-function draw(ctx, t) {
+function drawV3(ctx, t) {
   if (t >= T.end) ending(ctx, t);
   else if (t >= T.take) takeover(ctx, t);
   else {
@@ -682,6 +695,300 @@ function draw(ctx, t) {
     }
   }
   if (t >= T.end - 0.25 && t < T.end + 0.25) { // a quick cut into the ending
+    ctx.globalAlpha = 1 - Math.abs(t - T.end) / 0.25; ctx.fillStyle = WALL; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  }
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.06; ctx.drawImage(grain, 0, 0); ctx.restore();
+  if (argv.includes('--guides')) {
+    ctx.save(); ctx.fillStyle = 'rgba(255,0,0,0.28)';
+    ctx.fillRect(0, 0, W, 230); ctx.fillRect(0, 1620, W, H - 1620); ctx.fillRect(0, 230, SAFE.l, 1390); ctx.fillRect(SAFE.r, 230, W - SAFE.r, 670);
+    ctx.fillRect(SAFE.rBand, 900, W - SAFE.rBand, 720); ctx.restore();
+  }
+}
+
+
+// ================================================================ Rarest Finds 2 (Dec 3): the card, the retry, the take-off
+// Layout in video pixels, inside the apps' safe zone. The board is 402 x 660; its parts are scaled ~2.35x.
+const RF2 = {
+  bar: { y: 230, h: 150 },          // top bar: ✕, FLIGHT n OF 5 + pips, ALTITUDE
+  sub: { y: 380, h: 115 },          // card only: eyebrow, prompt (Yellowtail), timer ring
+  stage: { y: 495, b: 1330 },       // the map; the reveal scene fills from the top bar down
+  floor: 1330,                      // bottom bar (navy) with the red button
+  btn: { x: 208, y: 1366, w: 664, h: 118 }
+};
+const SKY = '#8FC7E8', BTN_RED = '#C8322B', PIN_HL = '#F3DFA2';
+const TIER_TEXT = { c: '#6A6152', u: '#11745A', r: '#2559B8', e: '#6A33C2', l: '#8A5D00' };
+const SCENE_IMG = {};
+for (const k of ['J6', 'J7']) SCENE_IMG[k] = await loadImage(fs.readFileSync(path.join(HERE, 'assets', `scene-${k}.png`)));
+const SCENES = [
+  { from: 35000, to: 44999, img: 'J6', level: 'Cruising altitude' },
+  { from: 45000, to: 50000, img: 'J7', level: 'Next to the sun' }
+];
+const sceneIdx = (ft) => (ft >= 45000 ? 1 : 0);
+const FROM_FT = card.clip.fromFt ?? 37500, TO_FT = FROM_FT + pickTier.pts * 10;
+const PRIOR = card.clip.prior ?? ['l', 'e', 'l', 'l'];   // the four earlier flights' tiers (37,500 ft)
+const T_CROSS = (() => { // when the count crosses into the next scene
+  if (sceneIdx(FROM_FT) === sceneIdx(TO_FT)) return null;
+  // invert the eased count numerically
+  for (let i = 0; i <= 400; i++) { const p = i / 400; if (FROM_FT + (TO_FT - FROM_FT) * easeInOut(p) >= 45000) return T.climb0 + p * (T.climb1 - T.climb0); }
+  return null;
+})();
+T.cross = T_CROSS;
+const ftAt = (t) => Math.round((FROM_FT + (TO_FT - FROM_FT) * easeInOut((t - T.climb0) / (T.climb1 - T.climb0))) / 10) * 10;
+const fmtFt = (ft) => ft.toLocaleString('en-US') + ' ft';
+const displayName = (name) => LABEL[name] || SHORT[name] || name;
+const tryName = T.try != null ? hoverAt(pinAt(T.try)) : null;
+if (T.try != null && (!tryName || answerOf.has(tryName))) throw new Error('clip.try must land on a country that is not a right answer (got ' + tryName + ')');
+
+function jost(ctx, w, size) { ctx.font = `${size}px ${w === 700 ? 'Jost7' : w === 500 ? 'Jost5' : 'Jost'}`; }
+function spacedJ(ctx, text, x, y, w, size, color, em, align = 'center') {
+  jost(ctx, w, size); ctx.fillStyle = color; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+  const chars = [...text], ws = chars.map((c) => ctx.measureText(c).width), sp = size * em;
+  const total = ws.reduce((a, b) => a + b, 0) + sp * (chars.length - 1);
+  let cx = align === 'center' ? x - total / 2 : align === 'right' ? x - total : x;
+  chars.forEach((c, i) => { ctx.fillText(c, cx, y); cx += ws[i] + sp; });
+  return total;
+}
+const measureJ = (ctx, text, w, size, em) => { jost(ctx, w, size); const ch = [...text]; return ch.reduce((a, c) => a + ctx.measureText(c).width, 0) + size * em * (ch.length - 1); };
+
+// ---------------------------------------------------------------- the pin and the arrow luggage tag (board H1)
+function drawPin(ctx, t, c) {
+  if (t < T.drop || t >= T.lock + 0.65) return;
+  const fadeOut = 1 - prog(t, T.lock + 0.25, 0.4, easeInOut);
+  const p = pinAt(t);
+  const [x, gy] = toScreen(projection([p.lon, p.lat]), c);
+  const f = clamp((t - T.drop) / (T.land - T.drop)), g = f * f;
+  const scale = lerp(2.6, 1, g), y = gy - (1 - g) * (gy + 260);
+  const u = t - T.land, sq = u < 0 ? 0 : u < 0.08 ? u / 0.08 : u < 0.32 ? 1 - easeOut((u - 0.08) / 0.24) : 0;
+  ctx.save(); ctx.globalAlpha = fadeOut;
+  for (const k of [0, 0.16]) {
+    const v = (t - T.land - k) / 0.75;
+    if (v > 0 && v < 1) { ctx.globalAlpha = fadeOut * 0.6 * (1 - v); ctx.strokeStyle = NAVY; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(x, gy, 22 + easeOut(v) * 140, 0, Math.PI * 2); ctx.stroke(); }
+  }
+  ctx.globalAlpha = fadeOut * 0.18 * g; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, gy + 7, 21, 7, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = fadeOut;
+  ctx.save(); ctx.translate(x, y + 19); ctx.scale(scale * (1 + 0.24 * sq), scale * (1 - 0.24 * sq)); ctx.translate(0, -19);
+  ctx.fillStyle = NAVY; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+  if (t < T.land + 0.12) { ctx.restore(); return; }
+  // the tag: the country under the pin, then BOARDED once locked
+  const boarded = t >= T.lock;
+  const name = hoverAt(p);
+  if (!name && !boarded) { ctx.restore(); return; }
+  const label = boarded ? 'BOARDED' : tagLabel(name);
+  const a = prog(t, T.land + 0.12, 0.2);
+  let fs = 26, tw = measureJ(ctx, label, 700, fs, 0.1);
+  const rb = gy - 52 > SAFE.bandTop ? SAFE.rBand : SAFE.r;
+  let w = tw + 74; const h = 56;
+  let flip = x + 33 + w > rb;
+  if (flip && x - 33 - w < SAFE.l) { flip = (rb - x) < (x - SAFE.l); while (fs > 18 && tw + 74 > (flip ? x - 33 - SAFE.l : rb - x - 33)) { fs--; tw = measureJ(ctx, label, 700, fs, 0.1); } w = tw + 74; }
+  const tipX = flip ? x - 33 : x + 33, ty = gy - 80, cy = ty + h / 2, dir = flip ? -1 : 1;
+  ctx.globalAlpha = fadeOut * a;
+  ctx.beginPath();
+  ctx.moveTo(tipX, cy); ctx.lineTo(tipX + dir * 23, ty); ctx.lineTo(tipX + dir * w, ty); ctx.lineTo(tipX + dir * w, ty + h); ctx.lineTo(tipX + dir * 23, ty + h); ctx.closePath();
+  ctx.fillStyle = boarded ? NAVY : LAND; ctx.fill(); ctx.strokeStyle = NAVY; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = boarded ? LAND : NAVY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(tipX + dir * 28, cy, 6, 0, Math.PI * 2); ctx.stroke();
+  spacedJ(ctx, label, flip ? tipX - w + 12 : tipX + 46, cy + fs * 0.36, 700, fs, boarded ? LAND : NAVY, 0.1, 'left');
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- the header (board H1 / I5) and the bottom bar
+function pips(ctx, cx, y, currentFilled) {
+  const s = 2.35, size = 16 * s, offs = [-44, -22, 0, 22, 44].map((o) => o * s);
+  PRIOR.forEach((k, i) => { ctx.fillStyle = TIER[k].body; rr(ctx, cx + offs[i] - size / 2, y, size, size, 4 * s); ctx.fill(); ctx.strokeStyle = LAND; ctx.lineWidth = 1.4 * s; ctx.stroke(); });
+  const cs = currentFilled ? size : 14 * s, cxx = cx + offs[4] - cs / 2, cyy = y + (size - cs) / 2;
+  if (currentFilled) { ctx.fillStyle = pickTier.body; rr(ctx, cxx, cyy, cs, cs, 4 * s); ctx.fill(); ctx.strokeStyle = LAND; ctx.lineWidth = 1.4 * s; ctx.stroke(); }
+  else { ctx.strokeStyle = LAND; ctx.lineWidth = 2.2 * s; rr(ctx, cxx, cyy, cs, cs, 3.5 * s); ctx.stroke(); }
+}
+function topBar(ctx, t, offY = 0) {
+  const { y, h } = RF2.bar;
+  ctx.save(); ctx.translate(0, offY);
+  ctx.fillStyle = FOH; ctx.fillRect(0, -offY - 10, W, y + h + offY + 10);
+  // ✕
+  ctx.strokeStyle = LAND; ctx.lineWidth = 5.6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(80, y + 62); ctx.lineTo(108, y + 90); ctx.moveTo(108, y + 62); ctx.lineTo(80, y + 90); ctx.stroke(); ctx.lineCap = 'butt';
+  spacedJ(ctx, 'FLIGHT 5 OF 5', W / 2, y + 62, 600, 25, SKY, 0.21);
+  pips(ctx, W / 2, y + 84, t >= T.card);
+  spacedJ(ctx, 'ALTITUDE', 1000, y + 64, 600, 21, SKY, 0.18, 'right');
+  const ft = t < T.climb0 ? FROM_FT : t >= T.climb1 ? TO_FT : ftAt(t);
+  spacedJ(ctx, fmtFt(ft), 1000, y + 108, 700, 36, LAND, 0, 'right');
+  ctx.restore();
+}
+let _pf2 = null;
+function promptFit2(ctx) { // Yellowtail, one line, shrink to fit left of the timer
+  if (_pf2) return _pf2;
+  let size = 50;
+  while (size > 30) { ctx.font = `${size}px Yellowtail`; if (ctx.measureText(card.prompt).width <= 790) break; size -= 1; }
+  return (_pf2 = size);
+}
+function subHeader(ctx, t, alpha) {
+  if (alpha <= 0) return;
+  const { y, h } = RF2.sub;
+  ctx.save(); ctx.globalAlpha = alpha;
+  ctx.fillStyle = FOH; ctx.fillRect(0, y, W, h); ctx.fillStyle = '#30467A'; ctx.fillRect(0, y + h - 2, W, 2);
+  const eb = card.eyebrow.toUpperCase();
+  spacedJ(ctx, eb, 76, y + 44, 600, Math.min(24, 24 * 780 / Math.max(1, measureJ(ctx, eb, 600, 24, 0.2))), SKY, 0.2, 'left');
+  ctx.font = `${promptFit2(ctx)}px Yellowtail`; ctx.fillStyle = LAND; ctx.textAlign = 'left'; ctx.fillText(card.prompt, 76, y + 98);
+  // the timer ring, counting the card's 30 seconds (it keeps running through a wrong try)
+  const left = 30 * (1 - clamp((t - T.land) / (T.lock - T.land) * (30 - 9) / 30)); // ends near 0:09 at the lock
+  const shown = t < T.land ? 30 : Math.ceil(left);
+  const cx = 958, cy = y + 56, r = 40;
+  ctx.lineWidth = 7; ctx.strokeStyle = 'rgba(251,246,234,0.22)'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  ctx.strokeStyle = LAND; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (shown / 30)); ctx.stroke(); ctx.lineCap = 'butt';
+  jost(ctx, 700, 29); ctx.fillStyle = LAND; ctx.textAlign = 'center'; ctx.fillText('0:' + String(shown).padStart(2, '0'), cx, cy + 10);
+  ctx.restore();
+}
+function bottomBar(ctx, t, offY = 0) {
+  ctx.save(); ctx.translate(0, offY);
+  ctx.fillStyle = FOH; ctx.fillRect(0, RF2.floor, W, H - RF2.floor + 10);
+  const { x, y, w, h } = RF2.btn;
+  const pressed = (T.try != null && t >= T.try && t < T.try + 0.15) || (t >= T.lock && t < T.lock + 0.15);
+  const label = t >= T.card ? 'See your flight' : 'Lock in pin';
+  const dim = t >= T.lock && t < T.card; // the button is dimmed while the climb runs
+  ctx.globalAlpha = dim ? 0.55 : 1;
+  ctx.fillStyle = BTN_RED; rr(ctx, x, y + (pressed ? 4 : 0), w, h, 34); ctx.fill();
+  ctx.font = '42px Fig800'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, x + w / 2, y + h / 2 + 15 + (pressed ? 4 : 0));
+  ctx.restore();
+}
+function retryPill(ctx, t) {
+  if (T.try == null) return;
+  const a = prog(t, T.try + 0.05, 0.15) * (1 - prog(t, T.try + 1.95, 0.2));
+  if (a <= 0) return;
+  const text = `${displayName(tryName)} isn’t on the list · try again`;
+  let size = 30; while (size > 20 && measureJ(ctx, text, 700, size, 0) > 760) size--;
+  const w = measureJ(ctx, text, 700, size, 0) + 72, h = 76, x = (W - w) / 2, y = RF2.stage.y + 40 + (1 - a) * -16;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.fillStyle = 'rgba(11,21,48,0.25)'; rr(ctx, x, y + 6, w, h, h / 2); ctx.fill();
+  ctx.fillStyle = BTN_RED; rr(ctx, x, y, w, h, h / 2); ctx.fill();
+  jost(ctx, 700, size); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(text, W / 2, y + h / 2 + size * 0.36);
+  ctx.restore();
+}
+
+// ---------------------------------------------------------------- the take-off: scene, plane, altitude, result card
+const TRAIL = { sx: -20, sy: 1642, ex: 720, ey: 760 }; // 40° from vertical
+function drawScene(ctx, t) {
+  const pc = easeInOut((t - T.climb0) / (T.climb1 - T.climb0));
+  const offY = -128 - 140 * (1 - pc); // the camera rises: the art moves down
+  const ft = t < T.climb0 ? FROM_FT : t >= T.climb1 ? TO_FT : ftAt(t);
+  const i0 = sceneIdx(FROM_FT);
+  const imgA = SCENE_IMG[SCENES[i0].img];
+  // sky above the art: the art's own top colour
+  ctx.fillStyle = SCENES[i0].img === 'J7' ? '#070E26' : '#10275A'; ctx.fillRect(0, 0, W, H);
+  ctx.drawImage(imgA, 0, offY, W, 1773);
+  if (T.cross != null) {
+    const k = clamp((t - T.cross) / 0.4 + 0.5);
+    if (k > 0) { ctx.globalAlpha = k; ctx.fillStyle = '#070E26'; ctx.fillRect(0, 0, W, Math.max(0, offY)); ctx.drawImage(SCENE_IMG[SCENES[1].img], 0, offY, W, 1773); ctx.globalAlpha = 1; }
+  }
+  return ft;
+}
+function planeShape(ctx, x, y, rotDeg, s, color = '#FFFFFF') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rotDeg * Math.PI / 180); ctx.scale(s, s); ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(0, -9); ctx.bezierCurveTo(1, -9, 1.6, -8, 1.6, -6.5); ctx.lineTo(1.6, -2.5); ctx.lineTo(8.5, 1.5); ctx.lineTo(8.5, 3.5); ctx.lineTo(1.6, 1.5);
+  ctx.lineTo(1.4, 5.5); ctx.lineTo(3.6, 7.3); ctx.lineTo(3.6, 8.8); ctx.lineTo(0, 7.8); ctx.lineTo(-3.6, 8.8); ctx.lineTo(-3.6, 7.3); ctx.lineTo(-1.4, 5.5);
+  ctx.lineTo(-1.6, 1.5); ctx.lineTo(-8.5, 3.5); ctx.lineTo(-8.5, 1.5); ctx.lineTo(-1.6, -2.5); ctx.lineTo(-1.6, -6.5); ctx.bezierCurveTo(-1.6, -8, -1, -9, 0, -9); ctx.closePath(); ctx.fill();
+  ctx.restore();
+}
+function shadowText(ctx, draw) { ctx.save(); ctx.shadowColor = 'rgba(7,14,38,0.45)'; ctx.shadowBlur = 18; ctx.shadowOffsetY = 3; draw(); ctx.restore(); }
+function takeoff(ctx, t) {
+  const ft = drawScene(ctx, t);
+  const pc = easeInOut((t - T.climb0) / (T.climb1 - T.climb0));
+  const u = lerp(0.42, 1, pc);
+  const px = lerp(TRAIL.sx, TRAIL.ex, u), py = lerp(TRAIL.sy, TRAIL.ey, u);
+  const appear = prog(t, T.lock + 0.4, 0.35);
+  // Legendary: a soft gold glow behind the plane
+  if (pickTier.k === 'l') {
+    const ga = prog(t, T.climb0, 0.6) * appear;
+    const g = ctx.createRadialGradient(px, py, 0, px, py, 400);
+    g.addColorStop(0, 'rgba(255,233,168,0.95)'); g.addColorStop(0.35, 'rgba(246,196,83,0.7)'); g.addColorStop(1, 'rgba(246,196,83,0)');
+    ctx.globalAlpha = ga; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px, py, 400, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
+  }
+  // the dashed trail and the plane
+  ctx.save(); ctx.globalAlpha = 0.9 * appear; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.setLineDash([27, 24]);
+  ctx.beginPath(); ctx.moveTo(TRAIL.sx, TRAIL.sy); ctx.lineTo(px - (TRAIL.ex - TRAIL.sx) * 0.03, py - (TRAIL.ey - TRAIL.sy) * 0.03); ctx.stroke(); ctx.restore();
+  ctx.globalAlpha = appear; planeShape(ctx, px, py, 40, 8.6); ctx.globalAlpha = 1;
+  // the words: LEGENDARY, the altitude, the level line
+  const ta = prog(t, T.lock + 0.45, 0.3);
+  ctx.save(); ctx.globalAlpha = ta;
+  if (pickTier.k === 'l') { const la = prog(t, T.climb0, 0.3); ctx.globalAlpha = ta * la; shadowText(ctx, () => spacedJ(ctx, 'LEGENDARY', W / 2, 478, 700, 34, '#F6C453', 0.36)); ctx.globalAlpha = ta; }
+  shadowText(ctx, () => { jost(ctx, 700, 134); ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(fmtFt(ft), W / 2, 618); });
+  const level = SCENES[sceneIdx(ft)].level;
+  shadowText(ctx, () => { ctx.font = '68px Yellowtail'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(level, W / 2, 712); });
+  ctx.restore();
+  // the result card slides up
+  if (t >= T.card) {
+    const s = easeOut((t - T.card) / 0.3);
+    const x = 70, w = 802, h = 270, y = lerp(RF2.floor + 20, 1040, s);
+    ctx.save();
+    ctx.fillStyle = LAND; rr(ctx, x, y, w, h, 30); ctx.fill();
+    ctx.save(); rr(ctx, x, y, w, h, 30); ctx.clip(); ctx.fillStyle = pickTier.body; ctx.fillRect(x, y, w, 64); ctx.restore();
+    ctx.strokeStyle = NAVY; ctx.lineWidth = 3.8; rr(ctx, x, y, w, h, 30); ctx.stroke();
+    const head = `${displayName(pickName).toUpperCase()} · ${pickTier.name.toUpperCase()}`;
+    let hs = 26; while (hs > 18 && measureJ(ctx, head, 700, hs, 0.15) > w - 60) hs--;
+    spacedJ(ctx, head, x + 30, y + 44, 700, hs, NAVY, 0.15, 'left');
+    jost(ctx, 700, 64); ctx.fillStyle = NAVY; ctx.textAlign = 'left'; ctx.fillText('+' + pickTier.pts.toLocaleString('en-US'), x + 30, y + 142);
+    jost(ctx, 700, 34); ctx.fillStyle = TIER_TEXT[pickTier.k]; ctx.textAlign = 'right'; ctx.fillText('▲ ' + fmtFt(pickTier.pts * 10), x + w - 30, y + 140);
+    jost(ctx, 500, 27); ctx.fillStyle = NAVY; ctx.textAlign = 'left';
+    const lines = wrap(ctx, card.clip.fact || card.fact, w - 60).slice(0, 2);
+    lines.forEach((l, i) => ctx.fillText(l, x + 30, y + 198 + i * 34));
+    ctx.restore();
+  }
+}
+
+// ---------------------------------------------------------------- the end card
+function ending(ctx, t) {
+  wall(ctx);
+  const a = prog(t, T.end, 0.4);
+  lockup(ctx, 300, 1.25, a);
+  // the five tier pips with a plane climbing over them
+  const s = 5.2, size = 16 * s, gap = 22 * s;
+  ['c', 'u', 'r', 'e', 'l'].forEach((k, i) => {
+    const p = prog(t, T.end + 0.25 + i * 0.08, 0.45, back);
+    if (p <= 0) return;
+    ctx.save(); ctx.globalAlpha = Math.min(1, p * 1.5);
+    const cx = W / 2 + (i - 2) * gap, cy = 820 - i * 34 + (1 - p) * 60;
+    ctx.translate(cx, cy); ctx.scale(p, p);
+    ctx.fillStyle = TIER[k].body; rr(ctx, -size / 2, -size / 2, size, size, 4 * s); ctx.fill(); ctx.strokeStyle = LAND; ctx.lineWidth = 6; ctx.stroke();
+    ctx.restore();
+    ctx.globalAlpha = Math.min(1, p * 1.5);
+    spacedJ(ctx, TIER[k].name.toUpperCase(), W / 2 + (i - 2) * gap, 820 - i * 34 + size / 2 + 34, 700, 17, TIER[k].body, 0.1);
+    ctx.globalAlpha = 1;
+  });
+  const fp = prog(t, T.end + 0.5, 1.4, easeInOut);
+  if (fp > 0) {
+    const sx = 120, sy = 900, ex = 960, ey = 620, px = lerp(sx, ex, fp), py = lerp(sy, ey, fp);
+    ctx.save(); ctx.globalAlpha = 0.85; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5; ctx.setLineDash([18, 16]); ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(px, py); ctx.stroke(); ctx.restore();
+    planeShape(ctx, px, py, 72, 5.2);
+  }
+  ctx.globalAlpha = prog(t, T.end + 0.9, 0.4);
+  ctx.font = '54px Fig700'; ctx.fillStyle = CREAM; ctx.textAlign = 'center'; ctx.fillText('How high can you fly?', W / 2, 1100);
+  ctx.font = '36px Fig600'; ctx.fillStyle = MUTED; ctx.fillText('Five new map cards every day. Free.', W / 2, 1158);
+  const by = 1206;
+  ctx.fillStyle = BTN_RED; rr(ctx, 208, by, 664, 128, 34); ctx.fill();
+  ctx.font = '46px Fig800'; ctx.fillStyle = '#FFFFFF'; ctx.fillText('Play today’s five', W / 2, by + 81);
+  jost(ctx, 600, 36); ctx.fillStyle = SKY; ctx.fillText('gamenightroom.com/daily', W / 2, by + 212);
+  ctx.globalAlpha = 1;
+}
+
+// ---------------------------------------------------------------- one frame
+function draw(ctx, t) {
+  if (t >= T.end) ending(ctx, t);
+  else {
+    const c = camAt(t);
+    const sceneA = prog(t, T.lock + 0.25, 0.4, easeInOut); // the map cross-fades to the scene
+    if (sceneA < 1) { drawMap(ctx, t, c); clouds(ctx, t); windowSeat(ctx, t); }
+    if (sceneA > 0) { ctx.save(); ctx.globalAlpha = sceneA; takeoff(ctx, t); ctx.restore(); }
+    if (t >= T.ui) {
+      const ui = prog(t, T.ui, 0.35, easeOut);
+      subHeader(ctx, t, prog(t, T.prompt, 0.3) * (1 - sceneA));
+      topBar(ctx, t, -(1 - ui) * (RF2.bar.y + RF2.bar.h + 20));
+      bottomBar(ctx, t, (1 - ui) * (H - RF2.floor + 20));
+      retryPill(ctx, t);
+    }
+    drawPin(ctx, t, c);
+  }
+  if (t >= T.end - 0.25 && t < T.end + 0.25) {
     ctx.globalAlpha = 1 - Math.abs(t - T.end) / 0.25; ctx.fillStyle = WALL; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
   }
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.06; ctx.drawImage(grain, 0, 0); ctx.restore();
@@ -717,7 +1024,7 @@ if (stillsArg) {
     if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
     // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify({ style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    fs.writeFileSync(evFile, JSON.stringify({ v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
     const here = path.dirname(new URL(import.meta.url).pathname);
     const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }

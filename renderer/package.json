@@ -14,7 +14,9 @@
     "@expo-google-fonts/figtree": "^0.4.1",
     "@expo-google-fonts/jost": "^0.4.2",
     "@expo-google-fonts/unbounded": "^0.4.1",
+    "@expo-google-fonts/yellowtail": "^0.4.1",
     "@napi-rs/canvas": "^1.2.1",
+    "@resvg/resvg-js": "^2.6.2",
     "d3-geo": "^3.1.2",
     "topojson-client": "^3.1.0",
     "world-atlas": "^2.0.2"

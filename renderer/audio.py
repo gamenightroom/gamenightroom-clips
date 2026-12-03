@@ -19,6 +19,7 @@ ev = json.load(open(sys.argv[1]))
 OUT = sys.argv[2]
 T = ev["T"]
 STYLE = ev.get("style", "C")
+V4 = ev.get("v") == 4
 DUR = float(ev["duration"])
 N = int(SR * DUR)
 rng = np.random.default_rng(11)
@@ -186,7 +187,7 @@ LEAD = {48: [76, 79, 81, 79], 45: [76, 74, 72, 74], 41: [81, 84, 81, 79], 43: [7
 bar = 0
 t0 = start
 while t0 < DUR:
-    winning = t0 >= T["take"] - 0.05
+    winning = t0 >= (T["climb1"] if V4 else T["take"]) - 0.05
     ending = t0 >= T["end"] - 0.05
     root, ch = (WIN if winning else PROG)[bar % 4]
     tones = [mf(m + 12) for m in ch] + [mf(ch[0] + 24)]
@@ -211,7 +212,7 @@ while t0 < DUR:
             k = arp[(b * 2 + h) % 8]
             add(music, tb + h * BEAT / 2, marimba(tones[k] * 2), 0.21, pan=-0.25 if h else 0.2, send=0.35)
     add(music, t0, pad([mf(m) for m in ch], 4 * BEAT + 0.3), 0.22 if not winning else 0.32, send=0.5)
-    lead_on = (T["land"] - 0.3 <= t0 < T["reveal"] - 1.0) or (winning and not ending)
+    lead_on = ((T["land"] - 0.3 <= t0 < (T["lock"] if V4 else T["reveal"] - 1.0)) or (winning and not ending))
     if lead_on:
         for b, m in enumerate(LEAD[(WIN if winning else PROG)[bar % 4][0]]):
             if m:
@@ -251,41 +252,87 @@ while tk < T["lock"] - 0.05:
 add(sfx, T["lock"], filt(noise(0.08), "low", 2500) * np.exp(-tt(0.08) / 0.015), 0.6)
 add(sfx, T["lock"] + 0.03, marimba(mf(79) * 1, 0.4), 0.35, send=0.3)
 add(sfx, T["lock"] + 0.13, marimba(mf(84) * 1, 0.6), 0.4, send=0.3)
-# zoom out
-add(sfx, T["zoomOut"], sweep_noise(0.6, 1800, 300, 0.4, lambda p: np.sin(np.pi * p)), 0.3, send=0.2)
-# the tiers light up: a card swish and a rising chime each, then the Legendary chord and sparkles
-chimes = [84, 86, 88, 91]
-for i in range(5):
-    ti = T["reveal"] + i * T["step"]
-    add(sfx, ti, sweep_noise(0.18, 1500, 5000, 0.35, lambda p: np.sin(np.pi * p)), 0.22, pan=-0.4 + 0.2 * i)
-    if i < 4:
-        add(sfx, ti, bell(mf(chimes[i]), 1.2, 0.35), 0.24, pan=-0.3 + 0.15 * i, send=0.5)
-    else:
-        for m, g in ((84, 0.25), (88, 0.22), (91, 0.22), (96, 0.18)):
-            add(sfx, ti, bell(mf(m), 2.0, 0.6), g, send=0.6)
-        for k in range(10):
-            add(sfx, ti + 0.1 + k * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
-# the gold wipe: a riser into the fanfare, a crash and confetti
-rd = T["take"] - T["wipe"] + 0.15
-tr = tt(rd)
-riser = np.sin(2 * np.pi * np.cumsum(220 * (6 ** (tr / rd))) / SR) * (tr / rd) ** 2
-add(sfx, T["wipe"] - 0.15, riser, 0.12, send=0.3)
-add(sfx, T["wipe"] - 0.15, sweep_noise(rd, 400, 6000, 0.4, lambda p: p ** 2), 0.35)
-add(sfx, T["take"], brass([mf(60), mf(64), mf(67), mf(72)], 1.8), 0.55, send=0.35)
-add(sfx, T["take"], crash(), 0.5, send=0.3)
-add(sfx, T["take"], kick(), 0.8)
-for k in range(40):
-    add(sfx, T["take"] + rng.random() * 1.4, filt(noise(0.012), "high", 3000) * np.exp(-tt(0.012) / 0.003), 0.08, pan=rng.uniform(-0.9, 0.9))
-# the ending: a whoosh in, the cards pop in, a final chord
-add(sfx, T["end"] - 0.3, sweep_noise(0.45, 400, 2500, 0.4, lambda p: np.sin(np.pi * p)), 0.3)
-for i in range(5):
-    add(sfx, T["end"] + 0.25 + i * 0.09, pop(500 + 60 * i, 1000 + 80 * i), 0.14, pan=-0.5 + 0.25 * i, send=0.3)
-add(sfx, T["end"] + 0.95, bell(mf(84), 1.6, 0.5), 0.18, send=0.6)
+if V4:
+    # a wrong try: the lock click and a soft two-note buzz
+    if T.get("try") is not None:
+        add(sfx, T["try"], filt(noise(0.06), "low", 2500) * np.exp(-tt(0.06) / 0.012), 0.5)
+        for k, f in enumerate((233, 196)):
+            tb = tt(0.13)
+            buzz = np.sign(np.sin(2 * np.pi * f * tb)) * 0.5 + np.sin(2 * np.pi * f * tb)
+            add(sfx, T["try"] + 0.05 + k * 0.14, filt(buzz, "low", 1400) * np.minimum(1, tb / 0.01) * np.exp(-tb / 0.09), 0.22)
+    # boarded: a bright ding after the lock confirm
+    add(sfx, T["lock"] + 0.25, bell(mf(91), 1.2, 0.4), 0.2, send=0.5)
+    # the map gives way to the sky
+    add(sfx, T["lock"] + 0.25, sweep_noise(0.55, 350, 2400, 0.4, lambda p: np.sin(np.pi * p)), 0.32, send=0.2)
+    # the climb: an engine swell rising with the count, and the counter ticking
+    cd = T["climb1"] - T["climb0"]
+    tc_ = tt(cd + 0.4)
+    eng = np.sin(2 * np.pi * np.cumsum(110 + 260 * np.clip(tc_ / cd, 0, 1) ** 1.4) / SR)
+    eng += 0.5 * np.sin(2 * np.pi * np.cumsum(2 * (110 + 260 * np.clip(tc_ / cd, 0, 1) ** 1.4)) / SR)
+    eng = filt(eng, "low", 1800) * np.minimum(1, tc_ / 0.3) * np.clip((cd + 0.4 - tc_) / 0.4, 0, 1)
+    add(sfx, T["climb0"], eng, 0.12, send=0.25)
+    add(sfx, T["climb0"], sweep_noise(cd + 0.3, 300, 3500, 0.4, lambda p: np.minimum(1, p * 3) * (1 - p * 0.3)), 0.2)
+    k = 0.0
+    while k < cd:
+        rate = 0.11 - 0.06 * (k / cd)
+        add(sfx, T["climb0"] + k, tick(2200 + 900 * (k / cd)), 0.07, pan=0.2)
+        k += rate
+    if T.get("cross") is not None:
+        for m, g in ((91, 0.14), (96, 0.12)):
+            add(sfx, T["cross"], bell(mf(m), 1.4, 0.4), g, send=0.6)
+    # Legendary lands: the chord, sparkles and a small fanfare
+    ti = T["climb1"]
+    for m, g in ((84, 0.24), (88, 0.21), (91, 0.21), (96, 0.17)):
+        add(sfx, ti, bell(mf(m), 2.0, 0.6), g, send=0.6)
+    for k2 in range(10):
+        add(sfx, ti + 0.1 + k2 * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
+    add(sfx, ti, brass([mf(60), mf(64), mf(67), mf(72)], 1.5), 0.38, send=0.35)
+    add(sfx, ti, crash(1.6), 0.25, send=0.3)
+    # the result card slides up
+    add(sfx, T["card"], sweep_noise(0.25, 1200, 4200, 0.35, lambda p: np.sin(np.pi * p)), 0.2)
+    add(sfx, T["card"] + 0.22, pop(420, 840), 0.18, send=0.3)
+    # the end card
+    add(sfx, T["end"] - 0.3, sweep_noise(0.45, 400, 2500, 0.4, lambda p: np.sin(np.pi * p)), 0.3)
+    for i in range(5):
+        add(sfx, T["end"] + 0.25 + i * 0.08, pop(500 + 60 * i, 1000 + 80 * i), 0.14, pan=-0.5 + 0.25 * i, send=0.3)
+    add(sfx, T["end"] + 0.5, sweep_noise(1.3, 600, 2000, 0.35, lambda p: np.sin(np.pi * p)), 0.12, pan=0.3)
+    add(sfx, T["end"] + 0.95, bell(mf(84), 1.6, 0.5), 0.18, send=0.6)
+if not V4:
+  # zoom out
+  add(sfx, T["zoomOut"], sweep_noise(0.6, 1800, 300, 0.4, lambda p: np.sin(np.pi * p)), 0.3, send=0.2)
+  # the tiers light up: a card swish and a rising chime each, then the Legendary chord and sparkles
+  chimes = [84, 86, 88, 91]
+  for i in range(5):
+      ti = T["reveal"] + i * T["step"]
+      add(sfx, ti, sweep_noise(0.18, 1500, 5000, 0.35, lambda p: np.sin(np.pi * p)), 0.22, pan=-0.4 + 0.2 * i)
+      if i < 4:
+          add(sfx, ti, bell(mf(chimes[i]), 1.2, 0.35), 0.24, pan=-0.3 + 0.15 * i, send=0.5)
+      else:
+          for m, g in ((84, 0.25), (88, 0.22), (91, 0.22), (96, 0.18)):
+              add(sfx, ti, bell(mf(m), 2.0, 0.6), g, send=0.6)
+          for k in range(10):
+              add(sfx, ti + 0.1 + k * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
+  # the gold wipe: a riser into the fanfare, a crash and confetti
+  rd = T["take"] - T["wipe"] + 0.15
+  tr = tt(rd)
+  riser = np.sin(2 * np.pi * np.cumsum(220 * (6 ** (tr / rd))) / SR) * (tr / rd) ** 2
+  add(sfx, T["wipe"] - 0.15, riser, 0.12, send=0.3)
+  add(sfx, T["wipe"] - 0.15, sweep_noise(rd, 400, 6000, 0.4, lambda p: p ** 2), 0.35)
+  add(sfx, T["take"], brass([mf(60), mf(64), mf(67), mf(72)], 1.8), 0.55, send=0.35)
+  add(sfx, T["take"], crash(), 0.5, send=0.3)
+  add(sfx, T["take"], kick(), 0.8)
+  for k in range(40):
+      add(sfx, T["take"] + rng.random() * 1.4, filt(noise(0.012), "high", 3000) * np.exp(-tt(0.012) / 0.003), 0.08, pan=rng.uniform(-0.9, 0.9))
+  # the ending: a whoosh in, the cards pop in, a final chord
+  add(sfx, T["end"] - 0.3, sweep_noise(0.45, 400, 2500, 0.4, lambda p: np.sin(np.pi * p)), 0.3)
+  for i in range(5):
+      add(sfx, T["end"] + 0.25 + i * 0.09, pop(500 + 60 * i, 1000 + 80 * i), 0.14, pan=-0.5 + 0.25 * i, send=0.3)
+  add(sfx, T["end"] + 0.95, bell(mf(84), 1.6, 0.5), 0.18, send=0.6)
 
 # ------------------------------------------------------------------ mix
 # duck the music under the big moments
 duck = np.ones(N)
-for c, d, g in ((T["land"], 0.25, 0.6), (T["take"], 0.9, 0.55), (T["reveal"] + 4 * T["step"], 0.6, 0.7)):
+for c, d, g in (((T["land"], 0.25, 0.6), (T["climb1"], 0.9, 0.55), (T["lock"] + 0.25, 0.5, 0.75)) if V4 else ((T["land"], 0.25, 0.6), (T["take"], 0.9, 0.55), (T["reveal"] + 4 * T["step"], 0.6, 0.7))):
     i0, i1 = int(c * SR), int((c + d) * SR)
     duck[i0:i1] = np.minimum(duck[i0:i1], np.linspace(g, 1, max(1, i1 - i0)))
 # fade the music in and out
