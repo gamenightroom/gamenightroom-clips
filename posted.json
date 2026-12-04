@@ -192,6 +192,35 @@
     "tiktok",
     "youtube"
    ]
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "15:40",
+   "kind": "howto",
+   "file": "clips/h-start-a-party.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "tiktok": "6b134f727dfe7571aa0d810c",
+    "instagram": "6b134df5eaa13026b61e1e86"
+   },
+   "note": "YouTube on Dec 7 19:00 (YouTube was at 3 for Dec 4)"
+  },
+  {
+   "date": "2026-12-04",
+   "slot": "18:40",
+   "kind": "howto",
+   "file": "clips/h-ways-to-play.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "instagram": "6b134e07eaa13026b61e242d"
+   },
+   "note": "TikTok scheduled at 17:02 once the queue frees; YouTube on Dec 8 19:00"
   }
  ]
 }
