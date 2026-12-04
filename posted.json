@@ -124,6 +124,16 @@
    "pick": "Chile",
    "file": "clips/q-rf-003-mens-world-cup-hosts.mp4",
    "look": "q"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "20:00",
+   "kind": "rarest-finds",
+   "day": 3,
+   "card": "mediterranean-coast",
+   "pick": "Slovenia",
+   "file": "clips/q-rf-003-mediterranean-coast.mp4",
+   "look": "q"
   }
  ]
 }
