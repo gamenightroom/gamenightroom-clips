@@ -160,28 +160,52 @@ function lidCard(ctx, key, cx, cy, w, alpha = 1, rot = 0) {
 // Aman (Dec 4): open on the question, big and alone, so viewers know what to think about from the first frame.
 // Then a 0.4 s hand-off into the game. The thumbnail (frame 0.1 s) is this screen too.
 const INTRO = 2.0, XF = 0.4;
-function promptScreen(ctx, t, o, k = 0) {
+
+// Fit the prompt as big as it goes, centred near y 860. A line that reaches below y 900 must stay inside x 208–872 (the apps' buttons sit on the right).
+function fitPrompt(ctx, text, C = 860) { // 3 lines at most, unless 4 lines make the text at least 10% bigger without leaving a short word alone
+  const r3 = fitPromptN(ctx, text, C, 3), r4 = fitPromptN(ctx, text, C, 4);
+  const r = r4 && !r4.orphan && (!r3 || r4.size >= r3.size * 1.1) ? r4 : r3;
+  if (r) return r;
+  ctx.font = '72px Fig800'; return { size: 72, lh: 78, top: 700, lines: wrap(ctx, text, 664) };
+}
+function promptSplits(words, n) { // every way to cut the words into n lines
+  const out = [], rec = (start, k, acc) => {
+    if (k === 1) { out.push([...acc, words.slice(start).join(' ')]); return; }
+    for (let i = start + 1; i <= words.length - k + 1; i++) rec(i, k - 1, [...acc, words.slice(start, i).join(' ')]);
+  };
+  if (words.length >= n) rec(0, n, []);
+  return out;
+}
+function fitPromptN(ctx, text, C, maxN) { // the biggest size that fits in maxN lines; at that size the most even split wins
+  const words = text.split(' '), isOrphan = (l) => !l.includes(' ') && l.replace(/[^A-Za-z0-9]/g, '').length <= 4;
+  for (let s = 136; s >= 72; s -= 2) {
+    ctx.font = `${s}px Fig800`;
+    const lh = Math.round(s * 1.08);
+    for (let n = 1; n <= maxN; n++) {
+      const top = Math.round(C - (n * lh) / 2);
+      const widths = Array.from({ length: n }, (_, i) => (top + (i + 1) * lh > 900 ? 664 : 860));
+      let best = null, bestScore = Infinity;
+      for (const lines of promptSplits(words, n)) {
+        const ws = lines.map((l) => ctx.measureText(l).width);
+        if (ws.some((w, i) => w > widths[i])) continue;
+        const score = Math.max(...ws) - Math.min(...ws) + (n > 1 && lines.some(isOrphan) ? 5000 : 0);
+        if (score < bestScore) { bestScore = score; best = lines; }
+      }
+      if (best) return { size: s, lh, top, lines: best, orphan: bestScore >= 5000 };
+    }
+  }
+  return null;
+}
+function drawPrompt(ctx, text, ink, t, intro) {
+  const P = fitPrompt(ctx, text), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
+  ctx.save(); ctx.translate(540, 860); ctx.scale(z, z); ctx.translate(-540, -860);
+  ctx.font = `${P.size}px Fig800`; ctx.fillStyle = ink; ctx.textAlign = 'center';
+  P.lines.forEach((l, i) => ctx.fillText(l, W / 2, P.top + Math.round(P.size * 0.86) + i * P.lh));
+  ctx.restore();
+}
+function promptScreen(ctx, t, o, k = 0) { // Aman (Dec 4, 12:19): just the question, big and centred, nothing else
   ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
-  header(ctx, o.ink);
-  ctx.save(); ctx.translate(0, -80 * easeInOut(k));
-  const { size, lines } = fitLines(ctx, o.q, 'Fig800', 108, 76, 820, 3);
-  const lh = Math.round(size * 1.1), top = Math.round(712 - (lines.length * lh) / 2);
-  pill(ctx, o.eyebrow, W / 2, top - 96, o.ink, o.bg, 26);
-  const z = 1 + 0.03 * clamp(t / INTRO); // a slow push-in keeps the still frame alive
-  ctx.save(); ctx.translate(540, 712); ctx.scale(z, z); ctx.translate(-540, -712);
-  ctx.font = `${size}px Fig800`; ctx.fillStyle = o.ink; ctx.textAlign = 'center';
-  lines.forEach((l, i) => ctx.fillText(l, W / 2, top + Math.round(size * 0.8) + i * lh));
-  ctx.restore();
-  ctx.globalAlpha = 0.9; ctx.font = '46px Fig700'; ctx.fillStyle = o.ink; ctx.textAlign = 'center'; ctx.fillText(o.sub, W / 2, 972);
-  ctx.globalAlpha = 1;
-  o.crew.forEach((kind, i) => { // the players think it over
-    const n = o.crew.length, x = 540 + (i - (n - 1) / 2) * 150, bob = Math.sin(t * 4 + i * 1.3);
-    character(ctx, kind, x, 1150 + bob * 5, 96);
-    ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 4 + i * 1.3 + 1)); ctx.font = '48px Fig800'; ctx.fillStyle = o.ink; ctx.textAlign = 'center';
-    ctx.fillText('?', x + 46, 1072 - bob * 6); ctx.restore();
-  });
-  ctx.restore();
-  o.cta(ctx);
+  ctx.save(); ctx.translate(0, -80 * easeInOut(k)); drawPrompt(ctx, o.q, o.ink, t, INTRO); ctx.restore();
 }
 
 // ================================================================ GUESS
