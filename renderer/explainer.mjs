@@ -119,26 +119,59 @@ function guides(ctx) {
 }
 
 // ---------------------------------------------------------------- the phone
-// Screen 560 wide (the board's 402 px at 1.393×), a status bar, a thin bezel. Right edge 836, clear of the apps' buttons (x > 872).
-const SW = 560, PH = Math.round(SW * 660 / 402), SB = 48, BZ = 16, PW = SW + 2 * BZ, PHH = PH + SB + 2 * BZ, PX = (W - PW) / 2, PY = 600;
-const SC = SW / 402;
-const bx = (x) => PX + BZ + x * SC, by = (y) => PY + BZ + SB + y * SC;
+// An iPhone 16 Pro at true proportions: 402 × 874 pt, drawn at S px per pt. Safari: the status bar (62 pt) with the Dynamic Island,
+// the page (the board's 402 × 660), then Safari's bottom bar with the address pill and the home indicator (152 pt).
+// The page ends at y ~1521, clear of the apps' bottom overlay (y > 1620); Safari's own bar can sit under it. Right edge ~813 (< 872).
+const S = 1.27, SW = Math.round(402 * S), SH = Math.round(874 * S), TOPB = Math.round(62 * S), PH = Math.round(660 * S), BOT = SH - TOPB - PH;
+const BZ = 13, RIM = 5, FR = BZ + RIM, PW = SW + 2 * FR, PHH = SH + 2 * FR, PX = Math.round((W - PW) / 2), PY = 588, SR = Math.round(55 * S);
+const SC = S;
 const shots = {};
-async function shot(name) { if (!shots[name]) { const img = await loadImage(fs.readFileSync(path.join(SCREENS, name + '.png'))); const c = createCanvas(4, 4), g = c.getContext('2d'); g.drawImage(img, 0, 0, 4, 4, 0, 0, 4, 4); const d = g.getImageData(1, 1, 1, 1).data; shots[name] = { img, top: `rgb(${d[0]},${d[1]},${d[2]})` }; } return shots[name]; }
-function statusBar(ctx, color, x, y) {
-  ctx.fillStyle = color; ctx.fillRect(x, y, SW, SB + 2);
-  ctx.fillStyle = '#F6E9D7'; ctx.font = '25px Fig700'; ctx.textAlign = 'left'; ctx.fillText('9:41', x + 44, y + 34);
-  ctx.fillStyle = '#000'; rr(ctx, x + SW / 2 - 72, y + 9, 144, 34, 17); ctx.fill();
-  ctx.fillStyle = '#F6E9D7'; for (let i = 0; i < 4; i++) rr(ctx, x + SW - 128 + i * 9, y + 31 - (i + 1) * 4.5, 6, (i + 1) * 4.5, 1.5), ctx.fill();
-  ctx.strokeStyle = '#F6E9D7'; ctx.lineWidth = 2; rr(ctx, x + SW - 80, y + 16, 38, 18, 5); ctx.stroke(); rr(ctx, x + SW - 77, y + 19, 28, 12, 3); ctx.fill(); ctx.fillRect(x + SW - 40, y + 21, 3, 8);
+async function shot(name) {
+  if (!shots[name]) {
+    const img = await loadImage(fs.readFileSync(path.join(SCREENS, name + '.png')));
+    const c = createCanvas(img.width, img.height), g = c.getContext('2d'); g.drawImage(img, 0, 0);
+    const px = (x, y) => { const d = g.getImageData(x, y, 1, 1).data; return `rgb(${d[0]},${d[1]},${d[2]})`; };
+    shots[name] = { img, top: px(2, 2), bottom: px(2, img.height - 2) };
+  }
+  return shots[name];
 }
+function statusBar(ctx, color, x, y) {
+  ctx.fillStyle = color; ctx.fillRect(x, y, SW, TOPB + 1);
+  ctx.fillStyle = '#FFFFFF'; ctx.font = `${Math.round(17 * S)}px Fig700`; ctx.textAlign = 'center'; ctx.fillText('9:41', x + 64 * S, y + 39 * S);
+  ctx.fillStyle = '#000'; rr(ctx, x + SW / 2 - 63 * S, y + 11 * S, 126 * S, 37 * S, 18.5 * S); ctx.fill();
+  const rx = x + SW - 92 * S, cy = y + 33 * S; ctx.fillStyle = '#FFFFFF';
+  for (let i = 0; i < 4; i++) { const h = (4 + i * 2.6) * S; rr(ctx, rx + i * 5 * S, cy + 3 * S - h, 3.2 * S, h, 1 * S); ctx.fill(); }
+  ctx.lineWidth = 1.6 * S; ctx.strokeStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(rx + 30 * S, cy + 3 * S, 2 * S, 0, Math.PI * 2); ctx.fill();
+  for (const r of [5.5, 9]) { ctx.beginPath(); ctx.arc(rx + 30 * S, cy + 3 * S, r * S, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke(); }
+  ctx.globalAlpha = 0.45; rr(ctx, rx + 44 * S, cy - 7 * S, 25 * S, 12 * S, 3.5 * S); ctx.stroke(); ctx.globalAlpha = 1;
+  rr(ctx, rx + 46 * S, cy - 5 * S, 19 * S, 8 * S, 2 * S); ctx.fill(); ctx.globalAlpha = 0.45; rr(ctx, rx + 70 * S, cy - 3 * S, 1.6 * S, 4 * S, 0.8 * S); ctx.fill(); ctx.globalAlpha = 1;
+}
+function safariBar(ctx, color, x, y) { // iOS Safari's compact bottom bar: back, the address pill, more; then the home indicator
+  ctx.fillStyle = color; ctx.fillRect(x, y - 1, SW, BOT + 1);
+  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(x, y - 1, SW, BOT + 1);
+  const cy = y + 40 * S, h = 48 * S;
+  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.beginPath(); ctx.arc(x + 40 * S, cy, h / 2, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + SW - 40 * S, cy, h / 2, 0, Math.PI * 2); ctx.fill();
+  rr(ctx, x + 72 * S, cy - h / 2, SW - 144 * S, h, h / 2); ctx.fill();
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.6 * S; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); ctx.moveTo(x + 44 * S, cy - 8 * S); ctx.lineTo(x + 36 * S, cy); ctx.lineTo(x + 44 * S, cy + 8 * S); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; for (const d of [-7, 0, 7]) { ctx.beginPath(); ctx.arc(x + SW - 40 * S + d * S, cy, 1.9 * S, 0, Math.PI * 2); ctx.fill(); }
+  ctx.font = `${Math.round(16 * S)}px Fig600`; ctx.textAlign = 'center'; const tw = ctx.measureText('gamenightroom.com').width, tx = x + SW / 2 + 8 * S;
+  ctx.fillText('gamenightroom.com', tx, cy + 5.5 * S);
+  const lx = tx - tw / 2 - 14 * S; ctx.lineWidth = 1.6 * S; rr(ctx, lx - 5 * S, cy - 2 * S, 10 * S, 8 * S, 1.6 * S); ctx.fill();
+  ctx.beginPath(); ctx.arc(lx, cy - 2 * S, 3.4 * S, Math.PI, 0); ctx.stroke();
+  ctx.fillStyle = 'rgba(255,255,255,0.9)'; rr(ctx, x + SW / 2 - 67 * S, y + BOT - 13 * S, 134 * S, 5 * S, 2.5 * S); ctx.fill();
+}
+const bx = (x) => PX + FR + x * S, by = (y) => PY + FR + TOPB + y * S;
 // the page area at time t: screens [{t, s: name, tr: 'slide'|'back'|'fade'|'cut'}]
 function page(ctx, P, t, x, y) {
   const list = P.screens; let i = 0; while (i + 1 < list.length && list[i + 1].t <= t) i++;
   const cur = list[i], prev = list[i - 1], d = cur.tr === 'fade' ? 0.28 : 0.42, k = prev && cur.tr !== 'cut' ? prog(t, cur.t, d, easeInOut) : 1;
   const sc = shots[cur.s], sp = prev ? shots[prev.s] : null;
   statusBar(ctx, sc.top, x, y);
-  const py = y + SB;
+  const py = y + TOPB;
+  safariBar(ctx, sc.bottom, x, py + PH);
   ctx.save(); ctx.beginPath(); ctx.rect(x, py, SW, PH); ctx.clip();
   if (k >= 1 || !sp) ctx.drawImage(sc.img, x, py, SW, PH);
   else if (cur.tr === 'fade') { ctx.drawImage(sp.img, x, py, SW, PH); ctx.globalAlpha = k; ctx.drawImage(sc.img, x, py, SW, PH); ctx.globalAlpha = 1; }
@@ -146,36 +179,42 @@ function page(ctx, P, t, x, y) {
   // spotlights: dim the page around one board rect, with a gold ring
   for (const h of P.spots || []) {
     const a = Math.min(prog(t, h.t0, 0.25), 1 - prog(t, h.t1, 0.25)); if (a <= 0) continue;
-    const [rx, ry, rw, rh] = [bx(h.r[0]) - PX - BZ + x, py + h.r[1] * SC, h.r[2] * SC, h.r[3] * SC], rad = (h.rad || 20) * SC;
-    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,12,10,0.55)'; ctx.beginPath(); ctx.rect(x, py, SW, PH); ctx.moveTo(rx + rad, ry); ctx.arcTo(rx, ry, rx, ry + rh, rad); ctx.arcTo(rx, ry + rh, rx + rw, ry + rh, rad); ctx.arcTo(rx + rw, ry + rh, rx + rw, ry, rad); ctx.arcTo(rx + rw, ry, rx, ry, rad); ctx.closePath(); ctx.fill('evenodd');
+    const rx = x + h.r[0] * S, ry = py + h.r[1] * S, rw = h.r[2] * S, rh = h.r[3] * S, rad = (h.rad || 20) * S;
+    ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = 'rgba(8,12,10,0.55)'; ctx.beginPath(); ctx.rect(x, py, SW, PH);
+    ctx.moveTo(rx + rad, ry); ctx.arcTo(rx, ry, rx, ry + rh, rad); ctx.arcTo(rx, ry + rh, rx + rw, ry + rh, rad); ctx.arcTo(rx + rw, ry + rh, rx + rw, ry, rad); ctx.arcTo(rx + rw, ry, rx, ry, rad); ctx.closePath(); ctx.fill('evenodd');
     ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = 5; rr(ctx, rx - 4, ry - 4, rw + 8, rh + 8, rad + 4); ctx.stroke(); ctx.restore();
   }
   // joins: a gold burst on a seat
   for (const j of P.pops || []) {
     const p = (t - j.t) / 0.6; if (p < 0 || p > 1) continue;
-    const cx = x + j.x * SC, cy = py + j.y * SC;
-    ctx.save(); ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = 6 * (1 - p) + 1; ctx.beginPath(); ctx.arc(cx, cy, 30 + 50 * easeOut(p), 0, Math.PI * 2); ctx.stroke();
-    for (let r = 0; r < 8; r++) { const a2 = r * Math.PI / 4, r0 = 44 + 40 * easeOut(p); ctx.beginPath(); ctx.moveTo(cx + Math.cos(a2) * r0, cy + Math.sin(a2) * r0); ctx.lineTo(cx + Math.cos(a2) * (r0 + 14), cy + Math.sin(a2) * (r0 + 14)); ctx.stroke(); }
+    const cx = x + j.x * S, cy = py + j.y * S;
+    ctx.save(); ctx.globalAlpha = 1 - p; ctx.strokeStyle = '#E9C46A'; ctx.lineWidth = 6 * (1 - p) + 1; ctx.beginPath(); ctx.arc(cx, cy, 24 + 30 * easeOut(p), 0, Math.PI * 2); ctx.stroke();
     ctx.restore();
   }
-  // taps: a press, then a ring
+  // taps: a press (held for hold-buttons), then a ring
   for (const tp of P.taps || []) {
-    const p = t - tp.t; if (p < -0.18 || p > 0.6) continue;
-    const cx = x + tp.x * SC, cy = py + tp.y * SC;
+    const hold = tp.hold || 0, p = t - tp.t; if (p < -0.18 || p > 0.6 + hold) continue;
+    const cx = x + tp.x * S, cy = py + tp.y * S;
     ctx.save();
-    if (p < 0.12) { const a = clamp((p + 0.18) / 0.18); ctx.globalAlpha = 0.85 * a; ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(cx, cy, 40 - 6 * clamp(p / 0.12 + 1), 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke(); }
-    else { const q = (p - 0.12) / 0.48; ctx.globalAlpha = 1 - q; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, 36 + 46 * easeOut(q), 0, Math.PI * 2); ctx.stroke(); }
+    if (p < 0.12 + hold) { const a = clamp((p + 0.18) / 0.18); ctx.globalAlpha = 0.85 * a; ctx.fillStyle = 'rgba(255,255,255,0.55)'; ctx.beginPath(); ctx.arc(cx, cy, 36 - 6 * clamp(p / 0.12 + 1), 0, Math.PI * 2); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 4; ctx.stroke();
+      if (hold && p > 0) { ctx.globalAlpha = 1; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, 48, -Math.PI / 2, -Math.PI / 2 + 2 * Math.PI * clamp(p / hold)); ctx.stroke(); } }
+    else { const q = (p - 0.12 - hold) / 0.48; ctx.globalAlpha = 1 - q; ctx.strokeStyle = '#fff'; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, cy, 34 + 42 * easeOut(q), 0, Math.PI * 2); ctx.stroke(); }
     ctx.restore();
   }
   ctx.restore();
 }
 function phone(ctx, P, t, dy = 0, alpha = 1) {
   if (alpha <= 0) return;
-  const x = PX, y = PY + dy;
+  const x = PX, y = PY + dy, OR = SR + FR;
   ctx.save(); ctx.globalAlpha = alpha;
-  shadow(ctx, () => { ctx.fillStyle = '#0B0B0F'; rr(ctx, x, y, PW, PHH, 84); ctx.fill(); }, 50, 0.38, 22);
-  ctx.strokeStyle = '#34343C'; ctx.lineWidth = 3; rr(ctx, x + 1.5, y + 1.5, PW - 3, PHH - 3, 83); ctx.stroke();
-  ctx.save(); rr(ctx, x + BZ, y + BZ, SW, PH + SB, 68); ctx.clip(); page(ctx, P, t, x + BZ, y + BZ); ctx.restore();
+  // side buttons: action and volume on the left, power and camera control on the right
+  ctx.fillStyle = '#2E2E33';
+  for (const [bx0, by0, bh] of [[-3.5, 190, 44], [-3.5, 262, 78], [-3.5, 356, 78], [PW - 1.5, 300, 118], [PW - 1.5, 560, 64]]) { rr(ctx, x + bx0, y + by0, 5, bh, 2.5); ctx.fill(); }
+  shadow(ctx, () => { ctx.fillStyle = '#3A3A40'; rr(ctx, x, y, PW, PHH, OR); ctx.fill(); }, 50, 0.36, 22);
+  const g = ctx.createLinearGradient(x, y, x + PW, y + PHH); g.addColorStop(0, '#5C5C63'); g.addColorStop(0.5, '#2C2C31'); g.addColorStop(1, '#4A4A50');
+  ctx.fillStyle = g; rr(ctx, x, y, PW, PHH, OR); ctx.fill();
+  ctx.fillStyle = '#050506'; rr(ctx, x + RIM, y + RIM, PW - 2 * RIM, PHH - 2 * RIM, OR - RIM); ctx.fill();
+  ctx.save(); rr(ctx, x + FR, y + FR, SW, SH, SR); ctx.clip(); page(ctx, P, t, x + FR, y + FR); ctx.restore();
   ctx.restore();
 }
 
@@ -192,11 +231,11 @@ const CLIPS = {
       { t: 2.9, eyebrow: 'STEP 2 OF 3', title: 'Friends join with the code', sub: 'They scan the QR or type it in' },
       { t: 6.9, eyebrow: 'STEP 3 OF 3', title: 'Pick a game. Everyone’s in.', sub: '27 free games, on everyone’s phone' },
     ],
-    screens: [{ t: 0, s: 'choose' }, { t: 1.95, s: 'invite1', tr: 'slide' }, { t: 4.2, s: 'invite2', tr: 'cut' }, { t: 5.3, s: 'invite3', tr: 'cut' }, { t: 7.9, s: 'pick', tr: 'slide' }],
-    taps: [{ t: 1.55, x: 201, y: 211 }, { t: 7.5, x: 201, y: 610 }, { t: 9.35, x: 201, y: 550 }],
-    spots: [{ t0: 3.15, t1: 3.95, r: [50, 150, 302, 62], rad: 12 }],
-    pops: [{ t: 4.2, x: 150.75, y: 300 }, { t: 5.3, x: 251.25, y: 300 }],
-    sfx: [{ t: 1.55, k: 'thunk', n: 0 }, { t: 1.95, k: 'swish' }, { t: 4.2, k: 'pop' }, { t: 5.3, k: 'pop' }, { t: 7.5, k: 'thunk', n: 1 }, { t: 7.9, k: 'swish' }, { t: 9.35, k: 'thunk', n: 2 }],
+    screens: [{ t: 0, s: 'choose' }, { t: 1.95, s: 'LB5_Alone', tr: 'slide' }, { t: 4.3, s: 'LB5_Two', tr: 'cut' }, { t: 5.4, s: 'LB5_Three', tr: 'cut' }, { t: 7.9, s: 'pick', tr: 'slide' }],
+    taps: [{ t: 1.55, x: 201, y: 211 }, { t: 7.5, x: 201, y: 550 }, { t: 9.35, x: 201, y: 550 }],
+    spots: [{ t0: 3.1, t1: 4.0, r: [44, 116, 314, 64], rad: 10 }],
+    pops: [{ t: 4.3, x: 229, y: 312 }, { t: 5.4, x: 59, y: 360 }],
+    sfx: [{ t: 1.55, k: 'thunk', n: 0 }, { t: 1.95, k: 'swish' }, { t: 4.3, k: 'pop' }, { t: 5.4, k: 'pop' }, { t: 7.5, k: 'thunk', n: 1 }, { t: 7.9, k: 'swish' }, { t: 9.35, k: 'thunk', n: 2 }],
     end: { t: 10.3, title: 'Game night, sorted.', sub: 'Start a party. Friends join in seconds.', cta: 'Start a party · link in bio' },
     fin: 14.0,
   },
@@ -207,16 +246,36 @@ const CLIPS = {
       { t: 0, eyebrow: 'WAY 1', title: 'Everyone’s phones', sub: 'Start a party. Friends join on their own phones.' },
       { t: 3.5, eyebrow: 'WAY 2', title: 'One phone', sub: 'Pass it around once, then play face to face.' },
       { t: 7.0, eyebrow: 'WAY 3', title: 'Just me', sub: 'Solo games, with a new five every day.' },
+      { t: 10.5, eyebrow: 'COMING SOON', title: 'Online', sub: 'Play with people anywhere, any night.' },
     ],
-    screens: [{ t: 0, s: 'choose' }, { t: 1.55, s: 'invite3', tr: 'slide' }, { t: 3.5, s: 'choose', tr: 'back' }, { t: 5.05, s: 'onephone', tr: 'slide' }, { t: 7.0, s: 'choose', tr: 'back' }, { t: 8.55, s: 'solo', tr: 'slide' }],
-    spots: [{ t0: 0.45, t1: 1.45, r: [17, 160, 368, 102] }, { t0: 3.95, t1: 4.95, r: [17, 274, 368, 102] }, { t0: 7.45, t1: 8.45, r: [17, 388, 368, 102] }],
+    screens: [{ t: 0, s: 'choose' }, { t: 1.55, s: 'LB5_Three', tr: 'slide' }, { t: 3.5, s: 'choose', tr: 'back' }, { t: 5.05, s: 'onephone', tr: 'slide' }, { t: 7.0, s: 'choose', tr: 'back' }, { t: 8.55, s: 'solo', tr: 'slide' }, { t: 10.5, s: 'choose_online', tr: 'back' }],
+    spots: [{ t0: 0.45, t1: 1.45, r: [17, 160, 368, 102] }, { t0: 3.95, t1: 4.95, r: [17, 274, 368, 102] }, { t0: 7.45, t1: 8.45, r: [17, 388, 368, 102] }, { t0: 11.0, t1: 13.4, r: [17, 502, 368, 102] }],
     taps: [{ t: 1.15, x: 201, y: 211 }, { t: 4.65, x: 201, y: 325 }, { t: 8.15, x: 201, y: 439 }],
-    sfx: [{ t: 1.15, k: 'thunk', n: 0 }, { t: 1.55, k: 'swish' }, { t: 3.5, k: 'swish' }, { t: 4.65, k: 'thunk', n: 1 }, { t: 5.05, k: 'swish' }, { t: 7.0, k: 'swish' }, { t: 8.15, k: 'thunk', n: 2 }, { t: 8.55, k: 'swish' }],
-    end: { t: 10.5, title: 'However you play, it’s free', sub: '27 games · no app to download', cta: 'Play free · link in bio' },
-    fin: 14.2,
+    sfx: [{ t: 1.15, k: 'thunk', n: 0 }, { t: 1.55, k: 'swish' }, { t: 3.5, k: 'swish' }, { t: 4.65, k: 'thunk', n: 1 }, { t: 5.05, k: 'swish' }, { t: 7.0, k: 'swish' }, { t: 8.15, k: 'thunk', n: 2 }, { t: 8.55, k: 'swish' }, { t: 10.5, k: 'swish' }, { t: 11.0, k: 'crown' }],
+    end: { t: 13.7, title: 'However you play, it’s free', sub: '27 games · no app to download', cta: 'Play free · link in bio' },
+    fin: 17.4,
+  },
+  imposter: {
+    bg: '#D8382C', ink: '#FFF1DC', accent: '#EDD39C', ctaFill: '#FFF1DC', ctaInk: '#A8241B', chipFill: 'rgba(28,8,6,0.32)',
+    hook: { q: 'How to play Imposter', sub: 'One secret word. One liar.' },
+    steps: [
+      { t: 0, eyebrow: 'STEP 1', title: 'Pass the phone around', sub: 'Everyone holds to see the secret word' },
+      { t: 2.7, eyebrow: 'STEP 2', title: 'Except the imposter', sub: 'They only get a hint. Their job: blend in.' },
+      { t: 5.0, eyebrow: 'STEP 3', title: 'One word each', sub: 'Go in order. The imposter has to bluff.' },
+      { t: 7.6, eyebrow: 'STEP 4', title: 'Point on three', sub: 'Then hold to reveal who it was' },
+      { t: 10.9, eyebrow: 'TWO WAYS TO PLAY IMPOSTER', title: 'One phone or everyone’s', sub: 'Pass one phone, or everyone uses their own' },
+    ],
+    screens: [{ t: 0, s: 'IMP_04_pass' }, { t: 1.35, s: 'IMP_05_word', tr: 'fade' }, { t: 2.7, s: 'IMP_06_imposter', tr: 'fade' }, { t: 5.0, s: 'IMP_07_order', tr: 'slide' },
+      { t: 8.95, s: 'IMP_08_reveal', tr: 'fade' }, { t: 10.9, s: 'IMP_09_lobby', tr: 'slide' }, { t: 12.75, s: 'IMP_10_own', tr: 'slide' }],
+    taps: [{ t: 0.9, x: 201, y: 618, hold: 0.35 }, { t: 8.15, x: 201, y: 618, hold: 0.7 }],
+    spots: [{ t0: 11.4, t1: 12.5, r: [229, 477, 155, 30], rad: 15 }],
+    sfx: [{ t: 0.9, k: 'thunk', n: 0 }, { t: 1.35, k: 'tick' }, { t: 2.7, k: 'tick' }, { t: 5.0, k: 'swish' }, { t: 8.15, k: 'roll', d: 0.8 }, { t: 8.95, k: 'reveal' }, { t: 10.9, k: 'swish' }, { t: 12.75, k: 'swish' }],
+    cards: ['IMP_05_word', 'IMP_04_pass', 'IMP_06_imposter'], crop: [48, 178, 305, 204], cardR: 10,
+    end: { t: 14.6, title: 'One liar. Can you catch them?', sub: 'Imposter · 3–8 players · free', ways: ['One phone', 'Everyone’s phones'], cta: 'Play Imposter free · link in bio' },
+    fin: 18.4,
   },
   mafia: {
-    bg: '#0E4D3A', ink: '#F2E3BE', accent: '#D6AE5A', ctaFill: '#D6AE5A', ctaInk: '#1A1408',
+    bg: '#0E4D3A', ink: '#F2E3BE', accent: '#D6AE5A', ctaFill: '#D6AE5A', ctaInk: '#1A1408', chipFill: 'rgba(0,0,0,0.25)',
     hook: { q: 'How to play Mafia with one phone', sub: 'No cards needed · 6–12 players' },
     steps: [
       { t: 0, eyebrow: 'STEP 1 · THE DEAL', title: 'Pass the phone once', sub: 'Hold to see your card. Eyes only.' },
@@ -229,25 +288,35 @@ const CLIPS = {
     taps: [{ t: 0.85, x: 201, y: 620 }, { t: 9.7, x: 201, y: 620 }, { t: 11.35, x: 201, y: 636 }],
     spots: [{ t0: 5.4, t1: 7.3, r: [52, 288, 296, 128], rad: 8 }],
     sfx: [{ t: 0.85, k: 'thunk', n: 0 }, { t: 1.2, k: 'tick' }, { t: 2.0, k: 'tick' }, { t: 2.8, k: 'tick' }, { t: 3.6, k: 'tick' }, { t: 4.6, k: 'swish' }, { t: 7.6, k: 'swish' }, { t: 9.7, k: 'thunk', n: 1 }, { t: 10.2, k: 'swish' }, { t: 11.35, k: 'thunk', n: 2 }, { t: 11.75, k: 'reveal' }],
-    cards: ['MS_07_mafia', 'MS_06_civilian', 'MS_08_doc'],
-    end: { t: 13.6, title: 'Mafia night, no cards needed', sub: '6–12 players · one phone · free', cta: 'Play Mafia free · link in bio' },
+    cards: ['MS_07_mafia', 'MS_06_civilian', 'MS_08_doc'], crop: [101.5, 97.5, 198.5, 270.5], cardR: 16,
+    end: { t: 13.6, title: 'Mafia night, no cards needed', sub: '6–12 players · free', ways: ['One phone', 'Everyone’s phones'], cta: 'Play Mafia free · link in bio' },
     fin: 17.4,
   },
 };
-const C = CLIPS[kind]; if (!C) { console.error('kind: party | ways | mafia'); process.exit(1); }
+const C = CLIPS[kind]; if (!C) { console.error('kind: ' + Object.keys(CLIPS).join(' | ')); process.exit(1); }
 for (const s of C.screens) await shot(s.s);
 for (const s of C.cards || []) await shot(s);
 
-// a card cut from its board (the face-up card sits at x 101.5–300, y 97.5–368 on every Mafia card board)
+// a card (or case file) cut from its board, at C.crop (board coordinates)
 function card(ctx, name, cx, cy, w, rot) {
-  const img = shots[name].img, s = img.width / 402, h = w * 270.5 / 198.5;
+  const img = shots[name].img, k = img.width / 402, [cx0, cy0, cw, ch] = C.crop, h = w * ch / cw, r = C.cardR || 12;
   ctx.save(); ctx.translate(cx, cy); ctx.rotate(rot);
-  shadow(ctx, () => { ctx.fillStyle = '#000'; rr(ctx, -w / 2, -h / 2, w, h, 16); ctx.fill(); }, 30, 0.45, 10);
-  rr(ctx, -w / 2, -h / 2, w, h, 16); ctx.clip(); ctx.drawImage(img, 101.5 * s, 97.5 * s, 198.5 * s, 270.5 * s, -w / 2, -h / 2, w, h); ctx.restore();
+  shadow(ctx, () => { ctx.fillStyle = '#000'; rr(ctx, -w / 2, -h / 2, w, h, r); ctx.fill(); }, 30, 0.45, 10);
+  rr(ctx, -w / 2, -h / 2, w, h, r); ctx.clip(); ctx.drawImage(img, cx0 * k, cy0 * k, cw * k, ch * k, -w / 2, -h / 2, w, h); ctx.restore();
 }
 function cardFan(ctx, t, cy, w, t0 = 0) {
-  const fan = [[-1, -0.2], [1, 0.2], [0, 0]];
-  C.cards.forEach((n, i) => { const [dx, r] = fan[i], p = back(clamp((t - t0 - 0.1 * i) / 0.5)); if (p <= 0) return; card(ctx, n, W / 2 + dx * 190 * p, cy + (1 - p) * 120 + Math.abs(dx) * 30, w, r * p + Math.sin(t * 2 + i) * 0.01); });
+  const fan = [[-1, -0.2], [1, 0.2], [0, 0]], spread = w * 0.76;
+  C.cards.forEach((n, i) => { const [dx, r] = fan[i], p = back(clamp((t - t0 - 0.1 * i) / 0.5)); if (p <= 0) return; card(ctx, n, W / 2 + dx * spread * p, cy + (1 - p) * 120 + Math.abs(dx) * 30, w, r * p + Math.sin(t * 2 + i) * 0.01); });
+}
+function wayChips(ctx, ways, cy, ink, fill) { // the ways this game can be played, as checked pills
+  ctx.font = '32px Fig800'; const pad = 28, gap = 16, ws = ways.map((w) => ctx.measureText(w).width + pad * 2 + 38), total = ws.reduce((a, b) => a + b, 0) + gap * (ways.length - 1);
+  let x = W / 2 - total / 2;
+  ways.forEach((w, i) => {
+    ctx.fillStyle = fill; rr(ctx, x, cy - 32, ws[i], 64, 32); ctx.fill();
+    ctx.strokeStyle = ink; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(x + pad - 2, cy); ctx.lineTo(x + pad + 8, cy + 10); ctx.lineTo(x + pad + 25, cy - 10); ctx.stroke();
+    ctx.fillStyle = ink; ctx.textAlign = 'left'; ctx.fillText(w, x + pad + 38, cy + 11); x += ws[i] + gap;
+  });
 }
 
 // ---------------------------------------------------------------- scenes
@@ -261,7 +330,7 @@ function hookScreen(ctx, t, k = 0) {
   ctx.restore();
   ctx.save(); ctx.translate(0, -80 * easeInOut(k));
   spaced(ctx, C.hook.sub.toUpperCase(), W / 2, 1000, 700, 32, C.accent, 0.16);
-  if (C.cards) cardFan(ctx, t + 1, 1290, 250); else crew(ctx, t + 1, 1250, 160, 180);
+  if (C.cards) cardFan(ctx, t + 1, 1290, C.crop[2] > 250 ? 320 : 250); else crew(ctx, t + 1, 1250, 160, 180);
   ctx.restore();
 }
 function caption(ctx, t) {
@@ -286,7 +355,8 @@ function endCard(ctx, t) {
   drawLines(ctx, ti, 'Fig800', C.ink, top);
   const su = fitText(ctx, e.sub, 'Fig600', 42, 32, 800, 2, 1.22);
   ctx.globalAlpha = a * 0.78; drawLines(ctx, su, 'Fig600', C.ink, 820); ctx.globalAlpha = a;
-  if (C.cards) cardFan(ctx, t, 1130, 190, e.t + 0.2); else crew(ctx, t, 1110, 140, 170, e.t + 0.2);
+  if (e.ways) { spaced(ctx, 'WAYS TO PLAY', W / 2, 930, 700, 26, C.accent, 0.24); wayChips(ctx, e.ways, 1000, C.ink, C.chipFill || 'rgba(0,0,0,0.2)'); }
+  if (C.cards) cardFan(ctx, t, e.ways ? 1200 : 1130, C.crop[2] > 250 ? 240 : 170, e.t + 0.2); else crew(ctx, t, 1110, 140, 170, e.t + 0.2);
   ctxButton(ctx, t, e);
   jost(ctx, 600, 32); ctx.fillStyle = C.ink; ctx.globalAlpha = a * 0.8; ctx.textAlign = 'center'; ctx.fillText('gamenightroom.com', W / 2, 1520);
   ctx.restore();
