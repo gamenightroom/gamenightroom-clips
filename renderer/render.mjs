@@ -178,7 +178,43 @@ const feats0 = world.features.map((f) => ({ name: f.properties.name, f, bounds: 
 const byName0 = new Map(feats0.map((x) => [x.name, x]));
 const pickName = card.clip.pick;
 if (!byName0.get(pickName)) throw new Error('No map shape for the pick ' + pickName);
-const L = card.clip.revealLon ?? geoCentroid(byName0.get(pickName).f)[0];
+// ---------------------------------------------------------------- style Q: the common picks and the map's centre (before the projection)
+function mainPoint(f) { // the centre of a country's largest piece (so France is France, not its overseas parts)
+  if (f.geometry.type !== 'MultiPolygon') return geoCentroid(f);
+  let best = null, ba = -1;
+  for (const coords of f.geometry.coordinates) { const g = { type: 'Polygon', coordinates: coords }; const a = geoArea(g); if (a > ba) { ba = a; best = g; } }
+  return geoCentroid(best);
+}
+const Q_PICK_LL = (() => { const p = card.clip.path[card.clip.path.length - 1]; return [p.lon, p.lat]; })();
+const QC0 = (() => { // up to three common picks, spread out and away from the pick
+  if (STYLE !== 'Q') return [];
+  const pool = (card.clip.common || card.answers.filter((a) => a.tier === 'c').map((a) => a.map))
+    .filter((n) => n !== card.clip.pick && byName0.get(n))
+    .map((n) => ({ name: n, ll: (card.clip.commonPts && card.clip.commonPts[n]) || mainPoint(byName0.get(n).f) }));
+  const chosen = [], anchors = [Q_PICK_LL];
+  while (chosen.length < Math.min(3, pool.length)) {
+    let best = null, bd = -1;
+    for (const p of pool) {
+      if (chosen.includes(p)) continue;
+      const d = Math.min(...anchors.map((a) => geoDistance(a, p.ll)));
+      if (d > bd) { bd = d; best = p; }
+    }
+    if (chosen.length >= 2 && bd < 0.6) break; // a third pick only if it is ~3,800 km from the others
+    chosen.push(best); anchors.push(best.ll);
+  }
+  return chosen;
+})();
+function qCenterLon() { // centre the map so the farthest pin is as close to the middle as it can be, leaning toward the usual Atlantic-centred view
+  const lons = [...QC0.map((c) => c.ll[0]), Q_PICK_LL[0]];
+  const off = (a, b) => { const d = Math.abs(((a - b) % 360 + 540) % 360 - 180); return d; };
+  let best = 10, bs = Infinity;
+  for (let Lc = -180; Lc < 180; Lc += 1) {
+    const score = Math.max(...lons.map((l) => off(l, Lc))) + 0.35 * off(Lc, 10);
+    if (score < bs) { bs = score; best = Lc; }
+  }
+  return best;
+}
+const L = STYLE === 'Q' ? qCenterLon() : (card.clip.revealLon ?? geoCentroid(byName0.get(pickName).f)[0]);
 const projection = geoNaturalEarth1().rotate([-L, 0]).fitWidth(W, { type: 'Sphere' });
 const gp = geoPath(projection);
 const P = (geo) => new Path2D(gp(geo));
@@ -1003,34 +1039,13 @@ function draw(ctx, t) {
 // Built for retention. The question is on screen from frame 1, common picks drop in, then
 // "Pause · guess the rarest" counts down 3-2-1, and the Legendary answer appears only at the end.
 // The CTA stays on screen the whole time, and the last 0.35 s fades back to frame 1 so it loops.
-const QL = { mapTop: 600, mapBot: 1350, cta: { x: 70, y: 1384, w: 780, h: 116 }, url: 1566 };
+const QL = { mapTop: 600, mapBot: 1350, cta: { x: 208, y: 1384, w: 664, h: 116 }, url: 1566 }; // everything centred on x 540; the CTA's right edge stops at the apps' buttons (x 872)
 const QT = { pins: [0.45, 1.15, 1.85], fall: 0.45, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 9.8, loop: 0.35 };
 QT.drop = QT.rev - 0.45; QT.card = QT.rev + 0.3;
 const GOLD_T = '#F6C453', GOLD_D = '#8A5D00', GOLD_INK = '#412402';
 
-function mainPoint(f) { // the centre of a country's largest piece (so France is France, not its overseas parts)
-  if (f.geometry.type !== 'MultiPolygon') return geoCentroid(f);
-  let best = null, ba = -1;
-  for (const coords of f.geometry.coordinates) { const g = { type: 'Polygon', coordinates: coords }; const a = geoArea(g); if (a > ba) { ba = a; best = g; } }
-  return geoCentroid(best);
-}
-const Q_PICK_LL = (() => { const p = card.clip.path[card.clip.path.length - 1]; return [p.lon, p.lat]; })();
-const QC = (() => { // up to three common picks, spread out and away from the pick
-  const pool = (card.clip.common || card.answers.filter((a) => a.tier === 'c').map((a) => a.map))
-    .filter((n) => n !== pickName && byName0.get(n))
-    .map((n) => ({ name: n, ll: (card.clip.commonPts && card.clip.commonPts[n]) || mainPoint(byName0.get(n).f) }));
-  const chosen = [], anchors = [Q_PICK_LL];
-  while (chosen.length < Math.min(3, pool.length)) {
-    let best = null, bd = -1;
-    for (const p of pool) {
-      if (chosen.includes(p)) continue;
-      const d = Math.min(...anchors.map((a) => geoDistance(a, p.ll)));
-      if (d > bd) { bd = d; best = p; }
-    }
-    if (chosen.length >= 2 && bd < 0.6) break; // a third pick only if it is ~3,800 km from the others
-    chosen.push(best); anchors.push(best.ll);
-  }
-  chosen.sort((a, b) => projection(a.ll)[0] - projection(b.ll)[0]);
+const QC = (() => {
+  const chosen = [...QC0].sort((a, b) => projection(a.ll)[0] - projection(b.ll)[0]);
   if (chosen.length === 2) QT.pins = [0.5, 1.3];
   if (chosen.length === 1) QT.pins = [0.7];
   return chosen.map((c, i) => ({ ...c, drop: QT.pins[i], land: QT.pins[i] + QT.fall, path: byName.get(c.name).path }));
@@ -1041,14 +1056,23 @@ function fitCam(lls) {
   const pts = lls.map((ll) => projection(ll));
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
   const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
-  const box = { x0: 150, x1: 790, y0: QL.mapTop + 140, y1: QL.mapBot - 120 }; // pins stay clear of the apps' buttons
-  const z = clamp(Math.min((box.x1 - box.x0) / Math.max(1, bx1 - bx0), (box.y1 - box.y0) / Math.max(1, by1 - by0)), 0.78, 7);
-  return { z, fx: (bx0 + bx1) / 2, fy: (by0 + by1) / 2, sx: (box.x0 + box.x1) / 2, sy: (box.y0 + box.y1) / 2 };
+  const box = { x0: 208, x1: 872, y0: QL.mapTop + 150, y1: QL.mapBot - 110 }; // centred on x 540; pins stay left of the apps' buttons
+  const z = clamp(Math.min((box.x1 - box.x0) / Math.max(1, bx1 - bx0), (box.y1 - box.y0) / Math.max(1, by1 - by0)), 0.6, 7);
+  const sx = (box.x0 + box.x1) / 2, sy = (box.y0 + box.y1) / 2;
+  if (z > 1.15) return { z, fx: (bx0 + bx1) / 2, fy: (by0 + by1) / 2, sx, sy };
+  // the whole world: centre it, then shrink until every pin sits inside the box
+  const fx = W / 2, fy = (projection([L, 84])[1] + projection([L, -60])[1]) / 2;
+  let zw = 1.15;
+  for (const [px, py] of pts) {
+    if (Math.abs(px - fx) > 1) zw = Math.min(zw, ((box.x1 - box.x0) / 2) / Math.abs(px - fx));
+    if (Math.abs(py - fy) > 1) zw = Math.min(zw, ((box.y1 - box.y0) / 2) / Math.abs(py - fy));
+  }
+  return { z: clamp(zw, 0.55, 1.15), fx, fy, sx, sy };
 }
 const QCAM0 = fitCam([...QC.map((c) => c.ll), Q_PICK_LL]);
 const QCAM1 = (() => {
   const z = clamp(QCAM0.z * 1.35, 1.7, 8), [px, py] = projection(Q_PICK_LL);
-  return { z, fx: px, fy: py, sx: 470, sy: 850 };
+  return { z, fx: px, fy: py, sx: 540, sy: 1105 }; // the pick sits centred, below the result card
 })();
 function qCam(t) {
   const k = prog(t, QT.roll, QT.rev - QT.roll + 0.15, easeInOut);
@@ -1097,15 +1121,30 @@ function qPin(ctx, t, drop, land, x, gy, big = 1, fill = NAVY) {
   ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
 }
-function qTag(ctx, x, gy, label, a, gold = false, fs0 = 26) {
+function qTag(ctx, x, gy, label, a, gold = false, fs0 = 26, taken = null) {
   if (a <= 0) return;
   let fs = fs0, tw = measureJ(ctx, label, 700, fs, 0.1);
   let w = tw + 74; const h = Math.round(fs0 * 2.15);
-  const rb = gy - 80 + h > SAFE.bandTop ? SAFE.rBand : SAFE.r; // the tag's bottom edge, so a tag straddling y 900 stays left of the buttons
-  let flip = x + 33 + w > rb;
-  if (flip && x - 33 - w < SAFE.l) { flip = (rb - x) < (x - SAFE.l); while (fs > 16 && tw + 74 > (flip ? x - 33 - SAFE.l : rb - x - 33)) { fs--; tw = measureJ(ctx, label, 700, fs, 0.1); } w = tw + 74; }
-  const tipX = flip ? x - 33 : x + 33, ty = gy - 80, cy = ty + h / 2, dir = flip ? -1 : 1;
+  const rbAt = (ty) => (ty + h > SAFE.bandTop ? SAFE.rBand : SAFE.r); // the tag's bottom edge, so a tag straddling y 900 stays left of the buttons
+  const rectOf = (flip, dy) => { const ty = gy - 80 + dy, tipX = flip ? x - 33 : x + 33; return { x0: flip ? tipX - w : tipX, x1: flip ? tipX : tipX + w, y0: ty, y1: ty + h }; };
+  const fits = (r) => r.x0 >= SAFE.l && r.x1 <= rbAt(r.y0) && r.y0 >= QL.mapTop + 8 && r.y1 <= QL.mapBot - 8;
+  const clear = (r) => !taken || taken.every((q) => r.x1 + 10 < q.x0 || r.x0 - 10 > q.x1 || r.y1 + 8 < q.y0 || r.y0 - 8 > q.y1);
+  let flip0 = x + 33 + w > rbAt(gy - 80);
+  let pick = null;
+  for (const dy of [0, -(h + 12), h + 12]) {
+    for (const f of [flip0, !flip0]) { const r = rectOf(f, dy); if (fits(r) && clear(r)) { pick = { f, dy }; break; } }
+    if (pick) break;
+  }
+  if (!pick) { // shrink to fit on the roomier side
+    const flip = (rbAt(gy - 80) - x) < (x - SAFE.l);
+    while (fs > 16 && tw + 74 > (flip ? x - 33 - SAFE.l : rbAt(gy - 80) - x - 33)) { fs--; tw = measureJ(ctx, label, 700, fs, 0.1); }
+    w = tw + 74; pick = { f: flip, dy: 0 };
+  }
+  const flip = pick.f, dy = pick.dy;
+  if (taken) taken.push(rectOf(flip, dy));
+  const tipX = flip ? x - 33 : x + 33, ty = gy - 80 + dy, cy = ty + h / 2, dir = flip ? -1 : 1;
   ctx.save(); ctx.globalAlpha = a;
+  if (dy !== 0) { ctx.strokeStyle = gold ? GOLD_INK : NAVY; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, gy - 22); ctx.lineTo(tipX, cy); ctx.stroke(); }
   ctx.beginPath();
   ctx.moveTo(tipX, cy); ctx.lineTo(tipX + dir * 23, ty); ctx.lineTo(tipX + dir * w, ty); ctx.lineTo(tipX + dir * w, ty + h); ctx.lineTo(tipX + dir * 23, ty + h); ctx.closePath();
   ctx.fillStyle = gold ? GOLD_T : LAND; ctx.fill(); ctx.strokeStyle = gold ? GOLD_INK : NAVY; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke();
@@ -1113,7 +1152,6 @@ function qTag(ctx, x, gy, label, a, gold = false, fs0 = 26) {
   spacedJ(ctx, label, flip ? tipX - w + 12 : tipX + 46, cy + fs * 0.36, 700, fs, gold ? GOLD_INK : NAVY, 0.1, 'left');
   ctx.restore();
 }
-
 const Q_HOOK = card.clip.hook || (() => { // "Drop a pin in any country with" + 'A "Z" in its name' → 'Name a country with a "Z" in its name'
   const tail = card.eyebrow.replace(/^drop a pin (in|on) any (country|place)\s*/i, '');
   const w0 = card.prompt.split(' ')[0];
@@ -1164,7 +1202,7 @@ function qCountdown(ctx, t) {
   const a = prog(t, QT.cd0 - 0.2, 0.25) * (1 - prog(t, QT.cd1, 0.3));
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a * 0.42; ctx.fillStyle = FOH; ctx.fillRect(0, QL.mapTop, W, QL.mapBot - QL.mapTop); ctx.restore();
-  const cx = 470, cy = 990, r = 150;
+  const cx = 540, cy = 990, r = 150;
   ctx.save(); ctx.globalAlpha = a;
   // the pill above
   const pt = 'PAUSE · GUESS THE RAREST', ps = 32, pw = measureJ(ctx, pt, 700, ps, 0.14) + 56;
@@ -1185,7 +1223,7 @@ function qCountdown(ctx, t) {
 function qResultCard(ctx, t) {
   if (t < QT.card) return;
   const s = easeOut((t - QT.card) / 0.3);
-  const x = 70, w = 780, h = 250, y = lerp(QL.mapBot + 20, 1078, s);
+  const x = 70, w = 940, h = 250, y = lerp(QL.mapTop - 280, QL.mapTop + 24, s);
   ctx.save();
   ctx.fillStyle = LAND; rr(ctx, x, y, w, h, 30); ctx.fill();
   ctx.save(); rr(ctx, x, y, w, h, 30); ctx.clip(); ctx.fillStyle = pickTier.body; ctx.fillRect(x, y, w, 64); ctx.restore();
@@ -1216,24 +1254,24 @@ function drawQBase(ctx, t) {
   const c = qCam(t);
   drawMapQ(ctx, t, c);
   // common picks
+  const taken = [];
   for (const q of QC) {
     const [x, gy] = toScreen(projection(q.ll), c);
     const fade = 1 - prog(t, QT.rev - 0.1, 0.35) * 0.75;
     ctx.save(); ctx.globalAlpha = fade;
     qPin(ctx, t, q.drop, q.land, x, gy);
-    qTag(ctx, x, gy, tagLabel(q.name), prog(t, q.land + 0.08, 0.2) * (1 - prog(t, QT.rev - 0.1, 0.3)), false, 28);
+    qTag(ctx, x, gy, tagLabel(q.name), prog(t, q.land + 0.08, 0.2) * (1 - prog(t, QT.rev - 0.1, 0.3)), false, 28, taken);
     ctx.restore();
   }
   if (QC.length) { // the label for the common picks
     const a = prog(t, QC[0].land, 0.25) * (1 - prog(t, QT.rev - 0.2, 0.3));
-    if (a > 0) { ctx.save(); ctx.globalAlpha = a; qPill(ctx, `COMMON PICKS · +${TIER.c.pts}`, 70, QL.mapTop + 26, LAND, NAVY, 28); ctx.restore(); }
+    if (a > 0) { const lt = `COMMON PICKS · +${TIER.c.pts}`, lw2 = measureJ(ctx, lt, 700, 28, 0.14) + 56; ctx.save(); ctx.globalAlpha = a; qPill(ctx, lt, W / 2 - lw2 / 2, QL.mapTop + 26, LAND, NAVY, 28); ctx.restore(); }
   }
   // the pick
   const [px, py] = toScreen(projection(Q_PICK_LL), c);
   qGlow(ctx, t, px, py);
   qPin(ctx, t, QT.drop, QT.rev, px, py, 1.25, NAVY);
   qTag(ctx, px, py - 6, tagLabel(pickName), prog(t, QT.rev + 0.1, 0.2), true, 34);
-  if (t >= QT.rev) { const a = prog(t, QT.rev + 0.15, 0.25); ctx.save(); ctx.globalAlpha = a; qPill(ctx, `LEGENDARY · +${pickTier.pts.toLocaleString('en-US')}`, 70, QL.mapTop + 26, GOLD_T, GOLD_INK, 30); ctx.restore(); }
   qCountdown(ctx, t);
   qResultCard(ctx, t);
   qHeader(ctx, t);
