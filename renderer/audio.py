@@ -234,6 +234,8 @@ if ev.get("v") == 5:
     # frame 1: a bright hit so the clip opens with sound
     add(sfx, 0.0, bell(mf(84), 1.0, 0.35), 0.22, send=0.5)
     add(sfx, 0.0, sweep_noise(0.3, 2500, 900, 0.4, lambda p: 1 - p), 0.12)
+    if ev.get("box"):  # the game's box pops in under the question
+        add(sfx, 0.08, pop(420, 840), 0.18, send=0.3)
     if ev.get("intro"):  # the prompt screen hands off to the map
         add(sfx, ev["intro"] - 0.32, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
     # the common picks drop in: whistle, thunk, a rising note each

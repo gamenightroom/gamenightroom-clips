@@ -156,11 +156,10 @@ function lidCard(ctx, key, cx, cy, w, alpha = 1, rot = 0) {
 }
 
 
-// ================================================================ PROMPT SCREEN
-// Aman (Dec 4): open on the question, big and alone, so viewers know what to think about from the first frame.
-// Then a 0.4 s hand-off into the game. The thumbnail (frame 0.1 s) is this screen too.
-const INTRO = 2.0, XF = 0.4;
-
+// ================================================================ OPENING: THE PROMPT, WITH THE GAME'S CARD BOX BELOW IT
+// Aman (Dec 4): open on the question, big, in the top half; under it "Now playing" and the game's card box. Nothing else.
+// Both are there from the first frame (the thumbnail, offset 100 ms). Then a 0.4 s hand-off into the game.
+const INTRO = 2.2, XF = 0.4, PROMPT_C = 590;
 // Fit the prompt as big as it goes, centred near y 860. A line that reaches below y 900 must stay inside x 208–872 (the apps' buttons sit on the right).
 function fitPrompt(ctx, text, C = 860) { // 3 lines at most, unless 4 lines make the text at least 10% bigger without leaving a short word alone
   const r3 = fitPromptN(ctx, text, C, 3), r4 = fitPromptN(ctx, text, C, 4);
@@ -196,16 +195,24 @@ function fitPromptN(ctx, text, C, maxN) { // the biggest size that fits in maxN 
   }
   return null;
 }
-function drawPrompt(ctx, text, ink, t, intro) {
-  const P = fitPrompt(ctx, text), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
-  ctx.save(); ctx.translate(540, 860); ctx.scale(z, z); ctx.translate(-540, -860);
+function drawPrompt(ctx, text, ink, t, intro, C = 860) {
+  const P = fitPrompt(ctx, text, C), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
+  ctx.save(); ctx.translate(540, C); ctx.scale(z, z); ctx.translate(-540, -C);
   ctx.font = `${P.size}px Fig800`; ctx.fillStyle = ink; ctx.textAlign = 'center';
   P.lines.forEach((l, i) => ctx.fillText(l, W / 2, P.top + Math.round(P.size * 0.86) + i * P.lh));
   ctx.restore();
 }
-function promptScreen(ctx, t, o, k = 0) { // Aman (Dec 4, 12:19): just the question, big and centred, nothing else
+function boxLayer(ctx, t, o) { // "Now playing" over the game's card box, under the question
+  const pop = prog(t + 0.15, 0, 0.5, back), fl = Math.sin(t * 3) * 3;
+  spaced(ctx, o.boxLabel || 'NOW PLAYING', W / 2, 1000, 700, 30, o.ink, 0.3);
+  lidCard(ctx, o.lid, 540, 1210 + fl, 500 * (0.92 + 0.08 * pop), 1, 0);
+}
+function promptScreen(ctx, t, o, k = 0) {
   ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(0, -80 * easeInOut(k)); drawPrompt(ctx, o.q, o.ink, t, INTRO); ctx.restore();
+  ctx.save(); ctx.translate(0, -80 * easeInOut(k));
+  drawPrompt(ctx, o.q, o.ink, t, INTRO, PROMPT_C);
+  boxLayer(ctx, t, o);
+  ctx.restore();
 }
 
 // ================================================================ GUESS
@@ -304,7 +311,7 @@ function makeGuess() {
     track(ctx, t);
     cta(ctx, t, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, T.win + 0.6);
   }
-  const intro = { bg: BG, ink: INK, q: post.q, eyebrow: `GUESS IT · ${lid.name.toUpperCase()}`, sub: post.introSub || 'Guess before the reveal', crew: kinds,
+  const intro = { lid: post.game, bg: BG, ink: INK, q: post.q, eyebrow: `GUESS IT · ${lid.name.toUpperCase()}`, sub: post.introSub || 'Guess before the reveal', crew: kinds,
     cta: (ctx) => cta(ctx, 0, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, 99) };
   return { T, events, base, quiet: [[T.cd0, T.rev]], intro };
 }
@@ -411,7 +418,7 @@ if (stillsArg) {
   ff.on('close', (code) => {
     if (code !== 0) { console.error('ffmpeg failed', code); process.exit(1); }
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: DUR, events: [...M.events.map((e) => (e.k === 'open' ? e : { ...e, t: +(e.t + ID).toFixed(3) })), ...(ID ? [{ t: ID - 0.32, k: 'whoosh' }] : [])], quiet: M.quiet.map(([a, b]) => [a + ID, b + ID]), T: {} }));
+    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: DUR, events: [...M.events.map((e) => (e.k === 'open' ? e : { ...e, t: +(e.t + ID).toFixed(3) })), ...(ID ? [{ t: 0.08, k: 'pop' }, { t: ID - 0.32, k: 'whoosh' }] : [])], quiet: M.quiet.map(([a, b]) => [a + ID, b + ID]), T: {} }));
     const a = spawnSync('python3', [path.join(HERE, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
     const m = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' });

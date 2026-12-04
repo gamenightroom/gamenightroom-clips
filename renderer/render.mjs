@@ -1292,9 +1292,10 @@ function drawQBase(ctx, t) {
   qCta(ctx, t);
 }
 
-// ---------------------------------------------------------------- the prompt screen (Aman, Dec 4)
-// Open on the question, big and alone, so viewers know what to think about from the first frame; then hand off to the map.
-const Q_INTRO = 2.0, Q_XF = 0.4;
+// ---------------------------------------------------------------- opening: the prompt, with the Pin Drop card box below it (Aman, Dec 4)
+// The question big in the top half; under it "Now playing · Today's Daily" and the box. Both from the first frame. Then the map.
+const Q_INTRO = 2.2, Q_XF = 0.4, Q_PROMPT_C = 590;
+const Q_LID = await loadImage(fs.readFileSync(path.join(HERE, 'assets/lids', 'pin-drop.png')));
 const NAVY_FACE = '#1B1446';
 function capsule(ctx, x, y, w, h, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rr(ctx, -w / 2, -h / 2, w, h, w / 2); ctx.fill(); ctx.restore(); }
 function dSmile(ctx, x, top, hw, depth, rot = 0) {
@@ -1384,16 +1385,25 @@ function fitPromptN(ctx, text, C, maxN) { // the biggest size that fits in maxN 
   }
   return null;
 }
-function drawPrompt(ctx, text, ink, t, intro) {
-  const P = fitPrompt(ctx, text), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
-  ctx.save(); ctx.translate(540, 860); ctx.scale(z, z); ctx.translate(-540, -860);
+function drawPrompt(ctx, text, ink, t, intro, C = 860) {
+  const P = fitPrompt(ctx, text, C), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
+  ctx.save(); ctx.translate(540, C); ctx.scale(z, z); ctx.translate(-540, -C);
   ctx.font = `${P.size}px Fig800`; ctx.fillStyle = ink; ctx.textAlign = 'center';
   P.lines.forEach((l, i) => ctx.fillText(l, W / 2, P.top + Math.round(P.size * 0.86) + i * P.lh));
   ctx.restore();
 }
-function qPrompt(ctx, t, k = 0) { // Aman (Dec 4, 12:19): just the question, big and centred, nothing else
+function qBoxLayer(ctx, t) {
+  const pop = prog(t + 0.15, 0, 0.5, back), w = 500 * (0.92 + 0.08 * pop), h = w * 110 / 166, cy = 1210 + Math.sin(t * 3) * 3;
+  spacedJ(ctx, 'NOW PLAYING · TODAY’S DAILY', W / 2, 1000, 700, 30, CREAM, 0.3);
+  ctx.save(); ctx.shadowColor = 'rgba(7,14,38,0.45)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8; ctx.fillStyle = '#000'; rr(ctx, 540 - w / 2, cy - h / 2, w, h, w * 0.04); ctx.fill(); ctx.restore();
+  ctx.save(); rr(ctx, 540 - w / 2, cy - h / 2, w, h, w * 0.04); ctx.clip(); ctx.drawImage(Q_LID, 540 - w / 2, cy - h / 2, w, h); ctx.restore();
+}
+function qPrompt(ctx, t, k = 0) {
   ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, H);
-  ctx.save(); ctx.translate(0, -80 * easeInOut(k)); drawPrompt(ctx, Q_HOOK, CREAM, t, Q_INTRO); ctx.restore();
+  ctx.save(); ctx.translate(0, -80 * easeInOut(k));
+  drawPrompt(ctx, Q_HOOK, CREAM, t, Q_INTRO, Q_PROMPT_C);
+  qBoxLayer(ctx, t);
+  ctx.restore();
 }
 let _qi = null;
 function drawQFrame(ctx, t) {
@@ -1447,7 +1457,7 @@ if (stillsArg) {
     if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
     // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin + Q_INTRO, intro: Q_INTRO, T: Object.fromEntries(Object.entries(QT).map(([k, v]) => [k, typeof v === 'number' && !['fall', 'loop'].includes(k) ? +(v + Q_INTRO).toFixed(3) : v])), pins: QC.map((q) => [q.drop + Q_INTRO, q.land + Q_INTRO]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin + Q_INTRO, intro: Q_INTRO, box: 1, T: Object.fromEntries(Object.entries(QT).map(([k, v]) => [k, typeof v === 'number' && !['fall', 'loop'].includes(k) ? +(v + Q_INTRO).toFixed(3) : v])), pins: QC.map((q) => [q.drop + Q_INTRO, q.land + Q_INTRO]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
     const here = path.dirname(new URL(import.meta.url).pathname);
     const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
