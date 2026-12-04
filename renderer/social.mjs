@@ -155,6 +155,35 @@ function lidCard(ctx, key, cx, cy, w, alpha = 1, rot = 0) {
   ctx.restore();
 }
 
+
+// ================================================================ PROMPT SCREEN
+// Aman (Dec 4): open on the question, big and alone, so viewers know what to think about from the first frame.
+// Then a 0.4 s hand-off into the game. The thumbnail (frame 0.1 s) is this screen too.
+const INTRO = 2.0, XF = 0.4;
+function promptScreen(ctx, t, o, k = 0) {
+  ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
+  header(ctx, o.ink);
+  ctx.save(); ctx.translate(0, -80 * easeInOut(k));
+  const { size, lines } = fitLines(ctx, o.q, 'Fig800', 108, 76, 820, 3);
+  const lh = Math.round(size * 1.1), top = Math.round(712 - (lines.length * lh) / 2);
+  pill(ctx, o.eyebrow, W / 2, top - 96, o.ink, o.bg, 26);
+  const z = 1 + 0.03 * clamp(t / INTRO); // a slow push-in keeps the still frame alive
+  ctx.save(); ctx.translate(540, 712); ctx.scale(z, z); ctx.translate(-540, -712);
+  ctx.font = `${size}px Fig800`; ctx.fillStyle = o.ink; ctx.textAlign = 'center';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, top + Math.round(size * 0.8) + i * lh));
+  ctx.restore();
+  ctx.globalAlpha = 0.9; ctx.font = '46px Fig700'; ctx.fillStyle = o.ink; ctx.textAlign = 'center'; ctx.fillText(o.sub, W / 2, 972);
+  ctx.globalAlpha = 1;
+  o.crew.forEach((kind, i) => { // the players think it over
+    const n = o.crew.length, x = 540 + (i - (n - 1) / 2) * 150, bob = Math.sin(t * 4 + i * 1.3);
+    character(ctx, kind, x, 1150 + bob * 5, 96);
+    ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 4 + i * 1.3 + 1)); ctx.font = '48px Fig800'; ctx.fillStyle = o.ink; ctx.textAlign = 'center';
+    ctx.fillText('?', x + 46, 1072 - bob * 6); ctx.restore();
+  });
+  ctx.restore();
+  o.cta(ctx);
+}
+
 // ================================================================ GUESS
 // Layout (1080 × 1920; the apps cover y < 230, y > 1620 and x > 872 from y 900):
 //   header 292 · eyebrow 372 · question 448–560 · stage 600–990 · players + track 1040–1300 · CTA 1384–1500 · URL 1566
@@ -251,7 +280,9 @@ function makeGuess() {
     track(ctx, t);
     cta(ctx, t, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, T.win + 0.6);
   }
-  return { T, events, base, quiet: [[T.cd0, T.rev]] };
+  const intro = { bg: BG, ink: INK, q: post.q, eyebrow: `GUESS IT · ${lid.name.toUpperCase()}`, sub: post.introSub || 'Guess before the reveal', crew: kinds,
+    cta: (ctx) => cta(ctx, 0, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, 99) };
+  return { T, events, base, quiet: [[T.cd0, T.rev]], intro };
 }
 
 // ================================================================ SPIN
@@ -324,11 +355,21 @@ function makeSpin() {
 
 // ================================================================ output
 const M = post.kind === 'guess' ? makeGuess() : makeSpin();
-let _f0 = null;
+const ID = M.intro ? INTRO : 0, DUR = M.T.fin + ID; // the game runs ID seconds late, after the prompt screen
+let _f0 = null, _pi = null;
+function frame(ctx, t) {
+  if (t >= ID) return M.base(ctx, t - ID);
+  const k = prog(t, ID - XF, XF, easeInOut);
+  if (k <= 0) return promptScreen(ctx, t, M.intro, 0);
+  M.base(ctx, 0);
+  if (!_pi) _pi = createCanvas(W, H);
+  const g = _pi.getContext('2d'); g.clearRect(0, 0, W, H); promptScreen(g, t, M.intro, k);
+  ctx.save(); ctx.globalAlpha = clamp(1 - 1.5 * k); ctx.drawImage(_pi, 0, 0); ctx.restore();
+}
 function draw(ctx, t) {
-  M.base(ctx, t);
-  const lf = prog(t, M.T.fin - M.T.loop, M.T.loop, easeInOut);
-  if (lf > 0) { if (!_f0) { _f0 = createCanvas(W, H); M.base(_f0.getContext('2d'), 0); } ctx.save(); ctx.globalAlpha = lf; ctx.drawImage(_f0, 0, 0); ctx.restore(); }
+  frame(ctx, t);
+  const lf = prog(t, DUR - M.T.loop, M.T.loop, easeInOut);
+  if (lf > 0) { if (!_f0) { _f0 = createCanvas(W, H); frame(_f0.getContext('2d'), 0); } ctx.save(); ctx.globalAlpha = lf; ctx.drawImage(_f0, 0, 0); ctx.restore(); }
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.05; ctx.drawImage(grain, 0, 0); ctx.restore();
   guides(ctx);
 }
@@ -340,13 +381,13 @@ if (stillsArg) {
 } else {
   const tmp = out.replace(/\.mp4$/, '.part.mp4');
   const ff = spawn('ffmpeg', ['-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp], { stdio: ['pipe', 'ignore', 'ignore'] });
-  const frames = Math.round(M.T.fin * FPS);
+  const frames = Math.round(DUR * FPS);
   for (let i = 0; i < frames; i++) { draw(ctx, i / FPS); if (!ff.stdin.write(Buffer.from(canvas.data()))) await new Promise((r) => ff.stdin.once('drain', r)); }
   ff.stdin.end();
   ff.on('close', (code) => {
     if (code !== 0) { console.error('ffmpeg failed', code); process.exit(1); }
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: M.T.fin, events: M.events, quiet: M.quiet, T: {} }));
+    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: DUR, events: [...M.events.map((e) => (e.k === 'open' ? e : { ...e, t: +(e.t + ID).toFixed(3) })), ...(ID ? [{ t: ID - 0.32, k: 'whoosh' }] : [])], quiet: M.quiet.map(([a, b]) => [a + ID, b + ID]), T: {} }));
     const a = spawnSync('python3', [path.join(HERE, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
     const m = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' });

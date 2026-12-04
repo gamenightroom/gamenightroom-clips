@@ -1291,12 +1291,105 @@ function drawQBase(ctx, t) {
   qHeader(ctx, t);
   qCta(ctx, t);
 }
+
+// ---------------------------------------------------------------- the prompt screen (Aman, Dec 4)
+// Open on the question, big and alone, so viewers know what to think about from the first frame; then hand off to the map.
+const Q_INTRO = 2.0, Q_XF = 0.4;
+const NAVY_FACE = '#1B1446';
+function capsule(ctx, x, y, w, h, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rr(ctx, -w / 2, -h / 2, w, h, w / 2); ctx.fill(); ctx.restore(); }
+function dSmile(ctx, x, top, hw, depth, rot = 0) {
+  ctx.save(); ctx.translate(x, top); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(-hw, 0); ctx.lineTo(hw, 0); ctx.ellipse(0, 0, hw, depth, 0, 0, Math.PI); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = hw * 0.18; ctx.strokeStyle = NAVY_FACE; ctx.stroke(); ctx.fill(); ctx.restore();
+}
+function character(ctx, kind, cx, cy, h, opts = {}) {
+  ctx.save();
+  if (opts.shadow !== false) { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + h / 2 + h * 0.04, h * 0.4, h * 0.06, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.translate(cx, cy); if (opts.rot) ctx.rotate(opts.rot);
+  if (opts.squash) ctx.scale(1 + opts.squash, 1 - opts.squash);
+  ctx.fillStyle = NAVY_FACE;
+  if (kind === 'pink') {
+    const R = h / 2, g = ctx.createRadialGradient(-0.35 * R, -0.4 * R, 0, 0, 0, R * 1.15);
+    g.addColorStop(0, '#FA7EAB'); g.addColorStop(0.55, '#F05D92'); g.addColorStop(1, '#E0437C');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = NAVY_FACE;
+    capsule(ctx, -0.29 * R, -0.2 * R, 0.13 * R, 0.32 * R, 0.05); capsule(ctx, 0.29 * R, -0.2 * R, 0.13 * R, 0.32 * R, 0.05);
+    dSmile(ctx, 0, 0.12 * R, 0.25 * R, 0.33 * R, -0.04);
+  } else if (kind === 'yellow') {
+    const S = h * 0.92; ctx.rotate(-0.08);
+    const g = ctx.createLinearGradient(-S / 2, -S / 2, S / 2, S / 2); g.addColorStop(0, '#FFD86C'); g.addColorStop(1, '#F3AC2E');
+    ctx.fillStyle = g; rr(ctx, -S / 2, -S / 2, S, S, S * 0.24); ctx.fill();
+    ctx.fillStyle = NAVY_FACE; capsule(ctx, -0.17 * S, -0.07 * S, 0.065 * S, 0.17 * S);
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 0.06 * S; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(0.27 * S, -0.18 * S); ctx.lineTo(0.15 * S, -0.1 * S); ctx.lineTo(0.27 * S, -0.03 * S); ctx.stroke();
+    dSmile(ctx, 0.03 * S, 0.05 * S, 0.12 * S, 0.16 * S);
+  } else if (kind === 'teal') {
+    const Wd = h * 1.12, r = h * 0.13, A = [0, -h / 2], B = [Wd / 2, h / 2], C = [-Wd / 2, h / 2];
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#66EBC0'); g.addColorStop(1, '#2BC090');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2);
+    ctx.arcTo(B[0], B[1], C[0], C[1], r); ctx.arcTo(C[0], C[1], A[0], A[1], r); ctx.arcTo(A[0], A[1], B[0], B[1], r); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 0.045 * Wd; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 0.16 * Wd, 0.2 * h, 0.075 * Wd, Math.PI + 0.35, 2 * Math.PI - 0.35); ctx.stroke(); }
+  } else {
+    const S = h * 0.74; ctx.save(); ctx.rotate(Math.PI / 4 - 0.12);
+    const g = ctx.createLinearGradient(-S / 2, -S / 2, S / 2, S / 2); g.addColorStop(0, '#78B0F9'); g.addColorStop(1, '#3B77E2');
+    ctx.fillStyle = g; rr(ctx, -S / 2, -S / 2, S, S, S * 0.22); ctx.fill(); ctx.restore();
+    ctx.rotate(-0.12); ctx.fillStyle = NAVY_FACE;
+    capsule(ctx, -0.15 * h, -0.1 * h, 0.055 * h, 0.15 * h); capsule(ctx, 0.15 * h, -0.12 * h, 0.055 * h, 0.15 * h);
+    dSmile(ctx, 0.0, 0.06 * h, 0.11 * h, 0.15 * h, -0.06);
+  }
+  ctx.restore();
+}
+
+function qPlatformHeader(ctx) {
+  ctx.save(); ctx.fillStyle = CREAM; ctx.strokeStyle = CREAM; ctx.font = '44px Fig900'; ctx.textAlign = 'center'; ctx.fillText('GameNightRoom', W / 2, 292);
+  ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = 0.85;
+  ctx.beginPath(); ctx.moveTo(130, 277); ctx.lineTo(102, 277); ctx.moveTo(116, 263); ctx.lineTo(102, 277); ctx.lineTo(116, 291); ctx.stroke();
+  for (const dx of [-16, 0, 16]) { ctx.beginPath(); ctx.arc(960 + dx, 277, 5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+}
+function qPrompt(ctx, t, k = 0) {
+  ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, H);
+  qPlatformHeader(ctx);
+  ctx.save(); ctx.translate(0, -80 * easeInOut(k));
+  let size = 108; ctx.font = `${size}px Fig800`;
+  while (size > 76 && wrap(ctx, Q_HOOK, 820).length > 3) { size -= 2; ctx.font = `${size}px Fig800`; }
+  const lines = qBalanced(ctx, Q_HOOK, 820, wrap(ctx, Q_HOOK, 820).length);
+  const lh = Math.round(size * 1.1), top = Math.round(712 - (lines.length * lh) / 2);
+  const ey = 'RAREST FINDS · TODAY’S DAILY', ew = measureJ(ctx, ey, 700, 26, 0.14) + 56;
+  qPill(ctx, ey, W / 2 - ew / 2, top - 96, GOLD_T, GOLD_INK, 26);
+  const z = 1 + 0.03 * clamp(t / Q_INTRO);
+  ctx.save(); ctx.translate(540, 712); ctx.scale(z, z); ctx.translate(-540, -712);
+  ctx.font = `${size}px Fig800`; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, top + Math.round(size * 0.8) + i * lh));
+  ctx.restore();
+  ctx.font = '62px Yellowtail'; ctx.fillStyle = GOLD_T; ctx.textAlign = 'center'; ctx.fillText('…can you find the rarest one?', W / 2, 972);
+  ctx.globalAlpha = 0.85; ctx.font = '36px Fig700'; ctx.fillStyle = CREAM; ctx.fillText('Fewer people pick it = more points', W / 2, 1046); ctx.globalAlpha = 1;
+  ['pink', 'yellow', 'teal', 'blue'].forEach((kind, i) => {
+    const x = 540 + (i - 1.5) * 140, bob = Math.sin(t * 4 + i * 1.3);
+    character(ctx, kind, x, 1214 + bob * 5, 86);
+    ctx.save(); ctx.globalAlpha = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(t * 4 + i * 1.3 + 1)); ctx.font = '44px Fig800'; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+    ctx.fillText('?', x + 42, 1144 - bob * 6); ctx.restore();
+  });
+  ctx.restore();
+  qCta(ctx, 0);
+}
+let _qi = null;
+function drawQFrame(ctx, t) {
+  if (t >= Q_INTRO) return drawQBase(ctx, t - Q_INTRO);
+  const k = prog(t, Q_INTRO - Q_XF, Q_XF, easeInOut);
+  if (k <= 0) return qPrompt(ctx, t, 0);
+  drawQBase(ctx, 0);
+  if (!_qi) _qi = createCanvas(W, H);
+  const g = _qi.getContext('2d'); g.clearRect(0, 0, W, H); qPrompt(g, t, k);
+  ctx.save(); ctx.globalAlpha = clamp(1 - 1.5 * k); ctx.drawImage(_qi, 0, 0); ctx.restore();
+}
 let _q0 = null;
 function drawQ(ctx, t) {
-  drawQBase(ctx, t);
-  const lf = prog(t, QT.fin - QT.loop, QT.loop, easeInOut);
-  if (lf > 0) { // fade back to the first frame so the clip loops cleanly
-    if (!_q0) { _q0 = createCanvas(W, H); drawQBase(_q0.getContext('2d'), 0); }
+  drawQFrame(ctx, t);
+  const lf = prog(t, QT.fin + Q_INTRO - QT.loop, QT.loop, easeInOut);
+  if (lf > 0) { // fade back to the first frame (the prompt screen) so the clip loops cleanly
+    if (!_q0) { _q0 = createCanvas(W, H); drawQFrame(_q0.getContext('2d'), 0); }
     ctx.save(); ctx.globalAlpha = lf; ctx.drawImage(_q0, 0, 0); ctx.restore();
   }
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.06; ctx.drawImage(grain, 0, 0); ctx.restore();
@@ -1309,7 +1402,7 @@ function drawQ(ctx, t) {
 
 // ---------------------------------------------------------------- output
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
-const DRAW = STYLE === 'Q' ? drawQ : draw, FIN = STYLE === 'Q' ? QT.fin : T.fin;
+const DRAW = STYLE === 'Q' ? drawQ : draw, FIN = STYLE === 'Q' ? QT.fin + Q_INTRO : T.fin;
 if (stillsArg) {
   fs.mkdirSync(out, { recursive: true });
   for (const s of stillsArg.split(',').map(Number)) {
@@ -1333,7 +1426,7 @@ if (stillsArg) {
     if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
     // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin, T: QT, pins: QC.map((q) => [q.drop, q.land]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin + Q_INTRO, intro: Q_INTRO, T: Object.fromEntries(Object.entries(QT).map(([k, v]) => [k, typeof v === 'number' && !['fall', 'loop'].includes(k) ? +(v + Q_INTRO).toFixed(3) : v])), pins: QC.map((q) => [q.drop + Q_INTRO, q.land + Q_INTRO]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
     const here = path.dirname(new URL(import.meta.url).pathname);
     const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
