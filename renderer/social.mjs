@@ -423,7 +423,7 @@ if (stillsArg) {
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
     const m = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' });
     if (m.status !== 0) { console.error('mux failed'); process.exit(1); }
-    fs.renameSync(tmp2, out); for (const f of [tmp, wav, evFile]) fs.rmSync(f, { force: true });
+    fs.renameSync(tmp2, out); for (const f of [tmp, wav, ...(process.env.KEEP_EV ? [] : [evFile])]) fs.rmSync(f, { force: true });
     console.log('rendered', out, frames, 'frames, with sound');
   });
 }

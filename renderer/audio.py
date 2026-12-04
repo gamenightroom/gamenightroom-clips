@@ -175,7 +175,14 @@ def crash(d=2.2):
     return filt(noise(d), "high", 4200) * np.exp(-t / 0.65) * 0.55
 
 
-# ------------------------------------------------------------------ style Q ("Guess the rarest", v5)
+# ------------------------------------------------------------------ lo-fi (Aman, Dec 4: "more relaxing and lofi", not gamey)
+# A slow, swung lo-fi bed: Rhodes-style electric piano on jazzy 7th/9th chords, a warm bass, soft dusty drums,
+# vinyl crackle and a little tape wobble. The effects are soft too: plucks, chimes and swells, never brass or crashes.
+LBPM = 80
+LBEAT = 60 / LBPM
+SWING = 0.58  # where the off-beat 8th lands inside the beat
+
+
 def write_mix(ducks, start):
     duck = np.ones(N)
     for c, d, g in ducks:
@@ -183,175 +190,193 @@ def write_mix(ducks, start):
         duck[i0:i1] = np.minimum(duck[i0:i1], np.linspace(g, 1, max(1, i1 - i0)))
     tn = np.arange(N) / SR
     fade = np.clip((tn - start + 0.02) / 0.05, 0, 1) * np.clip((DUR - tn) / 0.35, 0, 1)
-    mix = music * (duck * fade)[:, None] * 0.75 + sfx
-    ir_t = tt(1.3)
-    ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.32)
-    ir = filt(ir, "low", 5000)
+    mix = music * (duck * fade)[:, None] * 0.8 + sfx
+    ir_t = tt(1.6)
+    ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.45)
+    ir = filt(ir, "low", 4200)
     ir /= np.sqrt(np.sum(ir ** 2))
-    rev = np.stack([fftconvolve(wet[:, 0], ir)[:N], fftconvolve(wet[:, 1], np.roll(ir, 37))[:N]], axis=1)
-    mix += rev * 0.22
+    rev = np.stack([fftconvolve(wet[:, 0], ir)[:N], fftconvolve(wet[:, 1], np.roll(ir, 53))[:N]], axis=1)
+    mix += rev * 0.28
     rms = np.sqrt(np.mean(mix ** 2)) + 1e-9
-    mix *= 10 ** (-15 / 20) / rms
-    mix = np.tanh(mix * 1.15) / np.tanh(1.15)
+    mix *= 10 ** (-16 / 20) / rms
+    mix = np.tanh(mix * 1.1) / np.tanh(1.1)
     mix *= 0.80 / (np.max(np.abs(mix)) + 1e-9)
     mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
     mix[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))[:, None]
     wavfile.write(OUT, SR, (mix * 32767).astype(np.int16))
-    print("audio", OUT, round(DUR, 2), "s")
+    print("audio", OUT, round(DUR, 2), "s (lo-fi)")
 
 
-if ev.get("v") == 5:
-    BPM = 116
-    BEAT = 60 / BPM
-    PROG = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
-    WIN = [(41, [57, 60, 65]), (43, [59, 62, 67]), (48, [60, 64, 67]), (48, [60, 64, 67])]
-    arp = [0, 1, 2, 1, 2, 3, 2, 1]
-    cd0, roll, rv = T["cd0"], T["roll"], T["rev"]
-    nb = int(DUR / BEAT) + 1
-    for i in range(nb):
-        tb = i * BEAT
-        b = i % 4
-        bar = i // 4
-        sec = "A" if tb < cd0 - 0.05 else ("C" if tb < rv - 0.05 else "W")
-        root, ch = (WIN if sec == "W" else PROG)[bar % 4]
-        tones = [mf(m + 12) for m in ch] + [mf(ch[0] + 24)]
-        if sec != "C":
-            if b in (0, 2):
-                add(music, tb, kick(), 0.62)
-            if b in (1, 3):
-                add(music, tb, clap(), 0.5, pan=0.1, send=0.25)
-            if b in (0, 2):
-                add(music, tb, bass(mf(root)), 0.45)
-            if b == 3:
-                add(music, tb + BEAT / 2, bass(mf(root + 12), 0.2), 0.3)
-            for h in range(2):
-                k = arp[(b * 2 + h) % 8]
-                add(music, tb + h * BEAT / 2, marimba(tones[k] * 2), 0.21, pan=-0.25 if h else 0.2, send=0.35)
-        for h in range(2):
-            add(music, tb + h * BEAT / 2, hat(open_=(h == 1 and b == 3)), 0.22 if sec != "C" else 0.12, pan=0.3)
-        if b == 0:
-            add(music, tb, pad([mf(m) for m in ch], 4 * BEAT + 0.3), 0.24 if sec != "W" else 0.32, send=0.5)
-    # frame 1: a bright hit so the clip opens with sound
-    add(sfx, 0.0, bell(mf(84), 1.0, 0.35), 0.22, send=0.5)
-    add(sfx, 0.0, sweep_noise(0.3, 2500, 900, 0.4, lambda p: 1 - p), 0.12)
-    if ev.get("box"):  # the game's box pops in under the question
-        add(sfx, 0.08, pop(420, 840), 0.18, send=0.3)
-    if ev.get("intro"):  # the prompt screen hands off to the map
-        add(sfx, ev["intro"] - 0.32, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
-    # the common picks drop in: whistle, thunk, a rising note each
-    notes = [72, 76, 79]
-    for j, (d0, l0) in enumerate(ev.get("pins", [])):
-        fall = l0 - d0
-        tf = tt(fall)
-        whistle = np.sin(2 * np.pi * np.cumsum(1300 - 800 * (tf / fall) ** 1.3) / SR) * np.minimum(1, tf / 0.05) * 0.5
-        add(sfx, d0, whistle, 0.1, send=0.2)
-        add(sfx, l0, thunk(), 0.6)
-        add(sfx, l0 + 0.02, marimba(mf(notes[j % 3] + 12), 0.5), 0.3, send=0.35)
-        add(sfx, l0 + 0.1, tick(1700), 0.25, pan=0.15)
-    # the countdown: a whoosh in, then 3-2-1 beeps over a ticking clock
-    add(sfx, cd0 - 0.25, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
-    for k in range(3):
-        add(sfx, cd0 + k, bell(mf(81 if k < 2 else 86), 0.6, 0.18), 0.3, send=0.35)
-        for q in range(4):
-            add(sfx, cd0 + k + q * 0.25, tick(2600 if q else 3200), 0.12 if q else 0.18, pan=-0.3)
-    # a drum roll into the reveal
-    tr = roll
-    while tr < rv - 0.02:
-        pr = (tr - roll) / max(0.01, rv - roll)
-        add(sfx, tr, clap(), 0.12 + 0.3 * pr, pan=0.05, send=0.2)
-        tr += 0.085 - 0.04 * pr
-    add(sfx, roll, sweep_noise(rv - roll, 300, 5000, 0.4, lambda p: p ** 2), 0.3)
-    # the reveal: the pin, the Legendary chord, sparkles, brass, crash
-    add(sfx, rv, thunk(), 0.8)
-    for m, g in ((84, 0.24), (88, 0.21), (91, 0.21), (96, 0.17)):
-        add(sfx, rv, bell(mf(m), 2.0, 0.6), g, send=0.6)
-    for k2 in range(10):
-        add(sfx, rv + 0.1 + k2 * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
-    add(sfx, rv, brass([mf(60), mf(64), mf(67), mf(72)], 1.5), 0.4, send=0.35)
-    add(sfx, rv, crash(1.6), 0.28, send=0.3)
-    # the result card
-    add(sfx, T["card"], sweep_noise(0.25, 1200, 4200, 0.35, lambda p: np.sin(np.pi * p)), 0.2)
-    add(sfx, T["card"] + 0.22, pop(420, 840), 0.18, send=0.3)
-    write_mix(((rv, 0.9, 0.55),), 0.0)
-    sys.exit(0)
+def ep(f, d=2.4):
+    """Rhodes-style electric piano: a soft FM tine with a slow tremolo."""
+    t = tt(d)
+    idx = 1.1 * np.exp(-t / 0.22)
+    y = np.sin(2 * np.pi * f * t + idx * np.sin(2 * np.pi * f * t))
+    y = y * np.exp(-t / 1.25) + 0.18 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.35)
+    y *= (1 + 0.1 * np.sin(2 * np.pi * 4.2 * t)) * np.minimum(1, t / 0.005) * np.clip((d - t) / 0.35, 0, 1)
+    return filt(y, "low", 3400)
 
-# ------------------------------------------------------------------ social clips (v6): a list of timed effects
-if ev.get("v") == 6:
-    BPM = 116
-    BEAT = 60 / BPM
-    PROG = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
-    arp = [0, 1, 2, 1, 2, 3, 2, 1]
-    quiet = ev.get("quiet", [])
+
+def ep_chord(ms, d=2.4, spread=0.012):
+    n = int(d * SR) + int(spread * SR * len(ms))
+    y = np.zeros(n)
+    for i, m in enumerate(ms):  # a gentle roll, low to high
+        s = ep(mf(m), d)
+        o = int(i * spread * SR)
+        y[o:o + len(s)] += s
+    return y / len(ms)
+
+
+def warm_bass(f, d=0.9):
+    t = tt(d)
+    y = np.sin(2 * np.pi * f * t) + 0.45 * np.sin(2 * np.pi * 2 * f * t) + 0.12 * np.sin(2 * np.pi * 3 * f * t)  # harmonics so phone speakers carry it
+    y *= np.minimum(1, t / 0.02) * np.exp(-t / 0.7) * np.clip((d - t) / 0.12, 0, 1)
+    return filt(np.tanh(1.2 * y), "low", 420)
+
+
+def soft_kick():
+    t = tt(0.42)
+    f = 50 + 42 * np.exp(-t / 0.03)
+    y = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.12)
+    y[:64] += filt(rng.standard_normal(64), "low", 2000) * 0.3 * np.linspace(1, 0, 64)  # a soft click so it reads on phones
+    return filt(y, "low", 900)
+
+
+def soft_snare():
+    t = tt(0.3)
+    y = filt(noise(0.3), "bp", (900, 3800)) * np.exp(-t / 0.075) * 0.7
+    y += np.sin(2 * np.pi * 185 * t) * np.exp(-t / 0.045) * 0.35
+    return filt(y, "low", 4200)
+
+
+def soft_hat():
+    t = tt(0.07)
+    return filt(filt(noise(0.07), "high", 6000), "low", 10000) * np.exp(-t / 0.018)
+
+
+def tok(f=340):
+    """A soft wooden tap (pins landing, the reel ticking)."""
+    t = tt(0.14)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.025) + filt(noise(0.14), "bp", (700, 1800)) * np.exp(-t / 0.007) * 0.25
+    return y * np.minimum(1, t / 0.001)
+
+
+def chime(f, d=1.4):
+    return filt(bell(f, d, 0.38), "low", 5200)
+
+
+def sparkle(buf, t, n=6, gain=0.035):
+    for k in range(n):
+        add(buf, t + 0.12 + k * 0.11 + rng.random() * 0.04, chime(mf([84, 86, 88, 91, 93, 96][int(rng.integers(0, 6))]), 0.6), gain, pan=rng.uniform(-0.6, 0.6), send=0.6)
+
+
+# C major lo-fi turnaround: Fmaj9 – Em7 – Dm9 – Cmaj9 (roots up an octave so phone speakers carry them)
+L_PROG = [(53, [57, 60, 64, 67]), (52, [55, 59, 62, 64]), (50, [53, 57, 60, 64]), (48, [52, 55, 59, 62])]
+L_MEL = [[None, 76, None, 79], [None, 74, 76, None], [None, 72, None, 74], [79, None, 76, None]]  # sparse, C pentatonic
+
+
+def lofi_bed(quiet, calm_after=None):
+    """Fill `music` for the whole clip. quiet = [(a, b)] ranges with no drums (the countdowns)."""
     is_q = lambda tb: any(a - 0.05 <= tb < b - 0.05 for a, b in quiet)
-    for i in range(int(DUR / BEAT) + 1):
-        tb = i * BEAT
-        b = i % 4
-        root, ch = PROG[(i // 4) % 4]
-        tones = [mf(m + 12) for m in ch] + [mf(ch[0] + 24)]
-        if not is_q(tb):
+    n_bars = int(DUR / (4 * LBEAT)) + 2
+    for bar in range(n_bars):
+        t0 = bar * 4 * LBEAT
+        root, ch = L_PROG[bar % 4]
+        add(music, t0, ep_chord(ch, 4 * LBEAT * 0.98), 0.5, pan=-0.05, send=0.4)
+        add(music, t0 + 2.5 * LBEAT, ep_chord(ch[1:], 1.4), 0.16, pan=0.1, send=0.4)  # a soft re-strike on the and of 3
+        add(music, t0, pad([mf(m) for m in ch[:3]], 4 * LBEAT + 0.4), 0.07, send=0.5)
+        for b, m in enumerate(L_MEL[bar % 4]):
+            if m:
+                add(music, t0 + (b + (0.5 if b % 2 else 0)) * LBEAT, ep(mf(m), 1.2), 0.07, pan=0.25, send=0.55)
+        for b in range(4):
+            tb = t0 + b * LBEAT
+            if tb >= DUR:
+                break
             if b in (0, 2):
-                add(music, tb, kick(), 0.62)
-                add(music, tb, bass(mf(root)), 0.45)
+                add(music, tb, warm_bass(mf(root - 12 if b == 0 else root - 12 + 7), 0.9 if b == 0 else 0.6), 0.26 if b == 0 else 0.16)
+            if is_q(tb):
+                continue
+            if b == 0 or (b == 2 and bar % 2 == 1):
+                add(music, tb, soft_kick(), 0.5)
+            if b == 1:
+                add(music, tb + SWING * LBEAT, soft_kick(), 0.32)  # the lazy and-of-2 kick
             if b in (1, 3):
-                add(music, tb, clap(), 0.5, pan=0.1, send=0.25)
-            if b == 3:
-                add(music, tb + BEAT / 2, bass(mf(root + 12), 0.2), 0.3)
-            for h in range(2):
-                add(music, tb + h * BEAT / 2, marimba(tones[arp[(b * 2 + h) % 8]] * 2), 0.21, pan=-0.25 if h else 0.2, send=0.35)
-        for h in range(2):
-            add(music, tb + h * BEAT / 2, hat(open_=(h == 1 and b == 3)), 0.12 if is_q(tb) else 0.22, pan=0.3)
-        if b == 0:
-            add(music, tb, pad([mf(m) for m in ch], 4 * BEAT + 0.3), 0.26, send=0.5)
-    notes = [72, 76, 79, 84]
+                add(music, tb + 0.012, soft_snare(), 0.32, pan=0.05, send=0.15)
+            for h, off in enumerate((0.0, SWING)):
+                add(music, tb + off * LBEAT, soft_hat(), (0.1 if h else 0.14) * (0.8 + 0.4 * rng.random()), pan=0.3)
+    # vinyl: a low hiss and sparse crackle
+    hiss = filt(noise(DUR + 0.1), "bp", (1200, 7000))[:N] * 0.004
+    music[:, 0] += hiss
+    music[:, 1] += np.roll(hiss, 331)
+    for _ in range(int(DUR * 7)):
+        i = int(rng.random() * (N - 40))
+        c = filt(rng.standard_normal(40), "high", 2500) * (0.01 + 0.03 * rng.random() ** 3)
+        music[i:i + 40, int(rng.random() * 2)] += c
+    # tape wobble and a dusty top end
+    tn = np.arange(N)
+    d = (0.0016 * (1 + np.sin(2 * np.pi * 0.55 * tn / SR)) / 2 + 0.0003 * np.sin(2 * np.pi * 3.3 * tn / SR)) * SR
+    for c in range(2):
+        music[:, c] = np.interp(tn - d, tn, music[:, c])
+        music[:, c] = filt(filt(music[:, c], "low", 8000), "high", 55)
+        music[:, c] += 1.2 * filt(music[:, c], "bp", (1800, 6000))  # a little air so phone speakers don't sound muffled
+
+
+def soft_effects(events):
+    """The v6 event list, played softly."""
     ducks = []
-    for e in ev["events"]:
+    for e in events:
         t, k = e["t"], e["k"]
         if k == "open":
-            add(sfx, t, bell(mf(84), 1.0, 0.35), 0.22, send=0.5)
-            add(sfx, t, sweep_noise(0.3, 2500, 900, 0.4, lambda p: 1 - p), 0.12)
+            add(sfx, t, chime(mf(79)), 0.12, send=0.5)
+            add(sfx, t + 0.09, chime(mf(84)), 0.08, send=0.5)
         elif k == "thunk":
-            add(sfx, t - 0.4, np.sin(2 * np.pi * np.cumsum(1300 - 800 * (tt(0.4) / 0.4) ** 1.3) / SR) * 0.5, 0.1, send=0.2)
-            add(sfx, t, thunk(), 0.6)
-            add(sfx, t + 0.02, marimba(mf(notes[e.get("n", 0) % 4] + 12), 0.5), 0.3, send=0.35)
+            add(sfx, t, tok(300), 0.3)
+            add(sfx, t + 0.01, ep(mf([72, 76, 79, 84][e.get("n", 0) % 4]), 0.9), 0.16, send=0.45)
         elif k == "tick":
-            add(sfx, t, tick(2300), 0.22, pan=0.2)
+            add(sfx, t, tok(520), 0.1, pan=0.2)
         elif k == "whoosh":
-            add(sfx, t, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
+            add(sfx, t, filt(sweep_noise(0.4, 400, 2200, 0.4, lambda p: np.sin(np.pi * p)), "low", 3000), 0.1)
         elif k in ("beep", "beep2"):
-            add(sfx, t, bell(mf(81 if k == "beep" else 86), 0.6, 0.18), 0.3, send=0.35)
-            for q in range(4):
-                add(sfx, t + q * 0.25, tick(2600 if q else 3200), 0.12 if q else 0.18, pan=-0.3)
+            add(sfx, t, ep(mf(76 if k == "beep" else 81), 1.0), 0.22, send=0.45)
+            add(sfx, t, tok(420), 0.08, pan=-0.2)
         elif k == "roll":
-            d = e["d"]
-            tr = t
-            while tr < t + d - 0.02:
-                pr = (tr - t) / max(0.01, d)
-                add(sfx, tr, clap(), 0.12 + 0.3 * pr, pan=0.05, send=0.2)
-                tr += 0.085 - 0.04 * pr
-            add(sfx, t, sweep_noise(d, 300, 5000, 0.4, lambda p: p ** 2), 0.3)
+            add(sfx, t, filt(sweep_noise(e["d"], 300, 2400, 0.45, lambda p: p ** 2), "low", 3200), 0.12)
         elif k in ("reveal", "ding"):
-            if k == "reveal":
-                add(sfx, t, thunk(), 0.8)
-                add(sfx, t, brass([mf(60), mf(64), mf(67), mf(72)], 1.5), 0.4, send=0.35)
-                add(sfx, t, crash(1.6), 0.28, send=0.3)
-            for m, g in ((84, 0.24), (88, 0.21), (91, 0.21), (96, 0.17)):
-                add(sfx, t, bell(mf(m), 2.0, 0.6), g, send=0.6)
-            for k2 in range(10):
-                add(sfx, t + 0.1 + k2 * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
-            if k == "ding":
-                add(sfx, t, crash(1.2), 0.18, send=0.3)
-            ducks.append((t, 0.9, 0.55))
+            add(sfx, t, ep_chord([64, 67, 71, 74, 79], 2.6, 0.02), 0.42 if k == "reveal" else 0.34, send=0.5)
+            add(sfx, t, tok(260), 0.18)
+            sparkle(sfx, t, 6 if k == "reveal" else 4)
+            ducks.append((t, 0.9, 0.7))
         elif k == "swish":
-            add(sfx, t, sweep_noise(0.25, 1200, 4200, 0.35, lambda p: np.sin(np.pi * p)), 0.2)
-            add(sfx, t + 0.22, pop(420, 840), 0.18, send=0.3)
+            add(sfx, t, filt(sweep_noise(0.3, 800, 3000, 0.35, lambda p: np.sin(np.pi * p)), "low", 3500), 0.08)
+            add(sfx, t + 0.22, ep(mf(84), 0.8), 0.1, send=0.5)
         elif k == "pop":
             for i2 in range(3):
-                add(sfx, t + i2 * 0.09, pop(500 + 60 * i2, 1000 + 80 * i2), 0.14, pan=-0.3 + 0.3 * i2, send=0.3)
+                add(sfx, t + i2 * 0.1, ep(mf([79, 83, 86][i2]), 0.7), 0.08, pan=-0.3 + 0.3 * i2, send=0.5)
         elif k == "crown":
-            add(sfx, t, bell(mf(91), 1.2, 0.4), 0.22, send=0.5)
-            add(sfx, t + 0.12, bell(mf(96), 1.2, 0.4), 0.18, send=0.5)
-    write_mix(tuple(ducks), 0.0)
+            add(sfx, t, chime(mf(88)), 0.12, send=0.55)
+            add(sfx, t + 0.14, chime(mf(91)), 0.1, send=0.55)
+    return ducks
+
+
+if ev.get("v") == 5:  # style Q, the Daily
+    cd0, rv = T["cd0"], T["rev"]
+    lofi_bed([(cd0, rv)])
+    evs = [{"t": 0.0, "k": "open"}]
+    if ev.get("box"):
+        evs.append({"t": 0.08, "k": "pop"})
+    if ev.get("intro"):
+        evs.append({"t": ev["intro"] - 0.32, "k": "whoosh"})
+    evs += [{"t": l0, "k": "thunk", "n": j} for j, (d0, l0) in enumerate(ev.get("pins", []))]
+    evs += [{"t": cd0 - 0.25, "k": "whoosh"}, {"t": cd0, "k": "beep"}, {"t": cd0 + 1, "k": "beep"}, {"t": cd0 + 2, "k": "beep2"},
+            {"t": T["roll"], "k": "roll", "d": rv - T["roll"]}, {"t": rv, "k": "reveal"}, {"t": T["card"], "k": "swish"}]
+    write_mix(tuple(soft_effects(evs)), 0.0)
     sys.exit(0)
+
+if ev.get("v") == 6:  # Guess it and the shelf spin
+    lofi_bed(ev.get("quiet", []))
+    write_mix(tuple(soft_effects(ev["events"])), 0.0)
+    sys.exit(0)
+
 
 # ------------------------------------------------------------------ the soundtrack
 BPM = 116
