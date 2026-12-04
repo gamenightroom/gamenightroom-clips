@@ -7,6 +7,16 @@ Vertical 16.7 s clips of Rarest Finds cards (style C, "window seat", in the Rare
 - `renderer/`: `npm install`, then `node render.mjs ../cards/<card>.json ../clips/rf-NNN-<card>.mp4 --style C` (needs ffmpeg). `--stills 1,5,10` writes PNG frames instead.
 - `posted.json`: what has been rendered and queued.
 
+## Schedule (from Dec 5, Aman Dec 4)
+| PT | What | TikTok | Instagram | YouTube |
+|---|---|---|---|---|
+| 09:00 | Daily (style Q) | ✓ | ✓ | ✓ |
+| 12:00 | Guess it | ✓ | | |
+| 16:00 | Guess it (a different game) | ✓ | ✓ | ✓ |
+| 19:00 | Platform: shelf spin, or a new game on launch day | ✓ | | ✓ |
+
+YouTube takes at most 3 posts a day through Buffer. Buffer's free plan holds 10 scheduled posts per channel, so TikTok can be queued 2 days ahead. The running calendar is the project doc "claude/Social clips · calendar.md".
+
 ## Safe zones (all three apps)
 TikTok, Reels and Shorts crop about 50 px off each side, cover the top ~230 px with their own bars, cover everything below y ~1620 with the caption, and cover the right edge (x > ~880) between y 950 and 1650 with their buttons. The renderer keeps every word, button, tag and card inside that area (header content at y 230–330, floor content at y 1264–1530, tags and buttons left of x 872 in the button band). Check new layouts with `--stills … --guides`, which paints the covered areas red.
 

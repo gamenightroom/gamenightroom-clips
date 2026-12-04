@@ -1,5 +1,5 @@
 {
- "about": "Every clip rendered and queued in Buffer. Three posts a day on each channel at 12:00, 17:00 and 20:00 America/Los_Angeles. A Rarest Finds card only posts after its Daily is over (spoiler rule). Rarest Finds #n is played on Dec 1 + n, 2026. From Dec 4 every clip uses style Q (\"Guess the rarest\"). Dec 3 used the Rarest Finds 2 look (wrong try, BOARDED, take-off climb, result card); the Dec 3 to Dec 5 posts were swapped to commit 087c9fd. From Dec 4: 12:00 Daily (style Q), 17:00 guess (another game), 20:00 spin (platform). Daily cards moved out of the 17:00/20:00 slots on Dec 4–6 (drives-on-left, portuguese-official, borders-russia, summer-olympics-hosts, mens-world-cup-hosts, mediterranean-coast) are unposted again and can be used later.",
+ "about": "Every clip rendered and queued in Buffer. From Dec 5 (Aman, Dec 4): 09:00 Daily (style Q) on TikTok, Instagram and YouTube; 12:00 Guess it on TikTok; 16:00 Guess it on all three; 19:00 platform (shelf spin or a new game) on TikTok and YouTube. TikTok 4 a day, YouTube 3 (its Buffer limit), Instagram 2. Times are America/Los_Angeles. A Rarest Finds card only posts after its Daily is over: #n is played on Dec 1 + n, 2026. Before Dec 5: 12:00 Daily, 17:00 Guess it, 20:00 spin on all three channels.",
  "slots": {
   "09:00": {
    "kind": "daily",
@@ -12,8 +12,7 @@
   "12:00": {
    "kind": "guess",
    "channels": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ]
   },
   "16:00": {
@@ -37,7 +36,8 @@
    "17:00": "guess",
    "20:00": "spin",
    "channels": "all three"
-  }
+  },
+  "note": "YouTube takes at most 3 posts a day through Buffer, so it skips 12:00. Instagram takes 09:00 and 16:00 only (Aman, Dec 4)."
  },
  "posts": [
   {
@@ -123,9 +123,11 @@
    "post": "posts/g-long-shot-goldman.json",
    "file": "clips/g-long-shot-goldman.mp4",
    "channels": [
-    "tiktok",
-    "youtube"
-   ]
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b1328288375ebce2d818749"
+   }
   },
   {
    "date": "2026-12-05",
@@ -165,9 +167,11 @@
    "post": "posts/g-life-size-minifig.json",
    "file": "clips/g-life-size-minifig.mp4",
    "channels": [
-    "tiktok",
-    "youtube"
-   ]
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b132829eeb274c85c0a910a"
+   }
   },
   {
    "date": "2026-12-06",
