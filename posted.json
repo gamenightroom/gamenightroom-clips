@@ -1,5 +1,5 @@
 {
- "about": "Every clip rendered and queued in Buffer. Three posts a day on each channel at 12:00, 17:00 and 20:00 America/Los_Angeles. A Rarest Finds card only posts after its Daily is over (spoiler rule). Rarest Finds #n is played on Dec 1 + n, 2026. From Dec 4 every clip uses style Q (\"Guess the rarest\"). Dec 3 used the Rarest Finds 2 look (wrong try, BOARDED, take-off climb, result card); the Dec 3 to Dec 5 posts were swapped to commit 087c9fd.",
+ "about": "Every clip rendered and queued in Buffer. Three posts a day on each channel at 12:00, 17:00 and 20:00 America/Los_Angeles. A Rarest Finds card only posts after its Daily is over (spoiler rule). Rarest Finds #n is played on Dec 1 + n, 2026. From Dec 4 every clip uses style Q (\"Guess the rarest\"). Dec 3 used the Rarest Finds 2 look (wrong try, BOARDED, take-off climb, result card); the Dec 3 to Dec 5 posts were swapped to commit 087c9fd. From Dec 4: 12:00 Daily (style Q), 17:00 guess (another game), 20:00 spin (platform). Daily cards moved out of the 17:00/20:00 slots on Dec 4–6 (drives-on-left, portuguese-official, borders-russia, summer-olympics-hosts, mens-world-cup-hosts, mediterranean-coast) are unposted again and can be used later.",
  "slots": [
   "12:00",
   "17:00",
@@ -58,22 +58,18 @@
   {
    "date": "2026-12-04",
    "slot": "17:00",
-   "kind": "rarest-finds",
-   "day": 2,
-   "card": "drives-on-left",
-   "pick": "Suriname",
-   "file": "clips/q-rf-002-drives-on-left.mp4",
-   "look": "q"
+   "kind": "guess",
+   "game": "thermostat",
+   "post": "posts/g-thermostat-miami.json",
+   "file": "clips/g-thermostat-miami.mp4"
   },
   {
    "date": "2026-12-04",
    "slot": "20:00",
-   "kind": "rarest-finds",
-   "day": 2,
-   "card": "portuguese-official",
-   "pick": "Eq. Guinea",
-   "file": "clips/q-rf-002-portuguese-official.mp4",
-   "look": "q"
+   "kind": "spin",
+   "game": "opening-bid",
+   "post": "posts/s-opening-bid.json",
+   "file": "clips/s-opening-bid.mp4"
   },
   {
    "date": "2026-12-05",
@@ -88,22 +84,18 @@
   {
    "date": "2026-12-05",
    "slot": "17:00",
-   "kind": "rarest-finds",
-   "day": 3,
-   "card": "borders-russia",
-   "pick": "North Korea",
-   "file": "clips/q-rf-003-borders-russia-v3.mp4",
-   "look": "q"
+   "kind": "guess",
+   "game": "ballpark",
+   "post": "posts/g-ballpark-bigmac.json",
+   "file": "clips/g-ballpark-bigmac.mp4"
   },
   {
    "date": "2026-12-05",
    "slot": "20:00",
-   "kind": "rarest-finds",
-   "day": 2,
-   "card": "summer-olympics-hosts",
-   "pick": "Finland",
-   "file": "clips/q-rf-002-summer-olympics-hosts.mp4",
-   "look": "q"
+   "kind": "spin",
+   "game": "imposter",
+   "post": "posts/s-imposter.json",
+   "file": "clips/s-imposter.mp4"
   },
   {
    "date": "2026-12-06",
@@ -118,22 +110,18 @@
   {
    "date": "2026-12-06",
    "slot": "17:00",
-   "kind": "rarest-finds",
-   "day": 3,
-   "card": "mens-world-cup-hosts",
-   "pick": "Chile",
-   "file": "clips/q-rf-003-mens-world-cup-hosts.mp4",
-   "look": "q"
+   "kind": "guess",
+   "game": "second-guess",
+   "post": "posts/g-second-guess-prius.json",
+   "file": "clips/g-second-guess-prius.mp4"
   },
   {
    "date": "2026-12-06",
    "slot": "20:00",
-   "kind": "rarest-finds",
-   "day": 3,
-   "card": "mediterranean-coast",
-   "pick": "Slovenia",
-   "file": "clips/q-rf-003-mediterranean-coast.mp4",
-   "look": "q"
+   "kind": "spin",
+   "game": "camera-roll",
+   "post": "posts/s-camera-roll.json",
+   "file": "clips/s-camera-roll.mp4"
   }
  ]
 }

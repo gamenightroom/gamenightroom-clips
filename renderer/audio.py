@@ -271,6 +271,84 @@ if ev.get("v") == 5:
     write_mix(((rv, 0.9, 0.55),), 0.0)
     sys.exit(0)
 
+# ------------------------------------------------------------------ social clips (v6): a list of timed effects
+if ev.get("v") == 6:
+    BPM = 116
+    BEAT = 60 / BPM
+    PROG = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
+    arp = [0, 1, 2, 1, 2, 3, 2, 1]
+    quiet = ev.get("quiet", [])
+    is_q = lambda tb: any(a - 0.05 <= tb < b - 0.05 for a, b in quiet)
+    for i in range(int(DUR / BEAT) + 1):
+        tb = i * BEAT
+        b = i % 4
+        root, ch = PROG[(i // 4) % 4]
+        tones = [mf(m + 12) for m in ch] + [mf(ch[0] + 24)]
+        if not is_q(tb):
+            if b in (0, 2):
+                add(music, tb, kick(), 0.62)
+                add(music, tb, bass(mf(root)), 0.45)
+            if b in (1, 3):
+                add(music, tb, clap(), 0.5, pan=0.1, send=0.25)
+            if b == 3:
+                add(music, tb + BEAT / 2, bass(mf(root + 12), 0.2), 0.3)
+            for h in range(2):
+                add(music, tb + h * BEAT / 2, marimba(tones[arp[(b * 2 + h) % 8]] * 2), 0.21, pan=-0.25 if h else 0.2, send=0.35)
+        for h in range(2):
+            add(music, tb + h * BEAT / 2, hat(open_=(h == 1 and b == 3)), 0.12 if is_q(tb) else 0.22, pan=0.3)
+        if b == 0:
+            add(music, tb, pad([mf(m) for m in ch], 4 * BEAT + 0.3), 0.26, send=0.5)
+    notes = [72, 76, 79, 84]
+    ducks = []
+    for e in ev["events"]:
+        t, k = e["t"], e["k"]
+        if k == "open":
+            add(sfx, t, bell(mf(84), 1.0, 0.35), 0.22, send=0.5)
+            add(sfx, t, sweep_noise(0.3, 2500, 900, 0.4, lambda p: 1 - p), 0.12)
+        elif k == "thunk":
+            add(sfx, t - 0.4, np.sin(2 * np.pi * np.cumsum(1300 - 800 * (tt(0.4) / 0.4) ** 1.3) / SR) * 0.5, 0.1, send=0.2)
+            add(sfx, t, thunk(), 0.6)
+            add(sfx, t + 0.02, marimba(mf(notes[e.get("n", 0) % 4] + 12), 0.5), 0.3, send=0.35)
+        elif k == "tick":
+            add(sfx, t, tick(2300), 0.22, pan=0.2)
+        elif k == "whoosh":
+            add(sfx, t, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
+        elif k in ("beep", "beep2"):
+            add(sfx, t, bell(mf(81 if k == "beep" else 86), 0.6, 0.18), 0.3, send=0.35)
+            for q in range(4):
+                add(sfx, t + q * 0.25, tick(2600 if q else 3200), 0.12 if q else 0.18, pan=-0.3)
+        elif k == "roll":
+            d = e["d"]
+            tr = t
+            while tr < t + d - 0.02:
+                pr = (tr - t) / max(0.01, d)
+                add(sfx, tr, clap(), 0.12 + 0.3 * pr, pan=0.05, send=0.2)
+                tr += 0.085 - 0.04 * pr
+            add(sfx, t, sweep_noise(d, 300, 5000, 0.4, lambda p: p ** 2), 0.3)
+        elif k in ("reveal", "ding"):
+            if k == "reveal":
+                add(sfx, t, thunk(), 0.8)
+                add(sfx, t, brass([mf(60), mf(64), mf(67), mf(72)], 1.5), 0.4, send=0.35)
+                add(sfx, t, crash(1.6), 0.28, send=0.3)
+            for m, g in ((84, 0.24), (88, 0.21), (91, 0.21), (96, 0.17)):
+                add(sfx, t, bell(mf(m), 2.0, 0.6), g, send=0.6)
+            for k2 in range(10):
+                add(sfx, t + 0.1 + k2 * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
+            if k == "ding":
+                add(sfx, t, crash(1.2), 0.18, send=0.3)
+            ducks.append((t, 0.9, 0.55))
+        elif k == "swish":
+            add(sfx, t, sweep_noise(0.25, 1200, 4200, 0.35, lambda p: np.sin(np.pi * p)), 0.2)
+            add(sfx, t + 0.22, pop(420, 840), 0.18, send=0.3)
+        elif k == "pop":
+            for i2 in range(3):
+                add(sfx, t + i2 * 0.09, pop(500 + 60 * i2, 1000 + 80 * i2), 0.14, pan=-0.3 + 0.3 * i2, send=0.3)
+        elif k == "crown":
+            add(sfx, t, bell(mf(91), 1.2, 0.4), 0.22, send=0.5)
+            add(sfx, t + 0.12, bell(mf(96), 1.2, 0.4), 0.18, send=0.5)
+    write_mix(tuple(ducks), 0.0)
+    sys.exit(0)
+
 # ------------------------------------------------------------------ the soundtrack
 BPM = 116
 BEAT = 60 / BPM

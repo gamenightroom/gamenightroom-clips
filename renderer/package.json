@@ -19,6 +19,23 @@
     "@resvg/resvg-js": "^2.6.2",
     "d3-geo": "^3.1.2",
     "topojson-client": "^3.1.0",
-    "world-atlas": "^2.0.2"
+    "world-atlas": "^2.0.2",
+    "@expo-google-fonts/playfair-display": "*",
+    "@expo-google-fonts/alfa-slab-one": "*",
+    "@expo-google-fonts/special-elite": "*",
+    "@expo-google-fonts/pirata-one": "*",
+    "@expo-google-fonts/rye": "*",
+    "@expo-google-fonts/shrikhand": "*",
+    "@expo-google-fonts/vt323": "*",
+    "@expo-google-fonts/permanent-marker": "*",
+    "@expo-google-fonts/bungee": "*",
+    "@expo-google-fonts/bungee-outline": "*",
+    "@expo-google-fonts/graduate": "*",
+    "@expo-google-fonts/archivo-black": "*",
+    "@expo-google-fonts/courier-prime": "*",
+    "@expo-google-fonts/dm-serif-display": "*",
+    "@expo-google-fonts/abril-fatface": "*",
+    "@expo-google-fonts/lilita-one": "*",
+    "@expo-google-fonts/righteous": "*"
   }
 }

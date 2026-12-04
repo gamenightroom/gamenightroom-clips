@@ -1,0 +1,1 @@
+{"kind": "guess", "game": "thermostat", "q": "What’s the hottest it’s ever been in Miami?", "min": 80, "max": 130, "answer": 100, "guesses": [122, 95, 110], "fmt": "{v}°F", "countFrom": 80, "fact": "Miami’s record is 100°F, set on July 21, 1942.", "src": "National Weather Service Miami: 100°F, July 21, 1942"}

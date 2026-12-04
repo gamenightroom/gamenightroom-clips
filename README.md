@@ -24,3 +24,11 @@ Built for retention after the first posts held viewers for only 3–5 s. `node r
 - 6.6 s: a drum roll, then the Legendary pick drops in gold (pin at the last point of `clip.path`), "LEGENDARY · +1,000" and the result card with the safe fact;
 - the last 0.35 s fades back to frame 1, so it loops.
 The camera fits the pins inside x 150–790 so nothing sits under the apps' buttons. Sound is audio.py's v5 branch (same groove; pin drops, countdown beeps, drum roll, Legendary chord). Use thumbnailOffset 0 (frame 1 is the hook).
+
+## Beyond the Daily (Dec 4): the schedule and two new templates
+Aman (Dec 4): 12:00 is the Daily (style Q); the other slots are about the platform and the other games. So **12:00 = Daily (style Q), 17:00 = a "Guess it" round from another game, 20:00 = the shelf spin (platform)**.
+- `renderer/social.mjs posts/<post>.json clips/<post>.mp4` renders both (`--stills 0,2.6,9 --guides` for checks). Posts live in `posts/`.
+- **guess** (`g-…`, 10.2 s, loops): frame 1 is the question over that game's lid, in the lid's colours (`LIDS[game].box`/`ink`). Three players drop their guesses on a track (`min`/`max`/`guesses`, `fmt` like "{v}°F", `dp`), "PAUSE · WHAT'S YOUR GUESS?" 3-2-1, then the answer card (`answer`, `fact`) and "CLOSEST WINS" crown. Only games with a lid: Thermostat, Ballpark, Second Guess, Life Size, Long Shot, Paint Chip, Trendline, Pin Drop, Past Forward, Dial It In. Content comes from "Content packs v4" (always the sourced answer and its `src`). Pick guesses at least ~165 px apart on the track and make one clearly closest.
+- **spin** (`s-…`, 9.6 s, loops): "Can't pick a game for tonight?" The shelf of 20 lids spins and lands on `game`, then `line` (one sentence on how it plays) and two tags (own phones; free, no download). Land only on games whose rules are known: Opening Bid, Imposter, Camera Roll, Pin Drop, Paint Chip, Trendline, Thermostat, Second Guess, Life Size, Long Shot, Ballpark, Past Forward, Mic Drop, X Marks.
+- `renderer/lids.mjs` holds the 20 approved lids (project doc "Game lids v1 (20 lids).json"); `tools-render-lids.mjs` rasterizes them with the real fonts into `assets/lids/`.
+- Media URL: use `https://raw.githubusercontent.com/gamenightroom/gamenightroom-clips/<sha>/clips/<file>` (Buffer accepts it); jsDelivr sometimes refuses a file for good.
