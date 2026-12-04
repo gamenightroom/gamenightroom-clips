@@ -1100,8 +1100,8 @@ function qPin(ctx, t, drop, land, x, gy, big = 1, fill = NAVY) {
 function qTag(ctx, x, gy, label, a, gold = false, fs0 = 26) {
   if (a <= 0) return;
   let fs = fs0, tw = measureJ(ctx, label, 700, fs, 0.1);
-  const rb = gy - 52 > SAFE.bandTop ? SAFE.rBand : SAFE.r;
   let w = tw + 74; const h = Math.round(fs0 * 2.15);
+  const rb = gy - 80 + h > SAFE.bandTop ? SAFE.rBand : SAFE.r; // the tag's bottom edge, so a tag straddling y 900 stays left of the buttons
   let flip = x + 33 + w > rb;
   if (flip && x - 33 - w < SAFE.l) { flip = (rb - x) < (x - SAFE.l); while (fs > 16 && tw + 74 > (flip ? x - 33 - SAFE.l : rb - x - 33)) { fs--; tw = measureJ(ctx, label, 700, fs, 0.1); } w = tw + 74; }
   const tipX = flip ? x - 33 : x + 33, ty = gy - 80, cy = ty + h / 2, dir = flip ? -1 : 1;
