@@ -104,6 +104,26 @@
    "pick": "Finland",
    "file": "clips/q-rf-002-summer-olympics-hosts.mp4",
    "look": "q"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "12:00",
+   "kind": "rarest-finds",
+   "day": 4,
+   "card": "ends-in-stan",
+   "pick": "Turkmenistan",
+   "file": "clips/q-rf-004-ends-in-stan.mp4",
+   "look": "q"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "17:00",
+   "kind": "rarest-finds",
+   "day": 3,
+   "card": "mens-world-cup-hosts",
+   "pick": "Chile",
+   "file": "clips/q-rf-003-mens-world-cup-hosts.mp4",
+   "look": "q"
   }
  ]
 }
