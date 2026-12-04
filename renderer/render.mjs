@@ -1039,7 +1039,7 @@ function draw(ctx, t) {
 // Built for retention. The question is on screen from frame 1, common picks drop in, then
 // "Pause · guess the rarest" counts down 3-2-1, and the Legendary answer appears only at the end.
 // The CTA stays on screen the whole time, and the last 0.35 s fades back to frame 1 so it loops.
-const QL = { mapTop: 600, mapBot: 1350, cta: { x: 208, y: 1384, w: 664, h: 116 }, url: 1566 }; // everything centred on x 540; the CTA's right edge stops at the apps' buttons (x 872)
+const QL = { mapTop: 640, mapBot: 1350, cta: { x: 208, y: 1384, w: 664, h: 116 }, url: 1566 }; // everything centred on x 540; the CTA's right edge stops at the apps' buttons (x 872)
 const QT = { pins: [0.45, 1.15, 1.85], fall: 0.45, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 9.8, loop: 0.35 };
 QT.drop = QT.rev - 0.45; QT.card = QT.rev + 0.3;
 const GOLD_T = '#F6C453', GOLD_D = '#8A5D00', GOLD_INK = '#412402';
@@ -1170,15 +1170,29 @@ function qHookFit(ctx) {
   ctx.font = '52px Fig800';
   return (_qh = { size: 52, lines: wrap(ctx, Q_HOOK, 930).slice(0, 3) });
 }
+function qBalanced(ctx, text, maxW, nLines) { // the narrowest width that still gives the same number of lines, so lines come out even
+  let lo = 200, hi = maxW, best = wrap(ctx, text, maxW);
+  if (best.length !== nLines) return best;
+  while (hi - lo > 4) { const mid = (lo + hi) / 2, l = wrap(ctx, text, mid); if (l.length <= nLines) { hi = mid; best = l; } else lo = mid; }
+  return best;
+}
 function qHeader(ctx, t) {
   ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, QL.mapTop); ctx.fillStyle = '#30467A'; ctx.fillRect(0, QL.mapTop - 3, W, 3);
-  spacedJ(ctx, 'RAREST FINDS · DAILY MAP GAME', W / 2, 284, 600, 24, SKY, 0.22);
-  const { size, lines } = qHookFit(ctx);
-  const lh = size * 1.08, top = lines.length === 1 ? 410 : 372;
-  ctx.font = `${size}px Fig800`; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+  // the platform's shared header: back, the GameNightRoom wordmark, menu
+  ctx.save(); ctx.fillStyle = CREAM; ctx.strokeStyle = CREAM; ctx.font = '44px Fig900'; ctx.textAlign = 'center'; ctx.fillText('GameNightRoom', W / 2, 292);
+  ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = 0.85;
+  ctx.beginPath(); ctx.moveTo(130, 277); ctx.lineTo(102, 277); ctx.moveTo(116, 263); ctx.lineTo(102, 277); ctx.lineTo(116, 291); ctx.stroke();
+  for (const dx of [-16, 0, 16]) { ctx.beginPath(); ctx.arc(960 + dx, 277, 5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
+  spacedJ(ctx, 'RAREST FINDS · TODAY’S DAILY', W / 2, 372, 600, 24, SKY, 0.22);
+  let size = 74; ctx.font = `${size}px Fig800`;
+  while (size > 50 && wrap(ctx, Q_HOOK, 900).length > 2) { size -= 2; ctx.font = `${size}px Fig800`; }
+  const n = wrap(ctx, Q_HOOK, 900).length, lines = qBalanced(ctx, Q_HOOK, 900, n);
+  const lh = Math.round(size * 1.12), top = lines.length === 1 ? 478 : 450;
+  ctx.fillStyle = CREAM; ctx.textAlign = 'center';
   lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
   const sub = t < QT.rev ? '…can you find the rarest one?' : 'The rarest one:';
-  ctx.font = '62px Yellowtail'; ctx.fillStyle = GOLD_T; ctx.fillText(sub, W / 2, Math.min(568, top + (lines.length - 1) * lh + 104));
+  ctx.font = '56px Yellowtail'; ctx.fillStyle = GOLD_T; ctx.fillText(sub, W / 2, top + (lines.length - 1) * lh + 86);
 }
 function qCta(ctx, t) {
   ctx.fillStyle = FOH; ctx.fillRect(0, QL.mapBot, W, H - QL.mapBot); ctx.fillStyle = '#30467A'; ctx.fillRect(0, QL.mapBot, W, 3);

@@ -48,8 +48,9 @@ function spaced(ctx, text, x, y, w, size, color, em, align = 'center') {
 }
 const measureSp = (ctx, text, w, size, em) => { jost(ctx, w, size); const ch = [...text]; return ch.reduce((a, c) => a + ctx.measureText(c).width, 0) + size * em * (ch.length - 1); };
 function wrap(ctx, text, maxW) { const words = text.split(' '), lines = []; let cur = ''; for (const w of words) { const t = cur ? cur + ' ' + w : w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur); cur = w; } else cur = t; } if (cur) lines.push(cur); return lines; }
-function fitLines(ctx, text, fam, maxSize, minSize, maxW, maxLines) {
-  for (let s = maxSize; s >= minSize; s -= 2) { ctx.font = `${s}px ${fam}`; const l = wrap(ctx, text, maxW); if (l.length <= maxLines) return { size: s, lines: l }; }
+function balanced(ctx, text, maxW, n) { let lo = 200, hi = maxW, best = wrap(ctx, text, maxW); if (best.length !== n) return best; while (hi - lo > 4) { const mid = (lo + hi) / 2, l = wrap(ctx, text, mid); if (l.length <= n) { hi = mid; best = l; } else lo = mid; } return best; }
+function fitLines(ctx, text, fam, maxSize, minSize, maxW, maxLines) { // the biggest size that fits, with the lines balanced
+  for (let s = maxSize; s >= minSize; s -= 2) { ctx.font = `${s}px ${fam}`; const l = wrap(ctx, text, maxW); if (l.length <= maxLines) return { size: s, lines: balanced(ctx, text, maxW, l.length) }; }
   ctx.font = `${minSize}px ${fam}`; return { size: minSize, lines: wrap(ctx, text, maxW).slice(0, maxLines) };
 }
 function pill(ctx, text, cx, y, fill, ink, size = 28) {
@@ -64,19 +65,51 @@ function sparkle(ctx, x, y, s, ink) {
   ctx.bezierCurveTo(-1.2, 3, -3, 1.2, -10, 0); ctx.bezierCurveTo(-3, -1.2, -1.2, -3, 0, -10); ctx.closePath();
   ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 1.2; ctx.stroke(); ctx.restore();
 }
-// the four player characters (the logo's shapes with faces)
-const AV = { pink: '#F25C8C', yellow: '#F6C453', teal: '#45C9A3', blue: '#4F8FEA' };
-function avatar(ctx, kind, cx, cy, s) {
-  ctx.save(); ctx.translate(cx, cy); ctx.scale(s, s); ctx.fillStyle = AV[kind];
-  ctx.beginPath();
-  if (kind === 'pink') ctx.arc(0, 0, 30, 0, Math.PI * 2);
-  else if (kind === 'yellow') { rr(ctx, -28, -28, 56, 56, 9); }
-  else if (kind === 'teal') { ctx.moveTo(0, -32); ctx.lineTo(32, 26); ctx.lineTo(-32, 26); ctx.closePath(); }
-  else { ctx.moveTo(0, -34); ctx.lineTo(32, 0); ctx.lineTo(0, 34); ctx.lineTo(-32, 0); ctx.closePath(); }
-  ctx.fill();
-  const ey = kind === 'teal' ? 2 : -5;
-  ctx.fillStyle = FACE; rr(ctx, -10, ey - 6, 5, 11, 2.5); ctx.fill(); rr(ctx, 5, ey - 6, 5, 11, 2.5); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(-11, ey + 10); ctx.lineTo(11, ey + 10); ctx.quadraticCurveTo(11, ey + 22, 0, ey + 22); ctx.quadraticCurveTo(-11, ey + 22, -11, ey + 10); ctx.fill();
+// the platform's four characters, drawn from the approved art (cover art v2 / logo sheet):
+// soft pillowy shapes with gentle shading; navy capsule eyes and open D smiles; yellow winks "<"; teal has closed ^ ^ eyes and no mouth. No arms.
+const NAVY_FACE = '#1B1446';
+function capsule(ctx, x, y, w, h, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rr(ctx, -w / 2, -h / 2, w, h, w / 2); ctx.fill(); ctx.restore(); }
+function dSmile(ctx, x, top, hw, depth, rot = 0) {
+  ctx.save(); ctx.translate(x, top); ctx.rotate(rot);
+  ctx.beginPath(); ctx.moveTo(-hw, 0); ctx.lineTo(hw, 0); ctx.ellipse(0, 0, hw, depth, 0, 0, Math.PI); ctx.closePath();
+  ctx.lineJoin = 'round'; ctx.lineWidth = hw * 0.18; ctx.strokeStyle = NAVY_FACE; ctx.stroke(); ctx.fill(); ctx.restore();
+}
+function character(ctx, kind, cx, cy, h, opts = {}) {
+  ctx.save();
+  if (opts.shadow !== false) { ctx.fillStyle = 'rgba(0,0,0,0.22)'; ctx.beginPath(); ctx.ellipse(cx, cy + h / 2 + h * 0.04, h * 0.4, h * 0.06, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.translate(cx, cy); if (opts.rot) ctx.rotate(opts.rot);
+  if (opts.squash) ctx.scale(1 + opts.squash, 1 - opts.squash);
+  ctx.fillStyle = NAVY_FACE;
+  if (kind === 'pink') {
+    const R = h / 2, g = ctx.createRadialGradient(-0.35 * R, -0.4 * R, 0, 0, 0, R * 1.15);
+    g.addColorStop(0, '#FA7EAB'); g.addColorStop(0.55, '#F05D92'); g.addColorStop(1, '#E0437C');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = NAVY_FACE;
+    capsule(ctx, -0.29 * R, -0.2 * R, 0.13 * R, 0.32 * R, 0.05); capsule(ctx, 0.29 * R, -0.2 * R, 0.13 * R, 0.32 * R, 0.05);
+    dSmile(ctx, 0, 0.12 * R, 0.25 * R, 0.33 * R, -0.04);
+  } else if (kind === 'yellow') {
+    const S = h * 0.92; ctx.rotate(-0.08);
+    const g = ctx.createLinearGradient(-S / 2, -S / 2, S / 2, S / 2); g.addColorStop(0, '#FFD86C'); g.addColorStop(1, '#F3AC2E');
+    ctx.fillStyle = g; rr(ctx, -S / 2, -S / 2, S, S, S * 0.24); ctx.fill();
+    ctx.fillStyle = NAVY_FACE; capsule(ctx, -0.17 * S, -0.07 * S, 0.065 * S, 0.17 * S);
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 0.06 * S; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(0.27 * S, -0.18 * S); ctx.lineTo(0.15 * S, -0.1 * S); ctx.lineTo(0.27 * S, -0.03 * S); ctx.stroke();
+    dSmile(ctx, 0.03 * S, 0.05 * S, 0.12 * S, 0.16 * S);
+  } else if (kind === 'teal') {
+    const Wd = h * 1.12, r = h * 0.13, A = [0, -h / 2], B = [Wd / 2, h / 2], C = [-Wd / 2, h / 2];
+    const g = ctx.createLinearGradient(0, -h / 2, 0, h / 2); g.addColorStop(0, '#66EBC0'); g.addColorStop(1, '#2BC090');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo((A[0] + B[0]) / 2, (A[1] + B[1]) / 2);
+    ctx.arcTo(B[0], B[1], C[0], C[1], r); ctx.arcTo(C[0], C[1], A[0], A[1], r); ctx.arcTo(A[0], A[1], B[0], B[1], r); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 0.045 * Wd; ctx.lineCap = 'round';
+    for (const sx of [-1, 1]) { ctx.beginPath(); ctx.arc(sx * 0.16 * Wd, 0.2 * h, 0.075 * Wd, Math.PI + 0.35, 2 * Math.PI - 0.35); ctx.stroke(); }
+  } else {
+    const S = h * 0.74; ctx.save(); ctx.rotate(Math.PI / 4 - 0.12);
+    const g = ctx.createLinearGradient(-S / 2, -S / 2, S / 2, S / 2); g.addColorStop(0, '#78B0F9'); g.addColorStop(1, '#3B77E2');
+    ctx.fillStyle = g; rr(ctx, -S / 2, -S / 2, S, S, S * 0.22); ctx.fill(); ctx.restore();
+    ctx.rotate(-0.12); ctx.fillStyle = NAVY_FACE;
+    capsule(ctx, -0.15 * h, -0.1 * h, 0.055 * h, 0.15 * h); capsule(ctx, 0.15 * h, -0.12 * h, 0.055 * h, 0.15 * h);
+    dSmile(ctx, 0.0, 0.06 * h, 0.11 * h, 0.15 * h, -0.06);
+  }
   ctx.restore();
 }
 function crown(ctx, cx, y, s) {
@@ -84,10 +117,14 @@ function crown(ctx, cx, y, s) {
   ctx.beginPath(); ctx.moveTo(-22, 10); ctx.lineTo(-24, -12); ctx.lineTo(-11, -1); ctx.lineTo(0, -17); ctx.lineTo(11, -1); ctx.lineTo(24, -12); ctx.lineTo(22, 10); ctx.closePath(); ctx.fill(); ctx.stroke();
   ctx.restore();
 }
-function lockup(ctx, cx, y) { // the four shapes + GAMENIGHTROOM
-  const s = 0.55;
-  ['pink', 'yellow', 'teal', 'blue'].forEach((k, i) => avatar(ctx, k, cx - 300 + i * 44, y - 10, s));
-  spaced(ctx, 'GAMENIGHTROOM', cx - 300 + 4 * 44 - 10, y, 700, 34, CREAM, 0.16, 'left');
+// the platform's shared header: back, the wordmark centred, menu
+function header(ctx, ink, alpha = 1) {
+  ctx.save(); ctx.globalAlpha = alpha; ctx.fillStyle = ink; ctx.strokeStyle = ink;
+  ctx.font = '44px Fig900'; ctx.textAlign = 'center'; ctx.fillText('GameNightRoom', W / 2, 292);
+  ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.globalAlpha = alpha * 0.85;
+  ctx.beginPath(); ctx.moveTo(130, 277); ctx.lineTo(102, 277); ctx.moveTo(116, 263); ctx.lineTo(102, 277); ctx.lineTo(116, 291); ctx.stroke();
+  for (const dx of [-16, 0, 16]) { ctx.beginPath(); ctx.arc(960 + dx, 277, 5, 0, Math.PI * 2); ctx.fill(); }
+  ctx.restore();
 }
 function cta(ctx, t, label, fill, ink, url, urlColor, pulseAt) {
   const { x, y, w, h } = CTA;
@@ -119,170 +156,165 @@ function lidCard(ctx, key, cx, cy, w, alpha = 1, rot = 0) {
 }
 
 // ================================================================ GUESS
+// Layout (1080 × 1920; the apps cover y < 230, y > 1620 and x > 872 from y 900):
+//   header 292 · eyebrow 372 · question 448–560 · stage 600–990 · players + track 1040–1300 · CTA 1384–1500 · URL 1566
 function makeGuess() {
   const lid = LIDS[post.game];
   const BG = post.bg || lid.box, INK = post.ink || lid.ink;
   const T = { g: [0.55, 1.2, 1.85], fall: 0.4, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 10.2, loop: 0.35 };
   T.card = T.rev + 0.35; T.win = T.rev + 0.9;
-  const TRACK = { x0: 238, x1: 842, y: 1236 };
+  const TRACK = { x0: 238, x1: 842, y: 1240 };
+  const STAGE = { cy: 832, w: 600 };
   const vx = (v) => lerp(TRACK.x0, TRACK.x1, clamp((v - post.min) / (post.max - post.min)));
   const fmt = (v) => (post.fmt ? post.fmt.replace('{v}', (post.dp ? v.toFixed(post.dp) : Math.round(v).toLocaleString('en-US'))) : String(v));
   const kinds = ['pink', 'yellow', 'teal'];
   const guesses = post.guesses.map((v, i) => ({ v, kind: kinds[i], land: T.g[i] + T.fall, drop: T.g[i], lift: 0 }));
-  guesses.forEach((g, i) => { for (let j = 0; j < i; j++) if (Math.abs(vx(guesses[j].v) - vx(g.v)) < 165 && guesses[j].lift === g.lift) g.lift += 64; }); // chips that would touch stack up
+  guesses.forEach((g, i) => { for (let j = 0; j < i; j++) if (Math.abs(vx(guesses[j].v) - vx(g.v)) < 160 && guesses[j].lift === g.lift) g.lift += 62; });
   const best = guesses.reduce((a, b) => (Math.abs(b.v - post.answer) < Math.abs(a.v - post.answer) ? b : a));
   const events = [{ t: 0, k: 'open' }, ...guesses.map((g, i) => ({ t: g.land, k: 'thunk', n: i })), { t: T.cd0 - 0.25, k: 'whoosh' },
     { t: T.cd0, k: 'beep' }, { t: T.cd0 + 1, k: 'beep' }, { t: T.cd0 + 2, k: 'beep2' }, { t: T.roll, k: 'roll', d: T.rev - T.roll }, { t: T.rev, k: 'reveal' },
     { t: T.card, k: 'swish' }, { t: T.win, k: 'crown' }];
-  function header(ctx, t) {
-    spaced(ctx, `GUESS IT · ${lid.name.toUpperCase()}`, W / 2, 282, 600, 26, INK, 0.22);
-    const { size, lines } = fitLines(ctx, post.q, 'Fig800', 84, 54, 930, 2);
+  const CH = 92; // character height
+  function top(ctx) {
+    header(ctx, INK);
+    spaced(ctx, `GUESS IT · ${lid.name.toUpperCase()}`, W / 2, 398, 600, 26, INK, 0.24);
+    const { size, lines } = fitLines(ctx, post.q, 'Fig800', 74, 52, 880, 2);
     ctx.font = `${size}px Fig800`; ctx.fillStyle = INK; ctx.textAlign = 'center';
-    const lh = size * 1.08, top = lines.length === 1 ? 400 : 362;
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
+    const lh = Math.round(size * 1.12), first = lines.length === 1 ? 500 : 476;
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, first + i * lh));
   }
   function track(ctx, t) {
     ctx.save();
-    ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(TRACK.x0, TRACK.y); ctx.lineTo(TRACK.x1, TRACK.y); ctx.stroke();
-    for (let i = 0; i <= 10; i++) { const x = lerp(TRACK.x0, TRACK.x1, i / 10); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, TRACK.y + 10); ctx.lineTo(x, TRACK.y + (i % 5 ? 22 : 32)); ctx.stroke(); }
-    ctx.globalAlpha = 0.85; jost(ctx, 600, 30); ctx.fillStyle = INK; ctx.textAlign = 'center';
-    ctx.textAlign = 'left'; ctx.fillText(fmt(post.min), TRACK.x0 - 10, TRACK.y + 72); ctx.textAlign = 'right'; ctx.fillText(fmt(post.max), TRACK.x1 + 10, TRACK.y + 72);
+    ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(TRACK.x0, TRACK.y); ctx.lineTo(TRACK.x1, TRACK.y); ctx.stroke();
+    for (let i = 0; i <= 10; i++) { const x = lerp(TRACK.x0, TRACK.x1, i / 10); ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x, TRACK.y + 12); ctx.lineTo(x, TRACK.y + (i % 5 ? 22 : 30)); ctx.stroke(); }
+    ctx.globalAlpha = 0.85; jost(ctx, 600, 28); ctx.fillStyle = INK;
+    ctx.textAlign = 'left'; ctx.fillText(fmt(post.min), TRACK.x0 - 8, TRACK.y + 68); ctx.textAlign = 'right'; ctx.fillText(fmt(post.max), TRACK.x1 + 8, TRACK.y + 68);
     ctx.restore();
-    // the answer lands on the track
-    if (t >= T.rev - 0.05) {
+    if (t >= T.rev - 0.05) { // the answer lands on the track
       const p = prog(t, T.rev - 0.05, 0.25, back), x = vx(post.answer);
       ctx.save(); ctx.fillStyle = GOLD; ctx.strokeStyle = GOLD_INK; ctx.lineWidth = 4;
-      const top = TRACK.y - 150 * p;
-      rr(ctx, x - 7, top, 14, TRACK.y + 18 - top, 7); ctx.fill(); ctx.stroke();
-      ctx.restore();
+      const tp = TRACK.y - 140 * p; rr(ctx, x - 7, tp, 14, TRACK.y + 16 - tp, 7); ctx.fill(); ctx.stroke(); ctx.restore();
     }
-    // the guesses
     for (const g of guesses) {
       if (t < g.drop) continue;
-      const f = clamp((t - g.drop) / T.fall), y0 = TRACK.y - 52, y = lerp(-80, y0, f * f), x = vx(g.v);
-      const dim = t >= T.win && g !== best ? 0.45 : 1;
-      ctx.save(); ctx.globalAlpha = dim;
-      const sq = t > g.land && t < g.land + 0.25 ? 1 - Math.abs((t - g.land) / 0.125 - 1) : 0;
-      ctx.translate(x, y); ctx.scale(1 + 0.18 * sq, 1 - 0.18 * sq); avatar(ctx, g.kind, 0, 0, 1.15); ctx.restore();
+      const f = clamp((t - g.drop) / T.fall), cy0 = TRACK.y - CH / 2 - 8, cy = lerp(-100, cy0, f * f), x = vx(g.v);
+      const dim = t >= T.win && g !== best ? 0.6 : 1;
+      const sq = t > g.land && t < g.land + 0.25 ? 0.16 * (1 - Math.abs((t - g.land) / 0.125 - 1)) : 0;
+      const hop = g === best && t >= T.win ? -Math.abs(Math.sin((t - T.win) * 7)) * 14 * Math.max(0, 1 - (t - T.win) / 1.6) : 0;
+      ctx.save(); ctx.globalAlpha = dim; character(ctx, g.kind, x, cy + hop, CH, { squash: sq, shadow: f >= 1 }); ctx.restore();
       if (t > g.land + 0.05) { // the guess chip
         const a = prog(t, g.land + 0.05, 0.2) * dim; ctx.save(); ctx.globalAlpha = a;
-        const label = fmt(g.v); jost(ctx, 700, 34); const w = ctx.measureText(label).width + 36;
-        ctx.fillStyle = INK; rr(ctx, x - w / 2, y0 - 118 - g.lift, w, 54, 27); ctx.fill();
-        ctx.fillStyle = BG; ctx.textAlign = 'center'; ctx.fillText(label, x, y0 - 79 - g.lift); ctx.restore();
+        const label = fmt(g.v); jost(ctx, 700, 32); const w = ctx.measureText(label).width + 36, cyc = cy0 - CH / 2 - 42 - g.lift;
+        const win = g === best && t >= T.win;
+        ctx.fillStyle = win ? GOLD : INK; rr(ctx, x - w / 2, cyc - 26, w, 52, 26); ctx.fill();
+        ctx.fillStyle = win ? GOLD_INK : BG; ctx.textAlign = 'center'; ctx.fillText(label, x, cyc + 11); ctx.restore();
       }
     }
-    if (t >= T.win) {
-      const p = prog(t, T.win, 0.35, back), x = vx(best.v);
-      crown(ctx, x, TRACK.y - 52 - 152 - best.lift - 70 * (1 - p), 1.4 * p);
-    }
+    if (t >= T.win) { const p = prog(t, T.win, 0.35, back), x = vx(best.v); crown(ctx, x, TRACK.y - 8 - CH - 42 - best.lift - 62 - 50 * (1 - p), 1.3 * p); }
   }
   function countdown(ctx, t) {
     if (t < T.cd0 - 0.2 || t > T.cd1 + 0.35) return;
     const a = prog(t, T.cd0 - 0.2, 0.25) * (1 - prog(t, T.cd1, 0.3)); if (a <= 0) return;
-    const cx = 540, cy = 760, r = 150;
+    const cx = 540, cy = STAGE.cy + 10, r = 126;
     ctx.save(); ctx.globalAlpha = a;
-    pill(ctx, 'PAUSE · WHAT’S YOUR GUESS?', cx, cy - r - 112, GOLD, GOLD_INK, 30);
+    pill(ctx, 'PAUSE · WHAT’S YOUR GUESS?', cx, cy - r - 96, GOLD, GOLD_INK, 28);
     const k = clamp((t - T.cd0) / (T.cd1 - T.cd0)), n = Math.max(1, 3 - Math.floor(t - T.cd0));
     shadow(ctx, () => { ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); });
-    ctx.strokeStyle = FACE; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = RED; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r - 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke(); ctx.lineCap = 'butt';
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = RED; ctx.lineWidth = 14; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r - 20, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke(); ctx.lineCap = 'butt';
     const beat = (t - T.cd0) % 1, pp = t < T.cd0 ? 1 : 1 + 0.18 * (1 - easeOut(beat / 0.25));
-    ctx.save(); ctx.translate(cx, cy); ctx.scale(pp, pp); jost(ctx, 700, 170); ctx.fillStyle = FACE; ctx.textAlign = 'center'; ctx.fillText(String(n), 0, 60); ctx.restore();
-    shadow(ctx, () => { ctx.font = '50px Fig800'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText('Comment your guess', cx, cy + r + 80); }, 18, 0.5);
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(pp, pp); jost(ctx, 700, 150); ctx.fillStyle = NAVY_FACE; ctx.textAlign = 'center'; ctx.fillText(String(n), 0, 53); ctx.restore();
+    ctx.font = '44px Fig800'; ctx.fillStyle = INK; ctx.textAlign = 'center'; ctx.fillText('Comment your guess', cx, cy + r + 66);
     ctx.restore();
   }
   function answerCard(ctx, t) {
     if (t < T.card) return;
-    const s = easeOut((t - T.card) / 0.35), cx = 540, cy = lerp(1060, 750, s);
+    const s = easeOut((t - T.card) / 0.35), cx = 540, cy = lerp(STAGE.cy + 160, STAGE.cy, s);
     ctx.save(); ctx.globalAlpha = s;
-    const w = 760, h = 330;
-    shadow(ctx, () => { ctx.fillStyle = '#FFFFFF'; rr(ctx, cx - w / 2, cy - h / 2, w, h, 34); ctx.fill(); }, 30, 0.35);
-    ctx.save(); rr(ctx, cx - w / 2, cy - h / 2, w, h, 34); ctx.clip(); ctx.fillStyle = GOLD; ctx.fillRect(cx - w / 2, cy - h / 2, w, 70); ctx.restore();
-    ctx.strokeStyle = FACE; ctx.lineWidth = 4; rr(ctx, cx - w / 2, cy - h / 2, w, h, 34); ctx.stroke();
-    spaced(ctx, 'THE ANSWER', cx, cy - h / 2 + 47, 700, 28, GOLD_INK, 0.2);
-    // the number counts up
+    const w = 664, h = 320; // x 208–872, clear of the apps' buttons
+    shadow(ctx, () => { ctx.fillStyle = '#FFFFFF'; rr(ctx, cx - w / 2, cy - h / 2, w, h, 32); ctx.fill(); }, 30, 0.3);
+    ctx.save(); rr(ctx, cx - w / 2, cy - h / 2, w, h, 32); ctx.clip(); ctx.fillStyle = GOLD; ctx.fillRect(cx - w / 2, cy - h / 2, w, 66); ctx.restore();
+    ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 4; rr(ctx, cx - w / 2, cy - h / 2, w, h, 32); ctx.stroke();
+    spaced(ctx, 'THE ANSWER', cx, cy - h / 2 + 44, 700, 26, GOLD_INK, 0.22);
     const cu = easeOut((t - T.card) / 0.6), v = post.countFrom != null ? lerp(post.countFrom, post.answer, cu) : post.answer * cu;
-    jost(ctx, 700, 150); ctx.fillStyle = FACE; ctx.textAlign = 'center'; ctx.fillText(fmt(t - T.card > 0.6 ? post.answer : v), cx, cy + 58);
-    ctx.font = '32px Fig700'; ctx.fillStyle = FACE;
-    const lines = wrap(ctx, post.fact, w - 80).slice(0, 2);
-    lines.forEach((l, i) => ctx.fillText(l, cx, cy + 112 + i * 36));
+    jost(ctx, 700, 140); ctx.fillStyle = NAVY_FACE; ctx.textAlign = 'center'; ctx.fillText(fmt(t - T.card > 0.6 ? post.answer : v), cx, cy + 62);
+    ctx.font = '29px Fig700'; ctx.fillStyle = NAVY_FACE;
+    const fl = wrap(ctx, post.fact, w - 70); balanced(ctx, post.fact, w - 70, fl.length).slice(0, 2).forEach((l, i) => ctx.fillText(l, cx, cy + 108 + i * 35));
     ctx.restore();
   }
   function base(ctx, t) {
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
-    header(ctx, t);
-    // the game's lid, until the countdown takes over
-    const la = 1 - prog(t, T.cd0 - 0.25, 0.3);
-    lidCard(ctx, post.game, 540, 770, 640, la, 0);
+    top(ctx);
+    lidCard(ctx, post.game, 540, STAGE.cy, STAGE.w, 1 - prog(t, T.cd0 - 0.25, 0.3), 0);
     countdown(ctx, t);
     answerCard(ctx, t);
     track(ctx, t);
-    if (t >= T.win) { const a = prog(t, T.win + 0.15, 0.25); ctx.save(); ctx.globalAlpha = a; pill(ctx, "CLOSEST WINS", vx(best.v), TRACK.y + 82, GOLD, GOLD_INK, 22); ctx.restore(); }
     cta(ctx, t, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, T.win + 0.6);
   }
   return { T, events, base, quiet: [[T.cd0, T.rev]] };
 }
 
 // ================================================================ SPIN
+// Layout: header 292 · hook 420/500 · sub 588 · reel 640–960 · characters 1030–1110 · line 1180/1232 · tag 1300 · CTA 1384–1500 · URL 1566
 function makeSpin() {
   const keys = post.reel || Object.keys(LIDS);
   const target = post.game;
   const T = { spin0: 0.5, land: 4.4, info: 5.0, fin: 9.6, loop: 0.35 };
-  const CW = 520, GAP = 46, STEP = CW + GAP, LOOPS = 3;
+  const CW = 470, GAP = 44, STEP = CW + GAP, LOOPS = 3, CY = 818, GROW = 0.1;
   const ti = keys.indexOf(target);
   const finalPos = (LOOPS * keys.length + ti) * STEP;
-  const posAt = (t) => { // the reel position (px): accelerates, then eases to a stop on the target
-    if (t < T.spin0) return 0;
-    const k = clamp((t - T.spin0) / (T.land - T.spin0));
-    const e = 1 - Math.pow(1 - k, 3.2);
-    return finalPos * e;
-  };
+  const posAt = (t) => { if (t < T.spin0) return 0; const k = clamp((t - T.spin0) / (T.land - T.spin0)); return finalPos * (1 - Math.pow(1 - k, 3.2)); };
   const events = [{ t: 0, k: 'open' }];
   { let last = -1; for (let t = T.spin0; t < T.land; t += 1 / FPS) { const idx = Math.floor((posAt(t) + STEP / 2) / STEP); if (idx !== last) { events.push({ t: +t.toFixed(3), k: 'tick' }); last = idx; } } }
   events.push({ t: T.land, k: 'ding' }, { t: T.info, k: 'swish' }, { t: T.info + 0.6, k: 'pop' });
+  const crew = ['pink', 'yellow', 'teal', 'blue'];
   function base(ctx, t) {
     ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, H);
-    lockup(ctx, 540, 296);
-    const hook = post.hook || 'Can’t pick a game for tonight?';
-    const { size, lines } = fitLines(ctx, hook, 'Fig800', 86, 56, 930, 2);
-    ctx.font = `${size}px Fig800`; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
-    lines.forEach((l, i) => ctx.fillText(l, W / 2, 400 + i * size * 1.08));
-    ctx.font = '64px Yellowtail'; ctx.fillStyle = GOLD; ctx.fillText(t < T.land ? (post.sub || 'Let the shelf pick…') : 'Tonight you’re playing', W / 2, 400 + (lines.length - 1) * size * 1.08 + 100);
-    // the reel
-    const pos = posAt(t), cy = 840;
+    header(ctx, CREAM);
+    const hookLines = post.hookLines || ['Can’t pick a game', 'for tonight?'];
+    ctx.font = '74px Fig800'; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+    hookLines.forEach((l, i) => ctx.fillText(l, W / 2, 414 + i * 82));
     const landed = prog(t, T.land, 0.35, back);
+    ctx.font = '58px Yellowtail'; ctx.fillStyle = GOLD; ctx.textAlign = 'center';
+    ctx.fillText(t < T.land ? (post.sub || 'Let the shelf pick…') : 'Tonight you’re playing', W / 2, 580);
+    // the reel
+    const pos = posAt(t);
     for (let j = -3; j <= 3; j++) {
       const idx = Math.floor(pos / STEP) + j, x = 540 + idx * STEP - pos;
       if (x < -CW || x > W + CW) continue;
       const key = keys[((idx % keys.length) + keys.length) % keys.length];
-      const d = Math.abs(x - 540) / STEP;
-      const isT = t >= T.land && Math.abs(x - 540) < 2;
-      const sc = (1 - 0.18 * Math.min(1, d)) * (isT ? 1 + 0.22 * landed : 1);
-      const al = t >= T.land && !isT ? 1 - 0.75 * prog(t, T.land, 0.3) : 1;
-      lidCard(ctx, key, x, cy, CW * sc, al, 0);
+      const d = Math.abs(x - 540) / STEP, isT = t >= T.land && Math.abs(x - 540) < 2;
+      const sc = (1 - 0.16 * Math.min(1, d)) * (isT ? 1 + GROW * landed : 1);
+      const al = t >= T.land && !isT ? 1 - 0.8 * prog(t, T.land, 0.3) : 1;
+      lidCard(ctx, key, x, CY, CW * sc, al, 0);
     }
-    // the selector frame
-    ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 8; ctx.globalAlpha = 0.95;
-    const fw = CW * (t >= T.land ? 1 + 0.22 * landed : 1) + 34, fh = fw * 110 / 166 + 6;
-    rr(ctx, 540 - fw / 2, cy - fh / 2, fw, fh, 26); ctx.stroke();
-    ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(540 - 22, cy - fh / 2 - 34); ctx.lineTo(540 + 22, cy - fh / 2 - 34); ctx.lineTo(540, cy - fh / 2 - 6); ctx.closePath(); ctx.fill();
-    ctx.restore();
-    if (t >= T.land) { // sparkles round the winner
-      [[-330, -150, 1.8], [330, -170, 1.4], [350, 140, 1.6], [-340, 160, 1.2], [0, -250, 1.1]].forEach(([dx, dy, s], i) => {
+    ctx.save(); ctx.strokeStyle = GOLD; ctx.lineWidth = 8;
+    const fw = CW * (t >= T.land ? 1 + GROW * landed : 1) + 32, fh = fw * 110 / 166 + 4;
+    rr(ctx, 540 - fw / 2, CY - fh / 2, fw, fh, 24); ctx.stroke(); ctx.restore();
+    if (t >= T.land) {
+      [[-310, -120, 1.6], [312, -140, 1.3], [-300, 130, 1.1], [0, -196, 1.0]].forEach(([dx, dy, s], i) => {
         const p = prog(t, T.land + 0.05 + i * 0.06, 0.35, back); if (p <= 0) return;
-        const x = 540 + dx, y = cy + dy; if (x > SAFE.rBand - 20 && y > SAFE.bandTop) return;
-        sparkle(ctx, x, y, s * p * (0.75 + 0.25 * Math.sin((t - T.land) * 6 + i)) * 2, GOLD_INK);
+        sparkle(ctx, 540 + dx, CY + dy, s * p * (0.8 + 0.2 * Math.sin((t - T.land) * 6 + i)) * 2, GOLD_INK);
       });
     }
+    // the crew watches the shelf, and hops when it lands
+    crew.forEach((k, i) => {
+      const x = 540 + (i - 1.5) * 118, h = 78;
+      const hop = t >= T.land ? -Math.abs(Math.sin((t - T.land) * 6 + i * 0.7)) * 22 * Math.max(0, 1 - (t - T.land) / 1.8) : -Math.abs(Math.sin(t * 3 + i)) * 3;
+      character(ctx, k, x, 1082 + hop, h);
+    });
     // what the game is
     if (t >= T.info) {
-      const a = prog(t, T.info, 0.3), dy = (1 - a) * 40;
+      const a = prog(t, T.info, 0.3), dy = (1 - a) * 30;
       ctx.save(); ctx.globalAlpha = a;
-      const { size: s2, lines: l2 } = fitLines(ctx, post.line, 'Fig700', 46, 34, 740, 2);
+      const { size: s2, lines: l2 } = fitLines(ctx, post.line, 'Fig700', 42, 32, 660, 2); // below y 900 text stays inside x 208–872
       ctx.font = `${s2}px Fig700`; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
-      l2.forEach((l, i) => ctx.fillText(l, 540, 1150 + dy + i * s2 * 1.18));
-      const tags = post.tags || ['Everyone plays on their own phone', 'Free · no app download'];
-      tags.forEach((tg, i) => { const p = prog(t, T.info + 0.35 + i * 0.15, 0.25, back); if (p <= 0) return; ctx.save(); ctx.globalAlpha = a * Math.min(1, p); pill(ctx, tg.toUpperCase(), 540, 1150 + l2.length * s2 * 1.18 + 6 + i * 70 + dy, '#2A3E6E', SKY, 25); ctx.restore(); });
+      const base0 = l2.length === 1 ? 1206 : 1182;
+      l2.forEach((l, i) => ctx.fillText(l, 540, base0 + dy + i * Math.round(s2 * 1.2)));
+      ctx.restore();
+      const p2 = prog(t, T.info + 0.35, 0.3); ctx.save(); ctx.globalAlpha = p2;
+      ctx.font = '30px Fig700'; ctx.fillStyle = SKY; ctx.textAlign = 'center';
+      ctx.fillText(post.tagline || 'Free · everyone plays on their own phone', 540, 1302);
       ctx.restore();
     }
     cta(ctx, t, post.cta || 'Play tonight · link in bio', RED, '#FFFFFF', 'gamenightroom.com', SKY, T.info + 1.2);
