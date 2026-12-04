@@ -1,0 +1,1 @@
+{"kind": "guess", "game": "life-size", "q": "How tall is a Lego minifigure?", "min": 0, "max": 100, "answer": 40, "guesses": [26, 62, 90], "fmt": "{v} mm", "countFrom": 0, "fact": "That’s roughly 1.6 inches tall.", "src": "typical: a standard Lego minifigure stands about 40 mm (4 cm) tall (Content packs v4)"}
