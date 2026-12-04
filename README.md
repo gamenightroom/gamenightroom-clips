@@ -15,3 +15,12 @@ Every clip has an original soundtrack made by `renderer/audio.py` (needs numpy a
 
 ## Rarest Finds 2 look (Dec 3)
 Clips follow the Daily as Rarest Finds 2 built it: the H1 card (top bar with FLIGHT 5 OF 5, pips and ALTITUDE; the eyebrow and the Yellowtail prompt with the timer ring; no country names on the map; the arrow luggage tag; a red Lock in pin), a wrong try ("X isn't on the list · try again", `clip.try` = the time, the pin must be on a non-answer then), the tag reading BOARDED, then the take-off: the map fades into the sky, the white plane climbs at the tier's angle (Legendary 40°) on a dashed trail, the altitude counts up (default 37,500 → 47,500 ft, `clip.fromFt`, `clip.prior` = the four earlier flights' tiers), the scene cross-fades from Cruising altitude to Next to the sun, LEGENDARY in gold with a gold glow, and the result card (COUNTRY · LEGENDARY, +1,000, ▲ 10,000 ft, the card's fact). No answer map, no takeover. The scene art (`assets/scene-J6.png`, `scene-J7.png`) comes from the boards via `extract-scenes.mjs`. Facts must not name another right answer (use the Dec 3 rewrites).
+
+## Style Q · "Guess the rarest" (Dec 3, the default from Dec 4)
+Built for retention after the first posts held viewers for only 3–5 s. `node render.mjs ../cards/<card>.json ../clips/q-rf-NNN-<card>.mp4 --style Q` makes a 9.8 s loop:
+- frame 1 already shows the question in big type (`clip.hook`, e.g. "Name a country with a Z in its name"), the map and the CTA ("Today's 5 are live · link in bio", gamenightroom.com/daily), which stay on screen the whole clip;
+- 0.45–2.3 s: up to three common answers drop in with tags ("COMMON PICKS · +100"), spread out and away from the pick (`clip.common` overrides the choice, `clip.commonPts` the pin spots);
+- 2.9–5.9 s: "PAUSE · GUESS THE RAREST" with a 3-2-1 clock and "Comment your guess";
+- 6.6 s: a drum roll, then the Legendary pick drops in gold (pin at the last point of `clip.path`), "LEGENDARY · +1,000" and the result card with the safe fact;
+- the last 0.35 s fades back to frame 1, so it loops.
+The camera fits the pins inside x 150–790 so nothing sits under the apps' buttons. Sound is audio.py's v5 branch (same groove; pin drops, countdown beeps, drum roll, Legendary chord). Use thumbnailOffset 0 (frame 1 is the hook).

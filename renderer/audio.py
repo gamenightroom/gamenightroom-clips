@@ -175,6 +175,102 @@ def crash(d=2.2):
     return filt(noise(d), "high", 4200) * np.exp(-t / 0.65) * 0.55
 
 
+# ------------------------------------------------------------------ style Q ("Guess the rarest", v5)
+def write_mix(ducks, start):
+    duck = np.ones(N)
+    for c, d, g in ducks:
+        i0, i1 = int(c * SR), int((c + d) * SR)
+        duck[i0:i1] = np.minimum(duck[i0:i1], np.linspace(g, 1, max(1, i1 - i0)))
+    tn = np.arange(N) / SR
+    fade = np.clip((tn - start + 0.02) / 0.05, 0, 1) * np.clip((DUR - tn) / 0.35, 0, 1)
+    mix = music * (duck * fade)[:, None] * 0.75 + sfx
+    ir_t = tt(1.3)
+    ir = rng.standard_normal(len(ir_t)) * np.exp(-ir_t / 0.32)
+    ir = filt(ir, "low", 5000)
+    ir /= np.sqrt(np.sum(ir ** 2))
+    rev = np.stack([fftconvolve(wet[:, 0], ir)[:N], fftconvolve(wet[:, 1], np.roll(ir, 37))[:N]], axis=1)
+    mix += rev * 0.22
+    rms = np.sqrt(np.mean(mix ** 2)) + 1e-9
+    mix *= 10 ** (-15 / 20) / rms
+    mix = np.tanh(mix * 1.15) / np.tanh(1.15)
+    mix *= 0.80 / (np.max(np.abs(mix)) + 1e-9)
+    mix[: int(0.004 * SR)] *= np.linspace(0, 1, int(0.004 * SR))[:, None]
+    mix[-int(0.05 * SR):] *= np.linspace(1, 0, int(0.05 * SR))[:, None]
+    wavfile.write(OUT, SR, (mix * 32767).astype(np.int16))
+    print("audio", OUT, round(DUR, 2), "s")
+
+
+if ev.get("v") == 5:
+    BPM = 116
+    BEAT = 60 / BPM
+    PROG = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [59, 62, 67])]
+    WIN = [(41, [57, 60, 65]), (43, [59, 62, 67]), (48, [60, 64, 67]), (48, [60, 64, 67])]
+    arp = [0, 1, 2, 1, 2, 3, 2, 1]
+    cd0, roll, rv = T["cd0"], T["roll"], T["rev"]
+    nb = int(DUR / BEAT) + 1
+    for i in range(nb):
+        tb = i * BEAT
+        b = i % 4
+        bar = i // 4
+        sec = "A" if tb < cd0 - 0.05 else ("C" if tb < rv - 0.05 else "W")
+        root, ch = (WIN if sec == "W" else PROG)[bar % 4]
+        tones = [mf(m + 12) for m in ch] + [mf(ch[0] + 24)]
+        if sec != "C":
+            if b in (0, 2):
+                add(music, tb, kick(), 0.62)
+            if b in (1, 3):
+                add(music, tb, clap(), 0.5, pan=0.1, send=0.25)
+            if b in (0, 2):
+                add(music, tb, bass(mf(root)), 0.45)
+            if b == 3:
+                add(music, tb + BEAT / 2, bass(mf(root + 12), 0.2), 0.3)
+            for h in range(2):
+                k = arp[(b * 2 + h) % 8]
+                add(music, tb + h * BEAT / 2, marimba(tones[k] * 2), 0.21, pan=-0.25 if h else 0.2, send=0.35)
+        for h in range(2):
+            add(music, tb + h * BEAT / 2, hat(open_=(h == 1 and b == 3)), 0.22 if sec != "C" else 0.12, pan=0.3)
+        if b == 0:
+            add(music, tb, pad([mf(m) for m in ch], 4 * BEAT + 0.3), 0.24 if sec != "W" else 0.32, send=0.5)
+    # frame 1: a bright hit so the clip opens with sound
+    add(sfx, 0.0, bell(mf(84), 1.0, 0.35), 0.22, send=0.5)
+    add(sfx, 0.0, sweep_noise(0.3, 2500, 900, 0.4, lambda p: 1 - p), 0.12)
+    # the common picks drop in: whistle, thunk, a rising note each
+    notes = [72, 76, 79]
+    for j, (d0, l0) in enumerate(ev.get("pins", [])):
+        fall = l0 - d0
+        tf = tt(fall)
+        whistle = np.sin(2 * np.pi * np.cumsum(1300 - 800 * (tf / fall) ** 1.3) / SR) * np.minimum(1, tf / 0.05) * 0.5
+        add(sfx, d0, whistle, 0.1, send=0.2)
+        add(sfx, l0, thunk(), 0.6)
+        add(sfx, l0 + 0.02, marimba(mf(notes[j % 3] + 12), 0.5), 0.3, send=0.35)
+        add(sfx, l0 + 0.1, tick(1700), 0.25, pan=0.15)
+    # the countdown: a whoosh in, then 3-2-1 beeps over a ticking clock
+    add(sfx, cd0 - 0.25, sweep_noise(0.35, 500, 2600, 0.4, lambda p: np.sin(np.pi * p)), 0.25)
+    for k in range(3):
+        add(sfx, cd0 + k, bell(mf(81 if k < 2 else 86), 0.6, 0.18), 0.3, send=0.35)
+        for q in range(4):
+            add(sfx, cd0 + k + q * 0.25, tick(2600 if q else 3200), 0.12 if q else 0.18, pan=-0.3)
+    # a drum roll into the reveal
+    tr = roll
+    while tr < rv - 0.02:
+        pr = (tr - roll) / max(0.01, rv - roll)
+        add(sfx, tr, clap(), 0.12 + 0.3 * pr, pan=0.05, send=0.2)
+        tr += 0.085 - 0.04 * pr
+    add(sfx, roll, sweep_noise(rv - roll, 300, 5000, 0.4, lambda p: p ** 2), 0.3)
+    # the reveal: the pin, the Legendary chord, sparkles, brass, crash
+    add(sfx, rv, thunk(), 0.8)
+    for m, g in ((84, 0.24), (88, 0.21), (91, 0.21), (96, 0.17)):
+        add(sfx, rv, bell(mf(m), 2.0, 0.6), g, send=0.6)
+    for k2 in range(10):
+        add(sfx, rv + 0.1 + k2 * 0.07 + rng.random() * 0.03, bell(mf(96 + int(rng.integers(0, 12))), 0.4, 0.08), 0.06, pan=rng.uniform(-0.7, 0.7), send=0.5)
+    add(sfx, rv, brass([mf(60), mf(64), mf(67), mf(72)], 1.5), 0.4, send=0.35)
+    add(sfx, rv, crash(1.6), 0.28, send=0.3)
+    # the result card
+    add(sfx, T["card"], sweep_noise(0.25, 1200, 4200, 0.35, lambda p: np.sin(np.pi * p)), 0.2)
+    add(sfx, T["card"] + 0.22, pop(420, 840), 0.18, send=0.3)
+    write_mix(((rv, 0.9, 0.55),), 0.0)
+    sys.exit(0)
+
 # ------------------------------------------------------------------ the soundtrack
 BPM = 116
 BEAT = 60 / BPM

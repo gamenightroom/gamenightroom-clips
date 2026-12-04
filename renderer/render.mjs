@@ -1,9 +1,9 @@
-// GameNightRoom · Rarest Finds clip renderer v3: the Jet Age route map fills the screen.
-// Three looks: A the game screen, B the full map with floating cards, C the window seat.
+// GameNightRoom · Rarest Finds clip renderer v5.
+// --style C: the window seat in the Rarest Finds 2 look (Dec 3). --style Q: "Guess the rarest" (Dec 3), built for retention.
 // node render3.mjs <card.json> <out.mp4> --style A
 // node render3.mjs <card.json> <outdir> --style A --stills 1,5,10
 import { createCanvas, GlobalFonts, Path2D, loadImage } from '@napi-rs/canvas';
-import { geoNaturalEarth1, geoPath, geoGraticule, geoContains, geoBounds, geoCentroid } from 'd3-geo';
+import { geoNaturalEarth1, geoPath, geoGraticule, geoContains, geoBounds, geoCentroid, geoArea, geoDistance } from 'd3-geo';
 import { feature, mesh } from 'topojson-client';
 import fs from 'fs';
 import path from 'path';
@@ -999,12 +999,269 @@ function draw(ctx, t) {
   }
 }
 
+// ---------------------------------------------------------------- style Q: "Guess the rarest" (Dec 3)
+// Built for retention. The question is on screen from frame 1, common picks drop in, then
+// "Pause · guess the rarest" counts down 3-2-1, and the Legendary answer appears only at the end.
+// The CTA stays on screen the whole time, and the last 0.35 s fades back to frame 1 so it loops.
+const QL = { mapTop: 600, mapBot: 1350, cta: { x: 70, y: 1384, w: 780, h: 116 }, url: 1566 };
+const QT = { pins: [0.45, 1.15, 1.85], fall: 0.45, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 9.8, loop: 0.35 };
+QT.drop = QT.rev - 0.45; QT.card = QT.rev + 0.3;
+const GOLD_T = '#F6C453', GOLD_D = '#8A5D00', GOLD_INK = '#412402';
+
+function mainPoint(f) { // the centre of a country's largest piece (so France is France, not its overseas parts)
+  if (f.geometry.type !== 'MultiPolygon') return geoCentroid(f);
+  let best = null, ba = -1;
+  for (const coords of f.geometry.coordinates) { const g = { type: 'Polygon', coordinates: coords }; const a = geoArea(g); if (a > ba) { ba = a; best = g; } }
+  return geoCentroid(best);
+}
+const Q_PICK_LL = (() => { const p = card.clip.path[card.clip.path.length - 1]; return [p.lon, p.lat]; })();
+const QC = (() => { // up to three common picks, spread out and away from the pick
+  const pool = (card.clip.common || card.answers.filter((a) => a.tier === 'c').map((a) => a.map))
+    .filter((n) => n !== pickName && byName0.get(n))
+    .map((n) => ({ name: n, ll: (card.clip.commonPts && card.clip.commonPts[n]) || mainPoint(byName0.get(n).f) }));
+  const chosen = [], anchors = [Q_PICK_LL];
+  while (chosen.length < Math.min(3, pool.length)) {
+    let best = null, bd = -1;
+    for (const p of pool) {
+      if (chosen.includes(p)) continue;
+      const d = Math.min(...anchors.map((a) => geoDistance(a, p.ll)));
+      if (d > bd) { bd = d; best = p; }
+    }
+    if (chosen.length >= 2 && bd < 0.6) break; // a third pick only if it is ~3,800 km from the others
+    chosen.push(best); anchors.push(best.ll);
+  }
+  chosen.sort((a, b) => projection(a.ll)[0] - projection(b.ll)[0]);
+  if (chosen.length === 2) QT.pins = [0.5, 1.3];
+  if (chosen.length === 1) QT.pins = [0.7];
+  return chosen.map((c, i) => ({ ...c, drop: QT.pins[i], land: QT.pins[i] + QT.fall, path: byName.get(c.name).path }));
+})();
+
+// cameras: everything that drops fits the map; at the reveal, push in on the pick
+function fitCam(lls) {
+  const pts = lls.map((ll) => projection(ll));
+  const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+  const bx0 = Math.min(...xs), bx1 = Math.max(...xs), by0 = Math.min(...ys), by1 = Math.max(...ys);
+  const box = { x0: 150, x1: 790, y0: QL.mapTop + 140, y1: QL.mapBot - 120 }; // pins stay clear of the apps' buttons
+  const z = clamp(Math.min((box.x1 - box.x0) / Math.max(1, bx1 - bx0), (box.y1 - box.y0) / Math.max(1, by1 - by0)), 0.78, 7);
+  return { z, fx: (bx0 + bx1) / 2, fy: (by0 + by1) / 2, sx: (box.x0 + box.x1) / 2, sy: (box.y0 + box.y1) / 2 };
+}
+const QCAM0 = fitCam([...QC.map((c) => c.ll), Q_PICK_LL]);
+const QCAM1 = (() => {
+  const z = clamp(QCAM0.z * 1.35, 1.7, 8), [px, py] = projection(Q_PICK_LL);
+  return { z, fx: px, fy: py, sx: 470, sy: 850 };
+})();
+function qCam(t) {
+  const k = prog(t, QT.roll, QT.rev - QT.roll + 0.15, easeInOut);
+  const c = mix(QCAM0, QCAM1, k);
+  return { ...c, z: c.z * (1 + 0.035 * clamp(t / QT.fin)) };
+}
+
+function drawMapQ(ctx, t, c) {
+  ctx.save();
+  ctx.fillStyle = OCEAN; ctx.fillRect(0, 0, W, H);
+  ctx.translate(c.sx, c.sy); ctx.scale(c.z, c.z); ctx.translate(-c.fx, -c.fy);
+  const lw = (v) => v / c.z;
+  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = lw(2.2); ctx.stroke(grid);
+  ctx.fillStyle = LAND; ctx.fill(landAll);
+  for (const q of QC) { // common picks tint grey-beige as they land
+    const p = prog(t, q.land, 0.3); if (p <= 0) continue;
+    ctx.globalAlpha = p; ctx.fillStyle = TIER.c.tint; ctx.fill(q.path);
+  }
+  const g = prog(t, QT.rev, 0.3);
+  if (g > 0) { // the pick turns gold, with a white flash
+    const x = byName.get(pickName);
+    ctx.globalAlpha = g; ctx.fillStyle = GOLD_T; ctx.fill(x.path);
+    const fl = 1 - prog(t, QT.rev, 0.6); if (fl > 0) { ctx.globalAlpha = fl * 0.7; ctx.fillStyle = '#FFFFFF'; ctx.fill(x.path); }
+  }
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = BORDER; ctx.lineWidth = lw(2.4); ctx.lineCap = 'round'; ctx.setLineDash([lw(0.3), lw(7)]); ctx.stroke(borders);
+  ctx.setLineDash([]); ctx.lineCap = 'butt';
+  ctx.strokeStyle = NAVY; ctx.lineWidth = lw(2.4); ctx.lineJoin = 'round'; ctx.stroke(coast);
+  ctx.restore();
+}
+
+function qPin(ctx, t, drop, land, x, gy, big = 1, fill = NAVY) {
+  if (t < drop) return;
+  const f = clamp((t - drop) / (land - drop)), g = f * f;
+  const scale = lerp(2.6, 1, g) * big, y = gy - (1 - g) * (gy + 260);
+  const u = t - land, sq = u < 0 ? 0 : u < 0.08 ? u / 0.08 : u < 0.32 ? 1 - easeOut((u - 0.08) / 0.24) : 0;
+  ctx.save();
+  for (const k of [0, 0.16]) {
+    const v = (t - land - k) / 0.75;
+    if (v > 0 && v < 1) { ctx.globalAlpha = 0.6 * (1 - v); ctx.strokeStyle = fill; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.arc(x, gy, 22 + easeOut(v) * 120 * big, 0, Math.PI * 2); ctx.stroke(); }
+  }
+  ctx.globalAlpha = 0.18 * g; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, gy + 7, 21 * big, 7 * big, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.translate(x, y + 19 * big); ctx.scale(scale * (1 + 0.24 * sq), scale * (1 - 0.24 * sq)); ctx.translate(0, -19);
+  ctx.fillStyle = fill; ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 7.5; ctx.beginPath(); ctx.arc(0, 0, 19, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(0, 0, 6, 0, Math.PI * 2); ctx.fill();
+  ctx.restore();
+}
+function qTag(ctx, x, gy, label, a, gold = false, fs0 = 26) {
+  if (a <= 0) return;
+  let fs = fs0, tw = measureJ(ctx, label, 700, fs, 0.1);
+  const rb = gy - 52 > SAFE.bandTop ? SAFE.rBand : SAFE.r;
+  let w = tw + 74; const h = Math.round(fs0 * 2.15);
+  let flip = x + 33 + w > rb;
+  if (flip && x - 33 - w < SAFE.l) { flip = (rb - x) < (x - SAFE.l); while (fs > 16 && tw + 74 > (flip ? x - 33 - SAFE.l : rb - x - 33)) { fs--; tw = measureJ(ctx, label, 700, fs, 0.1); } w = tw + 74; }
+  const tipX = flip ? x - 33 : x + 33, ty = gy - 80, cy = ty + h / 2, dir = flip ? -1 : 1;
+  ctx.save(); ctx.globalAlpha = a;
+  ctx.beginPath();
+  ctx.moveTo(tipX, cy); ctx.lineTo(tipX + dir * 23, ty); ctx.lineTo(tipX + dir * w, ty); ctx.lineTo(tipX + dir * w, ty + h); ctx.lineTo(tipX + dir * 23, ty + h); ctx.closePath();
+  ctx.fillStyle = gold ? GOLD_T : LAND; ctx.fill(); ctx.strokeStyle = gold ? GOLD_INK : NAVY; ctx.lineWidth = 3.5; ctx.lineJoin = 'round'; ctx.stroke();
+  ctx.strokeStyle = gold ? GOLD_INK : NAVY; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(tipX + dir * 28, cy, 6, 0, Math.PI * 2); ctx.stroke();
+  spacedJ(ctx, label, flip ? tipX - w + 12 : tipX + 46, cy + fs * 0.36, 700, fs, gold ? GOLD_INK : NAVY, 0.1, 'left');
+  ctx.restore();
+}
+
+const Q_HOOK = card.clip.hook || (() => { // "Drop a pin in any country with" + 'A "Z" in its name' → 'Name a country with a "Z" in its name'
+  const tail = card.eyebrow.replace(/^drop a pin (in|on) any (country|place)\s*/i, '');
+  const w0 = card.prompt.split(' ')[0];
+  const low = /^(a|an|the)$/i.test(w0) || /(s|ed)$/.test(w0); // "Drives on the left" → "drives", "Portuguese is…" stays
+  const p = low ? card.prompt.charAt(0).toLowerCase() + card.prompt.slice(1) : card.prompt;
+  return `Name a country ${tail ? tail + ' ' : ''}${p}`;
+})();
+let _qh = null;
+function qHookFit(ctx) {
+  if (_qh) return _qh;
+  for (let size = 86; size >= 52; size -= 2) {
+    ctx.font = `${size}px Fig800`;
+    const lines = wrap(ctx, Q_HOOK, 930);
+    if (lines.length <= 2) return (_qh = { size, lines });
+  }
+  ctx.font = '52px Fig800';
+  return (_qh = { size: 52, lines: wrap(ctx, Q_HOOK, 930).slice(0, 3) });
+}
+function qHeader(ctx, t) {
+  ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, QL.mapTop); ctx.fillStyle = '#30467A'; ctx.fillRect(0, QL.mapTop - 3, W, 3);
+  spacedJ(ctx, 'RAREST FINDS · DAILY MAP GAME', W / 2, 284, 600, 24, SKY, 0.22);
+  const { size, lines } = qHookFit(ctx);
+  const lh = size * 1.08, top = lines.length === 1 ? 410 : 372;
+  ctx.font = `${size}px Fig800`; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+  lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
+  const sub = t < QT.rev ? '…can you find the rarest one?' : 'The rarest one:';
+  ctx.font = '62px Yellowtail'; ctx.fillStyle = GOLD_T; ctx.fillText(sub, W / 2, Math.min(568, top + (lines.length - 1) * lh + 104));
+}
+function qCta(ctx, t) {
+  ctx.fillStyle = FOH; ctx.fillRect(0, QL.mapBot, W, H - QL.mapBot); ctx.fillStyle = '#30467A'; ctx.fillRect(0, QL.mapBot, W, 3);
+  const { x, y, w, h } = QL.cta;
+  const pulse = 1 + 0.045 * Math.sin(Math.PI * clamp((t - (QT.rev + 0.9)) / 0.5));
+  ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(pulse, pulse); ctx.translate(-(x + w / 2), -(y + h / 2));
+  ctx.fillStyle = BTN_RED; rr(ctx, x, y, w, h, 32); ctx.fill();
+  const label = 'Today’s 5 are live · link in bio';
+  let fs = 44; ctx.font = `${fs}px Fig800`; while (fs > 30 && ctx.measureText(label).width > w - 60) { fs--; ctx.font = `${fs}px Fig800`; }
+  ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, x + w / 2, y + h / 2 + fs * 0.36);
+  ctx.restore();
+  jost(ctx, 600, 32); ctx.fillStyle = SKY; ctx.textAlign = 'center'; ctx.fillText('gamenightroom.com/daily', x + w / 2, QL.url);
+}
+function qPill(ctx, text, x, y, fill, ink, size = 26) {
+  const tw = measureJ(ctx, text, 700, size, 0.14), w = tw + 56, h = size * 2.1;
+  ctx.fillStyle = fill; rr(ctx, x, y, w, h, h / 2); ctx.fill();
+  spacedJ(ctx, text, x + 28, y + h / 2 + size * 0.36, 700, size, ink, 0.14, 'left');
+}
+function qCountdown(ctx, t) {
+  if (t < QT.cd0 - 0.2 || t > QT.cd1 + 0.35) return;
+  const a = prog(t, QT.cd0 - 0.2, 0.25) * (1 - prog(t, QT.cd1, 0.3));
+  if (a <= 0) return;
+  ctx.save(); ctx.globalAlpha = a * 0.42; ctx.fillStyle = FOH; ctx.fillRect(0, QL.mapTop, W, QL.mapBot - QL.mapTop); ctx.restore();
+  const cx = 470, cy = 990, r = 150;
+  ctx.save(); ctx.globalAlpha = a;
+  // the pill above
+  const pt = 'PAUSE · GUESS THE RAREST', ps = 32, pw = measureJ(ctx, pt, 700, ps, 0.14) + 56;
+  qPill(ctx, pt, cx - pw / 2, cy - r - 120, GOLD_T, GOLD_INK, ps);
+  // the clock
+  const k = clamp((t - QT.cd0) / (QT.cd1 - QT.cd0)), n = Math.max(1, 3 - Math.floor((t - QT.cd0)));
+  ctx.fillStyle = LAND; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 6; ctx.stroke();
+  ctx.strokeStyle = BTN_RED; ctx.lineWidth = 16; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(cx, cy, r - 22, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke(); ctx.lineCap = 'butt';
+  const beat = (t - QT.cd0) % 1, pop = t < QT.cd0 ? 1 : 1 + 0.18 * (1 - easeOut(beat / 0.25));
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(pop, pop);
+  jost(ctx, 700, 170); ctx.fillStyle = NAVY; ctx.textAlign = 'center'; ctx.fillText(String(n), 0, 60);
+  ctx.restore();
+  shadowText(ctx, () => { ctx.font = '50px Fig800'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText('Comment your guess', cx, cy + r + 82); });
+  ctx.restore();
+}
+function qResultCard(ctx, t) {
+  if (t < QT.card) return;
+  const s = easeOut((t - QT.card) / 0.3);
+  const x = 70, w = 780, h = 250, y = lerp(QL.mapBot + 20, 1078, s);
+  ctx.save();
+  ctx.fillStyle = LAND; rr(ctx, x, y, w, h, 30); ctx.fill();
+  ctx.save(); rr(ctx, x, y, w, h, 30); ctx.clip(); ctx.fillStyle = pickTier.body; ctx.fillRect(x, y, w, 64); ctx.restore();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 3.8; rr(ctx, x, y, w, h, 30); ctx.stroke();
+  const head = `${displayName(pickName).toUpperCase()} · ${pickTier.name.toUpperCase()}`;
+  let hs = 26; while (hs > 18 && measureJ(ctx, head, 700, hs, 0.15) > w - 60) hs--;
+  spacedJ(ctx, head, x + 30, y + 44, 700, hs, NAVY, 0.15, 'left');
+  jost(ctx, 700, 60); ctx.fillStyle = NAVY; ctx.textAlign = 'left'; ctx.fillText('+' + pickTier.pts.toLocaleString('en-US'), x + 30, y + 134);
+  jost(ctx, 500, 27); ctx.fillStyle = NAVY; ctx.textAlign = 'left';
+  const lines = wrap(ctx, card.clip.fact || card.fact, w - 60).slice(0, 2);
+  lines.forEach((l, i) => ctx.fillText(l, x + 30, y + 186 + i * 34));
+  ctx.restore();
+}
+function qGlow(ctx, t, x, y) {
+  const a = prog(t, QT.rev, 0.25) * (0.75 + 0.25 * Math.sin((t - QT.rev) * 5));
+  if (a <= 0) return;
+  const g = ctx.createRadialGradient(x, y, 0, x, y, 300);
+  g.addColorStop(0, 'rgba(255,233,168,0.85)'); g.addColorStop(0.4, 'rgba(246,196,83,0.45)'); g.addColorStop(1, 'rgba(246,196,83,0)');
+  ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, 300, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  const sp = [[-150, -90, 1.6], [130, -130, 1.2], [170, 40, 1.4], [-120, 70, 1.0], [20, -175, 1.0], [-200, -20, 0.9]];
+  sp.forEach(([dx, dy, s], i) => {
+    const p = prog(t, QT.rev + 0.08 + i * 0.07, 0.35, back); if (p <= 0) return;
+    const tw = 0.7 + 0.3 * Math.sin((t - QT.rev) * 7 + i);
+    ctx.save(); ctx.globalAlpha = Math.min(1, p); sparkle(ctx, x + dx, y + dy, s * p * tw * 2, GOLD_D); ctx.restore();
+  });
+}
+function drawQBase(ctx, t) {
+  const c = qCam(t);
+  drawMapQ(ctx, t, c);
+  // common picks
+  for (const q of QC) {
+    const [x, gy] = toScreen(projection(q.ll), c);
+    const fade = 1 - prog(t, QT.rev - 0.1, 0.35) * 0.75;
+    ctx.save(); ctx.globalAlpha = fade;
+    qPin(ctx, t, q.drop, q.land, x, gy);
+    qTag(ctx, x, gy, tagLabel(q.name), prog(t, q.land + 0.08, 0.2) * (1 - prog(t, QT.rev - 0.1, 0.3)), false, 28);
+    ctx.restore();
+  }
+  if (QC.length) { // the label for the common picks
+    const a = prog(t, QC[0].land, 0.25) * (1 - prog(t, QT.rev - 0.2, 0.3));
+    if (a > 0) { ctx.save(); ctx.globalAlpha = a; qPill(ctx, `COMMON PICKS · +${TIER.c.pts}`, 70, QL.mapTop + 26, LAND, NAVY, 28); ctx.restore(); }
+  }
+  // the pick
+  const [px, py] = toScreen(projection(Q_PICK_LL), c);
+  qGlow(ctx, t, px, py);
+  qPin(ctx, t, QT.drop, QT.rev, px, py, 1.25, NAVY);
+  qTag(ctx, px, py - 6, tagLabel(pickName), prog(t, QT.rev + 0.1, 0.2), true, 34);
+  if (t >= QT.rev) { const a = prog(t, QT.rev + 0.15, 0.25); ctx.save(); ctx.globalAlpha = a; qPill(ctx, `LEGENDARY · +${pickTier.pts.toLocaleString('en-US')}`, 70, QL.mapTop + 26, GOLD_T, GOLD_INK, 30); ctx.restore(); }
+  qCountdown(ctx, t);
+  qResultCard(ctx, t);
+  qHeader(ctx, t);
+  qCta(ctx, t);
+}
+let _q0 = null;
+function drawQ(ctx, t) {
+  drawQBase(ctx, t);
+  const lf = prog(t, QT.fin - QT.loop, QT.loop, easeInOut);
+  if (lf > 0) { // fade back to the first frame so the clip loops cleanly
+    if (!_q0) { _q0 = createCanvas(W, H); drawQBase(_q0.getContext('2d'), 0); }
+    ctx.save(); ctx.globalAlpha = lf; ctx.drawImage(_q0, 0, 0); ctx.restore();
+  }
+  ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.06; ctx.drawImage(grain, 0, 0); ctx.restore();
+  if (argv.includes('--guides')) {
+    ctx.save(); ctx.fillStyle = 'rgba(255,0,0,0.28)';
+    ctx.fillRect(0, 0, W, 230); ctx.fillRect(0, 1620, W, H - 1620); ctx.fillRect(0, 230, SAFE.l, 1390); ctx.fillRect(SAFE.r, 230, W - SAFE.r, 670);
+    ctx.fillRect(SAFE.rBand, 900, W - SAFE.rBand, 720); ctx.restore();
+  }
+}
+
 // ---------------------------------------------------------------- output
 const canvas = createCanvas(W, H), ctx = canvas.getContext('2d');
+const DRAW = STYLE === 'Q' ? drawQ : draw, FIN = STYLE === 'Q' ? QT.fin : T.fin;
 if (stillsArg) {
   fs.mkdirSync(out, { recursive: true });
   for (const s of stillsArg.split(',').map(Number)) {
-    draw(ctx, s);
+    DRAW(ctx, s);
     fs.writeFileSync(path.join(out, `${STYLE}-${String(s).replace('.', '_')}.png`), canvas.toBuffer('image/png'));
   }
   console.log('stills done');
@@ -1013,9 +1270,9 @@ if (stillsArg) {
   const ff = spawn('ffmpeg', ['-y', '-f', 'rawvideo', '-pix_fmt', 'rgba', '-s', `${W}x${H}`, '-r', String(FPS), '-i', '-',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', tmp],
     { stdio: ['pipe', 'ignore', 'ignore'] });
-  const frames = Math.round(T.fin * FPS);
+  const frames = Math.round(FIN * FPS);
   for (let i = 0; i < frames; i++) {
-    draw(ctx, i / FPS);
+    DRAW(ctx, i / FPS);
     if (!ff.stdin.write(Buffer.from(canvas.data()))) await new Promise((r) => ff.stdin.once('drain', r));
   }
   ff.stdin.end();
@@ -1024,7 +1281,7 @@ if (stillsArg) {
     if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
     // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify({ v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin, T: QT, pins: QC.map((q) => [q.drop, q.land]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
     const here = path.dirname(new URL(import.meta.url).pathname);
     const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
