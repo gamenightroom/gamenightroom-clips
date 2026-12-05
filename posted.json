@@ -222,6 +222,61 @@
     "tiktok": "6b1362cd791eaf0af23b0d7f"
    },
    "note": "TikTok scheduled 17:03 once the queue freed; YouTube on Dec 8 19:00"
+  },
+  {
+   "date": "2026-12-05",
+   "slot": "17:30",
+   "kind": "format",
+   "style": "F",
+   "card": "borders-russia",
+   "pick": "Norway",
+   "post": "posts/x-fail-borders-russia.json",
+   "file": "clips/x-fail-borders-russia.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "tiktok": "6b13dcdd157fd07d8e2ebe32",
+    "instagram": "6b13dcde89d0ac7b0f79fe85"
+   },
+   "note": "format test (Aman, Dec 5)"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "12:00",
+   "kind": "format",
+   "style": "IG",
+   "card": "portuguese-official",
+   "pick": "Eq. Guinea",
+   "post": "posts/ig-portuguese-official.json",
+   "file": "clips/ig-portuguese-official-1..5.png",
+   "channels": [
+    "instagram"
+   ],
+   "buffer": {
+    "instagram": "6b13dcdf157fd07d8e2ebecf"
+   },
+   "note": "format test: Instagram carousel"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "17:30",
+   "kind": "format",
+   "style": "T",
+   "card": "summer-olympics-hosts",
+   "pick": "Finland",
+   "post": "posts/x-clock-summer-olympics-hosts.json",
+   "file": "clips/x-clock-summer-olympics-hosts.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "tiktok": "6b13dcde7e23856cadb2a89b",
+    "instagram": "6b13dcdf8161f1a0ede812ba"
+   },
+   "note": "format test (Aman, Dec 5)"
   }
  ],
  "formatTests": {
