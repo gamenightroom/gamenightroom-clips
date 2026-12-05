@@ -271,20 +271,63 @@ const CLIPS = {
     bg: '#D8382C', ink: '#FFF1DC', accent: '#EDD39C', ctaFill: '#FFF1DC', ctaInk: '#A8241B', chipFill: 'rgba(28,8,6,0.32)',
     hook: { q: 'How to play Imposter', sub: 'One secret word. One liar.' },
     steps: [
-      { t: 0, eyebrow: 'STEP 1', title: 'Pass the phone around', sub: 'Everyone holds to see the secret word' },
-      { t: 2.7, eyebrow: 'STEP 2', title: 'Except the imposter', sub: 'They only get a hint. Their job: blend in.' },
-      { t: 5.0, eyebrow: 'STEP 3', title: 'One word each', sub: 'Go in order. The imposter has to bluff.' },
-      { t: 7.6, eyebrow: 'STEP 4', title: 'Point on three', sub: 'Then hold to reveal who it was' },
-      { t: 10.9, eyebrow: 'TWO WAYS TO PLAY IMPOSTER', title: 'One phone or everyone’s', sub: 'Pass one phone, or everyone uses their own' },
+      { t: 0, eyebrow: 'STEP 1', title: 'Pass the phone around', sub: 'Hold to see the secret word. Eyes only.' },
+      { t: 2.9, eyebrow: 'STEP 2', title: 'Except the imposter', sub: 'They only get a hint. Their job: blend in.' },
+      { t: 5.9, eyebrow: 'STEP 3', title: 'One word each', sub: 'Clockwise, from whoever the lamp picks' },
+      { t: 8.7, eyebrow: 'STEP 4', title: 'Point on three', sub: 'Then hold to reveal the imposter' },
+      { t: 12.3, eyebrow: 'TWO WAYS TO PLAY IMPOSTER', title: 'One phone or everyone’s', sub: 'Pass one phone, or everyone uses their own' },
     ],
-    screens: [{ t: 0, s: 'IMP_04_pass' }, { t: 1.35, s: 'IMP_05_word', tr: 'fade' }, { t: 2.7, s: 'IMP_06_imposter', tr: 'fade' }, { t: 5.0, s: 'IMP_07_order', tr: 'slide' },
-      { t: 8.95, s: 'IMP_08_reveal', tr: 'fade' }, { t: 10.9, s: 'IMP_09_lobby', tr: 'slide' }, { t: 12.75, s: 'IMP_10_own', tr: 'slide' }],
-    taps: [{ t: 0.9, x: 201, y: 618, hold: 0.35 }, { t: 8.15, x: 201, y: 618, hold: 0.7 }],
-    spots: [{ t0: 11.4, t1: 12.5, r: [229, 477, 155, 30], rad: 15 }],
-    sfx: [{ t: 0.9, k: 'thunk', n: 0 }, { t: 1.35, k: 'tick' }, { t: 2.7, k: 'tick' }, { t: 5.0, k: 'swish' }, { t: 8.15, k: 'roll', d: 0.8 }, { t: 8.95, k: 'reveal' }, { t: 10.9, k: 'swish' }, { t: 12.75, k: 'swish' }],
-    cards: ['IMP_05_word', 'IMP_04_pass', 'IMP_06_imposter'], crop: [48, 178, 305, 204], cardR: 10,
-    end: { t: 14.6, title: 'One liar. Can you catch them?', sub: 'Imposter · 3–8 players · free', ways: ['One phone', 'Everyone’s phones'], cta: 'Play Imposter free · link in bio' },
-    fin: 18.4,
+    screens: [{ t: 0, s: 'im_pass_ashlee' }, { t: 1.25, s: 'im_word_ashlee', tr: 'fade' }, { t: 2.9, s: 'im_pass_leo', tr: 'slide' }, { t: 4.15, s: 'im_imposter_leo', tr: 'fade' },
+      { t: 5.9, s: 'im_lamp', tr: 'slide' }, { t: 6.9, s: 'im_order', tr: 'fade' }, { t: 10.15, s: 'im_mug', tr: 'fade' }, { t: 10.55, s: 'im_reveal', tr: 'fade' },
+      { t: 12.3, s: 'im_lobby', tr: 'slide' }, { t: 13.75, s: 'im_phones', tr: 'cut' }],
+    taps: [{ t: 0.8, x: 201, y: 618, hold: 0.45 }, { t: 3.7, x: 201, y: 618, hold: 0.45 }, { t: 9.3, x: 201, y: 618, hold: 0.8 }, { t: 13.4, x: 331, y: 491 }],
+    spots: [{ t0: 12.8, t1: 13.7, r: [281, 477, 101, 28], rad: 14 }, { t0: 13.8, t1: 15.2, r: [239, 477, 143, 28], rad: 14 }],
+    sfx: [{ t: 0.8, k: 'thunk', n: 0 }, { t: 1.25, k: 'tick' }, { t: 2.9, k: 'swish' }, { t: 3.7, k: 'thunk', n: 1 }, { t: 4.15, k: 'tick' }, { t: 5.9, k: 'swish' }, { t: 6.9, k: 'tick' },
+      { t: 9.3, k: 'roll', d: 0.85 }, { t: 10.55, k: 'reveal' }, { t: 12.3, k: 'swish' }, { t: 13.4, k: 'thunk', n: 2 }],
+    cards: ['im_word_ashlee', 'im_pass_leo', 'im_imposter_leo'], crop: [48, 170, 306, 212], cardR: 10,
+    end: { t: 15.6, title: 'One liar. Can you catch them?', sub: 'Imposter · 3–8 players · free', ways: ['One phone', 'Everyone’s phones'], cta: 'Play Imposter free · link in bio' },
+    fin: 19.3,
+  },
+  pindrop: {
+    bg: '#D3EAF4', ink: '#1C2F5E', accent: '#C8322B', ctaFill: '#C8322B', ctaInk: '#FFFFFF', chipFill: 'rgba(28,47,94,0.1)',
+    hook: { q: 'How to play Pin Drop', sub: 'Drop a pin. Closest landing wins.' }, lid: 'pin-drop',
+    steps: [
+      { t: 0, eyebrow: 'STEP 1', title: 'Everyone gets the same place', sub: 'Five flights a game, 30 seconds each' },
+      { t: 2.7, eyebrow: 'STEP 2', title: 'Drop your pin', sub: 'Pinch to zoom, then lock it in' },
+      { t: 6.0, eyebrow: 'STEP 3', title: 'Closest landing wins', sub: 'Everyone’s pins land at once' },
+      { t: 10.6, eyebrow: 'THREE WAYS TO PLAY PIN DROP', title: 'Friends, one phone or solo', sub: 'Everyone’s phones, pass one phone, or just you' },
+    ],
+    screens: [{ t: 0, s: 'pd_card' }, { t: 3.35, s: 'pd_pinned', tr: 'cut' }, { t: 4.75, s: 'pd_locked', tr: 'fade' },
+      { t: 6.0, s: 'pd_rev0', tr: 'fade' }, { t: 6.9, s: 'pd_rev2', tr: 'fade' }, { t: 7.9, s: 'pd_rev4', tr: 'fade' }, { t: 8.9, s: 'pd_rev6', tr: 'fade' },
+      { t: 10.6, s: 'pd_lobby', tr: 'slide' }, { t: 12.4, s: 'pd_solo', tr: 'slide' }],
+    taps: [{ t: 3.15, x: 44, y: 322 }, { t: 4.4, x: 201, y: 622 }],
+    spots: [{ t0: 9.3, t1: 10.4, r: [8, 532, 386, 52], rad: 12 }, { t0: 11.0, t1: 12.2, r: [10, 474, 384, 110], rad: 16 }, { t0: 12.8, t1: 14.2, r: [10, 474, 384, 110], rad: 16 }],
+    sfx: [{ t: 3.15, k: 'thunk', n: 0 }, { t: 4.4, k: 'thunk', n: 1 }, { t: 6.0, k: 'whoosh' }, { t: 6.9, k: 'swish' }, { t: 8.9, k: 'reveal' }, { t: 10.6, k: 'swish' }, { t: 12.4, k: 'swish' }],
+    end: { t: 14.4, title: 'Can you find it on the map?', sub: 'Pin Drop · 1–8 players · free', ways: ['Everyone’s phones', 'One phone', 'Just me'], cta: 'Play Pin Drop free · link in bio' },
+    fin: 18.2,
+  },
+  openingbid: {
+    bg: '#F4E7D6', ink: '#4A0F1F', accent: '#9E2B43', ctaFill: '#7A1F35', ctaInk: '#F6E9D7', chipFill: 'rgba(74,15,31,0.1)',
+    hook: { q: 'How to play Opening Bid', sub: 'Bid on anything. Best lineup wins.' }, lid: 'opening-bid',
+    steps: [
+      { t: 0, eyebrow: 'STEP 1', title: 'Everyone gets $20', sub: 'Win 3 lots from tonight’s category' },
+      { t: 2.6, eyebrow: 'STEP 2', title: 'Bid or pass', sub: 'Every lot opens at $1' },
+      { t: 7.6, eyebrow: 'STEP 3', title: 'Top bid takes it', sub: 'Spend smart. You only get 3.' },
+      { t: 9.9, eyebrow: 'STEP 4', title: 'Vote for the best lineup', sub: 'One paddle each, never your own' },
+      { t: 14.4, eyebrow: 'HOW YOU PLAY OPENING BID', title: 'Everyone on their own phone', sub: '2–6 players · friends join with your code' },
+    ],
+    screens: [{ t: 0, s: 'ob_lot' }, { t: 3.15, s: 'ob_ashbid', tr: 'cut' }, { t: 4.1, s: 'ob_leobid', tr: 'fade' }, { t: 5.0, s: 'ob_ashturn', tr: 'cut' },
+      { t: 5.75, s: 'ob_custom', tr: 'fade' }, { t: 6.95, s: 'ob_bid5', tr: 'cut' },
+      { t: 7.8, s: 'ob_sold1', tr: 'cut' }, { t: 8.25, s: 'ob_sold2', tr: 'cut' }, { t: 8.7, s: 'ob_sold3', tr: 'fade' },
+      { t: 9.9, s: 'ob_vote', tr: 'slide' }, { t: 10.85, s: 'ob_votesel', tr: 'cut' }, { t: 11.9, s: 'ob_bestis', tr: 'fade' }, { t: 12.9, s: 'ob_wins', tr: 'fade' },
+      { t: 14.4, s: 'ob_pick', tr: 'slide' }],
+    taps: [{ t: 2.9, x: 82, y: 618 }, { t: 5.5, x: 245, y: 618 }, { t: 6.7, x: 201, y: 618 }, { t: 10.6, x: 201, y: 300 }, { t: 11.6, x: 201, y: 618 }],
+    spots: [{ t0: 0.5, t1: 2.4, r: [24, 482, 354, 44], rad: 10 }, { t0: 14.9, t1: 15.9, r: [96, 466, 210, 38], rad: 19 }],
+    pops: [{ t: 4.25, x: 201, y: 377 }, { t: 13.4, x: 105, y: 313 }],
+    sfx: [{ t: 2.9, k: 'thunk', n: 0 }, { t: 4.1, k: 'tick' }, { t: 5.5, k: 'thunk', n: 1 }, { t: 6.7, k: 'thunk', n: 2 }, { t: 7.8, k: 'thunk', n: 3 }, { t: 8.2, k: 'ding' },
+      { t: 9.9, k: 'swish' }, { t: 10.6, k: 'thunk', n: 0 }, { t: 11.6, k: 'thunk', n: 1 }, { t: 11.9, k: 'roll', d: 1.0 }, { t: 12.9, k: 'reveal' }, { t: 14.4, k: 'swish' }],
+    end: { t: 16.0, title: 'Who builds the best lineup?', sub: 'Opening Bid · 2–6 players · free', ways: ['Everyone’s phones'], cta: 'Play Opening Bid free · link in bio' },
+    fin: 19.7,
   },
   mafia: {
     bg: '#0E4D3A', ink: '#F2E3BE', accent: '#D6AE5A', ctaFill: '#D6AE5A', ctaInk: '#1A1408', chipFill: 'rgba(0,0,0,0.25)',
@@ -305,7 +348,8 @@ const CLIPS = {
     fin: 17.4,
   },
 };
-const C = CLIPS[kind]; if (!C) { console.error('kind: ' + Object.keys(CLIPS).join(' | ')); process.exit(1); }
+const C = CLIPS[kind]; if (C && C.lid) C.lidImage = await loadImage(fs.readFileSync(path.join(HERE, 'assets/lids', C.lid + '.png')));
+if (!C) { console.error('kind: ' + Object.keys(CLIPS).join(' | ')); process.exit(1); }
 for (const s of C.screens) await shot(s.s);
 for (const s of C.cards || []) await shot(s);
 
@@ -319,6 +363,13 @@ function card(ctx, name, cx, cy, w, rot) {
 function cardFan(ctx, t, cy, w, t0 = 0) {
   const fan = [[-1, -0.2], [1, 0.2], [0, 0]], spread = w * 0.76;
   C.cards.forEach((n, i) => { const [dx, r] = fan[i], p = back(clamp((t - t0 - 0.1 * i) / 0.5)); if (p <= 0) return; card(ctx, n, W / 2 + dx * spread * p, cy + (1 - p) * 120 + Math.abs(dx) * 30, w, r * p + Math.sin(t * 2 + i) * 0.01); });
+}
+function lidImg(ctx, t, cy, w) { // the game's box lid (assets/lids), popping in with a gentle float
+  const img = C.lidImage, h = w * img.height / img.width, p = back(clamp(t / 0.5)), fl = Math.sin(t * 2.2) * 6;
+  if (p <= 0) return;
+  ctx.save(); ctx.translate(W / 2, cy + fl); ctx.scale(p, p); ctx.rotate(-0.03);
+  shadow(ctx, () => { ctx.fillStyle = '#000'; rr(ctx, -w / 2, -h / 2, w, h, 18); ctx.fill(); }, 30, 0.35, 12);
+  ctx.save(); rr(ctx, -w / 2, -h / 2, w, h, 18); ctx.clip(); ctx.drawImage(img, -w / 2, -h / 2, w, h); ctx.restore(); ctx.restore();
 }
 function wayChips(ctx, ways, cy, ink, fill) { // the ways this game can be played, as checked pills
   ctx.font = '32px Fig800'; const pad = 28, gap = 16, ws = ways.map((w) => ctx.measureText(w).width + pad * 2 + 38), total = ws.reduce((a, b) => a + b, 0) + gap * (ways.length - 1);
@@ -342,7 +393,7 @@ function hookScreen(ctx, t, k = 0) {
   ctx.restore();
   ctx.save(); ctx.translate(0, -80 * easeInOut(k));
   spaced(ctx, C.hook.sub.toUpperCase(), W / 2, 1000, 700, 32, C.accent, 0.16);
-  if (C.cards) cardFan(ctx, t + 1, 1290, C.crop[2] > 250 ? 320 : 250); else crew(ctx, t + 1, 1250, 160, 180);
+  if (C.lid) lidImg(ctx, t, 1300, 560); else if (C.cards) cardFan(ctx, t + 1, 1290, C.crop[2] > 250 ? 320 : 250); else crew(ctx, t + 1, 1250, 160, 180);
   ctx.restore();
 }
 function caption(ctx, t) {
@@ -368,7 +419,7 @@ function endCard(ctx, t) {
   const su = fitText(ctx, e.sub, 'Fig600', 42, 32, 800, 2, 1.22);
   ctx.globalAlpha = a * 0.78; drawLines(ctx, su, 'Fig600', C.ink, 820); ctx.globalAlpha = a;
   if (e.ways) { spaced(ctx, 'WAYS TO PLAY', W / 2, 930, 700, 26, C.accent, 0.24); wayChips(ctx, e.ways, 1000, C.ink, C.chipFill || 'rgba(0,0,0,0.2)'); }
-  if (C.cards) cardFan(ctx, t, e.ways ? 1200 : 1130, C.crop[2] > 250 ? 240 : 170, e.t + 0.2); else crew(ctx, t, 1110, 140, 170, e.t + 0.2);
+  if (C.lid) lidImg(ctx, t - e.t, e.ways ? 1205 : 1140, 380); else if (C.cards) cardFan(ctx, t, e.ways ? 1200 : 1130, C.crop[2] > 250 ? 240 : 170, e.t + 0.2); else crew(ctx, t, 1110, 140, 170, e.t + 0.2);
   ctxButton(ctx, t, e);
   jost(ctx, 600, 32); ctx.fillStyle = C.ink; ctx.globalAlpha = a * 0.8; ctx.textAlign = 'center'; ctx.fillText('gamenightroom.com', W / 2, 1520);
   ctx.restore();
