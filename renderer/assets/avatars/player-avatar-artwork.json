@@ -1,0 +1,121 @@
+{
+  "navy": "#010E43",
+  "shapes": [
+    {
+      "name": "circle",
+      "color": "#FE6DA4",
+      "light": "#FF94C1",
+      "deep": "#E94789",
+      "path": "M148 86A68 68 0 1 1 12 86A68 68 0 1 1 148 86Z",
+      "faceY": 0,
+      "expression": "happy"
+    },
+    {
+      "name": "square",
+      "color": "#FEC84C",
+      "light": "#FFDE75",
+      "deep": "#F6B92C",
+      "path": "M43 16H116Q145 16 145 46V124Q145 151 116 151H43Q15 151 15 124V46Q15 16 43 16Z",
+      "faceY": -2,
+      "expression": "wink"
+    },
+    {
+      "name": "triangle",
+      "color": "#44E5BC",
+      "light": "#70F1D0",
+      "deep": "#20CBA5",
+      "path": "M69 29Q80 9 91 29L147 141Q155 159 135 160L24 165Q6 165 14 146Z",
+      "faceY": 22,
+      "expression": "closed"
+    },
+    {
+      "name": "diamond",
+      "color": "#49A0FF",
+      "light": "#79BCFF",
+      "deep": "#2786E9",
+      "path": "M69 11Q80 0 91 11L150 75Q163 87 151 100L92 164Q80 177 68 164L9 100Q-3 87 9 75Z",
+      "faceY": -3,
+      "expression": "happy"
+    },
+    {
+      "name": "star",
+      "color": "#FFD04B",
+      "light": "#FFE477",
+      "deep": "#F4B526",
+      "path": "M72 17Q80 2 88 17L107 53L145 60Q161 63 149 76L119 105L123 147Q125 163 111 156L80 140L48 156Q33 164 35 148L39 106L10 77Q-2 64 15 60L52 53Z",
+      "faceY": 8,
+      "expression": "happy-closed"
+    },
+    {
+      "name": "hexagon",
+      "color": "#B267F3",
+      "light": "#D094FF",
+      "deep": "#9451D9",
+      "path": "M47 17H113Q122 17 127 25L153 77Q159 86 153 96L127 147Q122 155 113 155H47Q38 155 33 147L7 96Q1 86 7 77L33 25Q38 17 47 17Z",
+      "faceY": 0,
+      "expression": "smile"
+    },
+    {
+      "name": "pentagon",
+      "color": "#FB6388",
+      "light": "#FF91A9",
+      "deep": "#E64574",
+      "path": "M69 20Q80 12 91 20L144 59Q153 66 150 80L130 143Q126 158 112 158H48Q34 158 30 143L10 80Q6 66 16 59Z",
+      "faceY": 5,
+      "expression": "happy"
+    },
+    {
+      "name": "capsule",
+      "color": "#5DBCF2",
+      "light": "#8DD9FA",
+      "deep": "#369DE4",
+      "path": "M80 12C111 12 134 34 134 64V106C134 137 111 164 80 164C49 164 26 137 26 106V64C26 34 49 12 80 12Z",
+      "faceY": 9,
+      "expression": "smile"
+    },
+    {
+      "name": "heart",
+      "color": "#FB527E",
+      "light": "#FF879D",
+      "deep": "#E63766",
+      "path": "M80 41C46 -6 7 16 7 62C7 99 40 139 74 160Q80 164 86 160C120 139 153 99 153 62C153 16 114 -6 80 41Z",
+      "faceY": 5,
+      "expression": "happy-closed"
+    },
+    {
+      "name": "clover",
+      "color": "#4CDE91",
+      "light": "#7DEFA5",
+      "deep": "#2DC67A",
+      "path": "M48 49C39 16 62 8 80 8C101 8 121 22 112 49C147 41 157 64 157 83C157 103 142 122 113 116C122 149 100 169 80 169C59 169 38 149 47 116C17 125 3 105 3 83C3 60 20 43 48 49Z",
+      "faceY": 6,
+      "expression": "wink"
+    },
+    {
+      "name": "rectangle",
+      "color": "#FFAD58",
+      "light": "#FFC981",
+      "deep": "#F49137",
+      "path": "M28 43H132Q155 43 155 68V131Q155 155 132 155H28Q5 155 5 131V68Q5 43 28 43Z",
+      "faceY": 20,
+      "expression": "smile"
+    },
+    {
+      "name": "dome",
+      "color": "#AF69F3",
+      "light": "#CB97FF",
+      "deep": "#914ADD",
+      "path": "M14 157Q1 157 3 144C11 91 39 61 80 61C121 61 150 91 157 144Q159 157 146 157Z",
+      "faceY": 40,
+      "expression": "happy-closed"
+    }
+  ],
+  "faces": {
+    "happy": "<g data-eyes=\"true\"><ellipse cx=\"60\" cy=\"76\" rx=\"6.5\" ry=\"10.5\"/><ellipse cx=\"100\" cy=\"76\" rx=\"6.5\" ry=\"10.5\"/></g><path d=\"M63 94H97Q101 94 99 101Q94 116 80 116Q66 116 61 101Q59 94 63 94Z\"/>",
+    "wink": "<g data-eyes=\"true\"><ellipse cx=\"60\" cy=\"76\" rx=\"6.5\" ry=\"10.5\"/><path d=\"M107 69L95 76L107 81\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></g><path d=\"M63 94H97Q101 94 99 101Q94 116 80 116Q66 116 61 101Q59 94 63 94Z\"/>",
+    "closed": "<g data-eyes=\"true\"><path d=\"M49 83Q60 61 71 83M89 83Q100 61 111 83\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linecap=\"round\"/></g>",
+    "smile": "<g data-eyes=\"true\"><ellipse cx=\"60\" cy=\"76\" rx=\"6.5\" ry=\"10.5\"/><ellipse cx=\"100\" cy=\"76\" rx=\"6.5\" ry=\"10.5\"/></g><path d=\"M68 99Q80 112 92 99\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\" stroke-linecap=\"round\"/>",
+    "happy-closed": "<g data-eyes=\"true\"><path d=\"M49 83Q60 61 71 83M89 83Q100 61 111 83\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linecap=\"round\"/></g><path d=\"M63 94H97Q101 94 99 101Q94 116 80 116Q66 116 61 101Q59 94 63 94Z\"/>",
+    "private-closed": "<g data-eyes=\"true\"><path d=\"M49 83Q60 61 71 83M89 83Q100 61 111 83\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"6.5\" stroke-linecap=\"round\"/></g><path d=\"M63 94H97Q101 94 99 101Q94 116 80 116Q66 116 61 101Q59 94 63 94Z\"/>"
+  }
+}

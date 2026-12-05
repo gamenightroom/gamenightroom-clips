@@ -86,13 +86,21 @@ function character(ctx, kind, cx, cy, h, opts = {}) {
   }
   ctx.restore();
 }
+// the platform's real characters (PlayerCharacter, lib/player-avatar-artwork.json at v252), drawn from their exported PNGs (800 × 950, viewBox 160 × 190)
+const AV = {};
+for (const [k, f] of [['pink', '00-pink-circle'], ['yellow', '01-yellow-square'], ['teal', '02-mint-triangle'], ['blue', '03-blue-diamond']]) AV[k] = await loadImage(fs.readFileSync(path.join(HERE, 'assets/avatars', f + '.png')));
+function avatar(ctx, kind, cx, cy, h, opts = {}) { // h = the body height; the art's body spans ~68% of its box, the shadow sits at its foot
+  const img = AV[kind], bw = h * 160 / 136, bh = h * 190 / 136;
+  ctx.save(); ctx.translate(cx, cy + (opts.lift || 0)); if (opts.squash) ctx.scale(1 + opts.squash, 1 - opts.squash);
+  ctx.drawImage(img, -bw / 2, -bh * 0.45, bw, bh); ctx.restore();
+}
 function crew(ctx, t, cy, h = 150, gap = 175, t0 = 0) { // the four characters in a row, hopping in turn
   ['pink', 'yellow', 'teal', 'blue'].forEach((k, i) => {
     const cx = W / 2 + (i - 1.5) * gap, ph = ((t - t0) * 1.6 - i * 0.22) % 1.6, hop = ph >= 0 && ph < 0.5 ? Math.sin(Math.PI * ph / 0.5) : 0;
     const pop = back(clamp((t - t0 - 0.06 * i) / 0.45));
     if (pop <= 0) return;
     ctx.save(); ctx.translate(cx, cy + h / 2); ctx.scale(pop, pop); ctx.translate(-cx, -(cy + h / 2));
-    character(ctx, k, cx, cy - 46 * hop, h, { lift: -46 * hop, squash: hop > 0 ? -0.04 * hop : 0 });
+    avatar(ctx, k, cx, cy, h, { lift: -46 * hop, squash: hop > 0 ? -0.04 * hop : 0 });
     ctx.restore();
   });
 }
@@ -135,33 +143,36 @@ async function shot(name) {
   }
   return shots[name];
 }
+const isLight = (c) => { const m = c.match(/\d+/g).map(Number); return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255 > 0.6; };
 function statusBar(ctx, color, x, y) {
   ctx.fillStyle = color; ctx.fillRect(x, y, SW, TOPB + 1);
-  ctx.fillStyle = '#FFFFFF'; ctx.font = `${Math.round(17 * S)}px Fig700`; ctx.textAlign = 'center'; ctx.fillText('9:41', x + 64 * S, y + 39 * S);
+  const fg = isLight(color) ? '#111111' : '#FFFFFF';
+  ctx.fillStyle = fg; ctx.font = `${Math.round(17 * S)}px Fig700`; ctx.textAlign = 'center'; ctx.fillText('9:41', x + 64 * S, y + 39 * S);
   ctx.fillStyle = '#000'; rr(ctx, x + SW / 2 - 63 * S, y + 11 * S, 126 * S, 37 * S, 18.5 * S); ctx.fill();
-  const rx = x + SW - 92 * S, cy = y + 33 * S; ctx.fillStyle = '#FFFFFF';
+  const rx = x + SW - 92 * S, cy = y + 33 * S; ctx.fillStyle = fg;
   for (let i = 0; i < 4; i++) { const h = (4 + i * 2.6) * S; rr(ctx, rx + i * 5 * S, cy + 3 * S - h, 3.2 * S, h, 1 * S); ctx.fill(); }
-  ctx.lineWidth = 1.6 * S; ctx.strokeStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(rx + 30 * S, cy + 3 * S, 2 * S, 0, Math.PI * 2); ctx.fill();
+  ctx.lineWidth = 1.6 * S; ctx.strokeStyle = fg; ctx.beginPath(); ctx.arc(rx + 30 * S, cy + 3 * S, 2 * S, 0, Math.PI * 2); ctx.fill();
   for (const r of [5.5, 9]) { ctx.beginPath(); ctx.arc(rx + 30 * S, cy + 3 * S, r * S, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke(); }
   ctx.globalAlpha = 0.45; rr(ctx, rx + 44 * S, cy - 7 * S, 25 * S, 12 * S, 3.5 * S); ctx.stroke(); ctx.globalAlpha = 1;
   rr(ctx, rx + 46 * S, cy - 5 * S, 19 * S, 8 * S, 2 * S); ctx.fill(); ctx.globalAlpha = 0.45; rr(ctx, rx + 70 * S, cy - 3 * S, 1.6 * S, 4 * S, 0.8 * S); ctx.fill(); ctx.globalAlpha = 1;
 }
 function safariBar(ctx, color, x, y) { // iOS Safari's compact bottom bar: back, the address pill, more; then the home indicator
+  const light = isLight(color), fg = light ? '#111111' : '#FFFFFF';
   ctx.fillStyle = color; ctx.fillRect(x, y - 1, SW, BOT + 1);
-  ctx.fillStyle = 'rgba(0,0,0,0.28)'; ctx.fillRect(x, y - 1, SW, BOT + 1);
+  ctx.fillStyle = light ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.28)'; ctx.fillRect(x, y - 1, SW, BOT + 1);
   const cy = y + 40 * S, h = 48 * S;
-  ctx.fillStyle = 'rgba(255,255,255,0.14)';
+  ctx.fillStyle = light ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.14)';
   ctx.beginPath(); ctx.arc(x + 40 * S, cy, h / 2, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(x + SW - 40 * S, cy, h / 2, 0, Math.PI * 2); ctx.fill();
   rr(ctx, x + 72 * S, cy - h / 2, SW - 144 * S, h, h / 2); ctx.fill();
-  ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 2.6 * S; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.strokeStyle = fg; ctx.lineWidth = 2.6 * S; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   ctx.beginPath(); ctx.moveTo(x + 44 * S, cy - 8 * S); ctx.lineTo(x + 36 * S, cy); ctx.lineTo(x + 44 * S, cy + 8 * S); ctx.stroke();
-  ctx.fillStyle = '#FFFFFF'; for (const d of [-7, 0, 7]) { ctx.beginPath(); ctx.arc(x + SW - 40 * S + d * S, cy, 1.9 * S, 0, Math.PI * 2); ctx.fill(); }
+  ctx.fillStyle = fg; for (const d of [-7, 0, 7]) { ctx.beginPath(); ctx.arc(x + SW - 40 * S + d * S, cy, 1.9 * S, 0, Math.PI * 2); ctx.fill(); }
   ctx.font = `${Math.round(16 * S)}px Fig600`; ctx.textAlign = 'center'; const tw = ctx.measureText('gamenightroom.com').width, tx = x + SW / 2 + 8 * S;
   ctx.fillText('gamenightroom.com', tx, cy + 5.5 * S);
   const lx = tx - tw / 2 - 14 * S; ctx.lineWidth = 1.6 * S; rr(ctx, lx - 5 * S, cy - 2 * S, 10 * S, 8 * S, 1.6 * S); ctx.fill();
   ctx.beginPath(); ctx.arc(lx, cy - 2 * S, 3.4 * S, Math.PI, 0); ctx.stroke();
-  ctx.fillStyle = 'rgba(255,255,255,0.9)'; rr(ctx, x + SW / 2 - 67 * S, y + BOT - 13 * S, 134 * S, 5 * S, 2.5 * S); ctx.fill();
+  ctx.fillStyle = light ? 'rgba(0,0,0,0.85)' : 'rgba(255,255,255,0.9)'; rr(ctx, x + SW / 2 - 67 * S, y + BOT - 13 * S, 134 * S, 5 * S, 2.5 * S); ctx.fill();
 }
 const bx = (x) => PX + FR + x * S, by = (y) => PY + FR + TOPB + y * S;
 // the page area at time t: screens [{t, s: name, tr: 'slide'|'back'|'fade'|'cut'}]
@@ -231,26 +242,27 @@ const CLIPS = {
       { t: 2.9, eyebrow: 'STEP 2 OF 3', title: 'Friends join with the code', sub: 'They scan the QR or type it in' },
       { t: 6.9, eyebrow: 'STEP 3 OF 3', title: 'Pick a game. Everyone’s in.', sub: '27 free games, on everyone’s phone' },
     ],
-    screens: [{ t: 0, s: 'choose' }, { t: 1.95, s: 'LB5_Alone', tr: 'slide' }, { t: 4.3, s: 'LB5_Two', tr: 'cut' }, { t: 5.4, s: 'LB5_Three', tr: 'cut' }, { t: 7.9, s: 'pick', tr: 'slide' }],
+    screens: [{ t: 0, s: 'r_choose' }, { t: 1.95, s: 'r_board_alone', tr: 'slide' }, { t: 4.3, s: 'r_board_two', tr: 'cut' }, { t: 5.4, s: 'r_board_three', tr: 'cut' },
+      { t: 7.9, s: 'r_pick_pin', tr: 'slide' }, { t: 9.75, s: 'r_play_1', tr: 'fade' }, { t: 10.1, s: 'r_play_2', tr: 'fade' }, { t: 10.5, s: 'r_play_lobby', tr: 'fade' }],
     taps: [{ t: 1.55, x: 201, y: 211 }, { t: 7.5, x: 201, y: 550 }, { t: 9.35, x: 201, y: 550 }],
-    spots: [{ t0: 3.1, t1: 4.0, r: [44, 116, 314, 64], rad: 10 }],
-    pops: [{ t: 4.3, x: 229, y: 312 }, { t: 5.4, x: 59, y: 360 }],
-    sfx: [{ t: 1.55, k: 'thunk', n: 0 }, { t: 1.95, k: 'swish' }, { t: 4.3, k: 'pop' }, { t: 5.4, k: 'pop' }, { t: 7.5, k: 'thunk', n: 1 }, { t: 7.9, k: 'swish' }, { t: 9.35, k: 'thunk', n: 2 }],
-    end: { t: 10.3, title: 'Game night, sorted.', sub: 'Start a party. Friends join in seconds.', cta: 'Start a party · link in bio' },
-    fin: 14.0,
+    spots: [{ t0: 3.1, t1: 4.0, r: [48, 188, 306, 63], rad: 10 }, { t0: 10.95, t1: 12.0, r: [10, 504, 232, 78], rad: 18 }],
+    pops: [{ t: 4.3, x: 229, y: 318 }, { t: 5.4, x: 59, y: 366 }],
+    sfx: [{ t: 1.55, k: 'thunk', n: 0 }, { t: 1.95, k: 'swish' }, { t: 4.3, k: 'pop' }, { t: 5.4, k: 'pop' }, { t: 7.5, k: 'thunk', n: 1 }, { t: 7.9, k: 'swish' }, { t: 9.35, k: 'thunk', n: 2 }, { t: 9.75, k: 'whoosh' }],
+    end: { t: 12.3, title: 'Game night, sorted.', sub: 'Start a party. Friends join in seconds.', cta: 'Start a party · link in bio' },
+    fin: 16.0,
   },
   ways: {
     bg: CREAM, ink: NAVY, accent: RED,
     hook: { q: '3 ways to play GameNightRoom', sub: 'With friends, on one phone, or solo' },
     steps: [
       { t: 0, eyebrow: 'WAY 1', title: 'Everyone’s phones', sub: 'Start a party. Friends join on their own phones.' },
-      { t: 3.5, eyebrow: 'WAY 2', title: 'One phone', sub: 'Pass it around once, then play face to face.' },
-      { t: 7.0, eyebrow: 'WAY 3', title: 'Just me', sub: 'Solo games, with a new five every day.' },
+      { t: 3.5, eyebrow: 'WAY 2', title: 'One phone', sub: 'Pass the phone around, then play face to face.' },
+      { t: 7.0, eyebrow: 'WAY 3', title: 'Just me', sub: 'Games you can play on your own.' },
       { t: 10.5, eyebrow: 'COMING SOON', title: 'Online', sub: 'Play with people anywhere, any night.' },
     ],
-    screens: [{ t: 0, s: 'choose' }, { t: 1.55, s: 'LB5_Three', tr: 'slide' }, { t: 3.5, s: 'choose', tr: 'back' }, { t: 5.05, s: 'onephone', tr: 'slide' }, { t: 7.0, s: 'choose', tr: 'back' }, { t: 8.55, s: 'solo', tr: 'slide' }, { t: 10.5, s: 'choose_online', tr: 'back' }],
-    spots: [{ t0: 0.45, t1: 1.45, r: [17, 160, 368, 102] }, { t0: 3.95, t1: 4.95, r: [17, 274, 368, 102] }, { t0: 7.45, t1: 8.45, r: [17, 388, 368, 102] }, { t0: 11.0, t1: 13.4, r: [17, 502, 368, 102] }],
-    taps: [{ t: 1.15, x: 201, y: 211 }, { t: 4.65, x: 201, y: 325 }, { t: 8.15, x: 201, y: 439 }],
+    screens: [{ t: 0, s: 'r_choose' }, { t: 1.55, s: 'r_board_three', tr: 'slide' }, { t: 3.5, s: 'r_choose', tr: 'back' }, { t: 5.05, s: 'r_one', tr: 'slide' }, { t: 7.0, s: 'r_choose', tr: 'back' }, { t: 8.55, s: 'r_solo', tr: 'slide' }, { t: 10.5, s: 'r_choose_online', tr: 'back' }],
+    spots: [{ t0: 0.45, t1: 1.45, r: [16, 160, 370, 102] }, { t0: 3.95, t1: 4.95, r: [16, 277, 370, 102] }, { t0: 7.45, t1: 8.45, r: [16, 394, 370, 102] }, { t0: 11.0, t1: 13.4, r: [16, 511, 370, 102] }],
+    taps: [{ t: 1.15, x: 201, y: 211 }, { t: 4.65, x: 201, y: 328 }, { t: 8.15, x: 201, y: 445 }],
     sfx: [{ t: 1.15, k: 'thunk', n: 0 }, { t: 1.55, k: 'swish' }, { t: 3.5, k: 'swish' }, { t: 4.65, k: 'thunk', n: 1 }, { t: 5.05, k: 'swish' }, { t: 7.0, k: 'swish' }, { t: 8.15, k: 'thunk', n: 2 }, { t: 8.55, k: 'swish' }, { t: 10.5, k: 'swish' }, { t: 11.0, k: 'crown' }],
     end: { t: 13.7, title: 'However you play, it’s free', sub: '27 games · no app to download', cta: 'Play free · link in bio' },
     fin: 17.4,
