@@ -48,3 +48,18 @@ Aman (Dec 4): 12:00 is the Daily (style Q); the other slots are about the platfo
 - **Open on the prompt (Aman, Dec 4).** The Daily (style Q) and Guess it clips start with a 2.2 s prompt screen on the game's own colour, with only two things on it, both there from the first frame: the question as big as it fits in the top half (centred near y 590, up to 136 px; 3 lines, or 4 if that makes it 10% bigger without a short word alone on a line), and under it "NOW PLAYING" (Daily: "NOW PLAYING · TODAY'S DAILY") over the game's card box, 500 px wide at y 1210 (the Daily uses the Pin Drop box). No header or button. Any line reaching below y 900 stays inside x 208–872. Then a 0.4 s hand-off into the game, which runs 2.2 s late (Daily 12.0 s, Guess it 12.4 s). The loop fades back to this screen, and it is the thumbnail (offset 100 ms). The spin has no prompt screen.
 - `renderer/lids.mjs` holds the 20 approved lids (project doc "Game lids v1 (20 lids).json"); `tools-render-lids.mjs` rasterizes them with the real fonts into `assets/lids/`.
 - Media URL: use `https://raw.githubusercontent.com/gamenightroom/gamenightroom-clips/<sha>/clips/<file>` (Buffer accepts it); jsDelivr sometimes refuses a file for good.
+
+
+## New formats on test (Dec 5): `renderer/formats.mjs`
+Aman (Dec 5) kept the regular schedule exactly as it is and added one test post a day **at 17:30 PT on TikTok and Instagram** (YouTube is at Buffer's 3-a-day limit), Dec 5–10, plus an Instagram carousel at 12:00 on Dec 6. The plan, the reserved cards and the files are in `posted.json` → `formatTests`. Review on Dec 12: keep the formats that hold viewers, retire the rest.
+
+Every format keeps the shared identity: the platform header, the four characters, the Jet Age navy, the red CTA and gamenightroom.com/daily, and the lo-fi soundtrack (audio.py v6). No made-up percentages or player counts; tiers are the card's own; facts never name another right answer.
+
+- `node renderer/formats.mjs posts/<post>.json clips/<post>.mp4 --style T|F|U|L|K`, or `--style IG <outdir>` for the carousel (5 PNGs, 1080×1350). `--stills … --guides` for checks.
+- **T · Beat the clock** (11.3 s): the question and a 5-second clock, then the map: "if you said one of these" (Common), then the Legendary pick.
+- **F · Fail of the day** (10 s): Yellow drags the pin over the Legendary country, hovers, and locks in a Common one next door; "<Country> was RIGHT THERE.", then the reveal. Post fields: `drag` [{t, lon, lat}] (last point = where it locks), `lockName`, `frame` (extra lon/lat to fit), `say1`–`say3`, `oops`.
+- **U · Unfinished reveal** (9.8 s): the Common picks, then a gold "A LEGENDARY ONE · ???" card with `hint`; "Comment your guess", "Answer tomorrow". The next day posts the answer (a style Q clip of the same card).
+- **L · Tier list** (9.3 s): five rows; `tiers` {c, u, r, e: [map names]} slam in, the Legendary row counts down, then the pick.
+- **K · Obvious answers lose** (10.7 s): "For Krillion players · Obvious answers lose." `obvious` (map names) get struck through, a 3-second clock, then the Legendary pick on the map (`zoom`).
+- **IG · carousel**: hook, "Most people say…" (`slides.common`), "A little rarer…" (`slides.rarer`), "The rarest one:" with the fact, "Today's 5 are live".
+- All take the card fields plus `clip.pick`, `clip.path` (the pick's lon/lat as the last point), `clip.hook`, `clip.fact`, and optional `clip.common`/`clip.minSep`.

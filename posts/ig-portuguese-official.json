@@ -1,0 +1,87 @@
+{
+ "kind": "format",
+ "style": "IG",
+ "id": "portuguese-official",
+ "eyebrow": "Drop a pin in any country where",
+ "prompt": "Portuguese is an official language",
+ "answers": [
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "c"
+  },
+  {
+   "name": "Angola",
+   "map": "Angola",
+   "tier": "u"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "u"
+  },
+  {
+   "name": "Cape Verde",
+   "map": "Cabo Verde",
+   "tier": "r"
+  },
+  {
+   "name": "Guinea-Bissau",
+   "map": "Guinea-Bissau",
+   "tier": "e"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "map": "São Tomé and Principe",
+   "tier": "e"
+  },
+  {
+   "name": "East Timor",
+   "map": "Timor-Leste",
+   "tier": "l"
+  },
+  {
+   "name": "Equatorial Guinea",
+   "map": "Eq. Guinea",
+   "tier": "l"
+  }
+ ],
+ "fact": "About 260 million people speak Portuguese.",
+ "sub": "Most of them live outside Europe.",
+ "clip": {
+  "day": 2,
+  "slot": 4,
+  "hook": "Name a country where Portuguese is an official language",
+  "pick": "Eq. Guinea",
+  "path": [
+   {
+    "t": 0,
+    "lon": 10.4,
+    "lat": 1.6
+   }
+  ],
+  "common": [
+   "Brazil",
+   "Portugal"
+  ],
+  "minSep": 0.05,
+  "fact": "Portuguese is official there alongside Spanish and French.",
+  "slides": {
+   "common": [
+    "Brazil",
+    "Portugal"
+   ],
+   "rarer": [
+    "Angola",
+    "Mozambique",
+    "Cabo Verde"
+   ]
+  }
+ },
+ "count": 9
+}

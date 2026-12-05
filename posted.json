@@ -223,5 +223,88 @@
    },
    "note": "TikTok scheduled 17:03 once the queue freed; YouTube on Dec 8 19:00"
   }
- ]
+ ],
+ "formatTests": {
+  "about": "Aman, Dec 5: test the new faceless formats ON TOP of the regular schedule (which stays exactly as it is), one a day at 17:30 PT on TikTok and Instagram (YouTube is already at Buffer's 3-a-day limit), plus one Instagram carousel at 12:00 on Dec 6. Same identity as every other clip (platform header, the four characters, Jet Age navy, red CTA, lo-fi sound). Review on Dec 12: keep the formats that hold viewers, retire the rest. The six cards used here are reserved for these tests: don't use them for the 09:00 Daily.",
+  "slot": "17:30",
+  "channels": [
+   "tiktok",
+   "instagram"
+  ],
+  "reservedCards": [
+   "borders-russia",
+   "summer-olympics-hosts",
+   "portuguese-official",
+   "mens-world-cup-hosts",
+   "drives-on-left",
+   "mediterranean-coast"
+  ],
+  "plan": [
+   {
+    "date": "2026-12-05",
+    "slot": "17:30",
+    "style": "F",
+    "name": "Fail of the day",
+    "post": "posts/x-fail-borders-russia.json",
+    "file": "clips/x-fail-borders-russia.mp4"
+   },
+   {
+    "date": "2026-12-06",
+    "slot": "12:00",
+    "style": "IG",
+    "name": "Instagram carousel",
+    "channels": [
+     "instagram"
+    ],
+    "post": "posts/ig-portuguese-official.json",
+    "files": [
+     "clips/ig-portuguese-official-1.png",
+     "clips/ig-portuguese-official-2.png",
+     "clips/ig-portuguese-official-3.png",
+     "clips/ig-portuguese-official-4.png",
+     "clips/ig-portuguese-official-5.png"
+    ]
+   },
+   {
+    "date": "2026-12-06",
+    "slot": "17:30",
+    "style": "T",
+    "name": "Beat the clock",
+    "post": "posts/x-clock-summer-olympics-hosts.json",
+    "file": "clips/x-clock-summer-olympics-hosts.mp4"
+   },
+   {
+    "date": "2026-12-07",
+    "slot": "17:30",
+    "style": "K",
+    "name": "Obvious answers lose",
+    "post": "posts/x-obvious-mens-world-cup-hosts.json",
+    "file": "clips/x-obvious-mens-world-cup-hosts.mp4"
+   },
+   {
+    "date": "2026-12-08",
+    "slot": "17:30",
+    "style": "L",
+    "name": "Tier list",
+    "post": "posts/x-tiers-drives-on-left.json",
+    "file": "clips/x-tiers-drives-on-left.mp4"
+   },
+   {
+    "date": "2026-12-09",
+    "slot": "17:30",
+    "style": "U",
+    "name": "Unfinished reveal",
+    "post": "posts/x-mystery-mediterranean-coast.json",
+    "file": "clips/x-mystery-mediterranean-coast.mp4"
+   },
+   {
+    "date": "2026-12-10",
+    "slot": "17:30",
+    "style": "Q",
+    "name": "The answer to Dec 9's mystery",
+    "card": "cards/mediterranean-coast.json",
+    "file": "clips/q-rf-003-mediterranean-coast.mp4"
+   }
+  ]
+ }
 }

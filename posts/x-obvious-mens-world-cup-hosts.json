@@ -1,0 +1,131 @@
+{
+ "kind": "format",
+ "style": "K",
+ "id": "mens-world-cup-hosts",
+ "deck": "Sports",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that has",
+ "prompt": "Hosted the men's World Cup",
+ "answers": [
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "u"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "u"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "u"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "u"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "u"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "r"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "r"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "r"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "r"
+  },
+  {
+   "name": "UK",
+   "map": "United Kingdom",
+   "tier": "e"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "e"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "l"
+  },
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "l"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "l"
+  }
+ ],
+ "count": 19,
+ "fact": "One country has now hosted the men’s World Cup three times.",
+ "sub": "The 2026 tournament was the first shared by three hosts.",
+ "note": "Hosts through 2026. England 1966 counts as the UK.",
+ "clip": {
+  "day": 3,
+  "slot": 4,
+  "hook": "Name a country that has hosted the men’s World Cup",
+  "pick": "Chile",
+  "path": [
+   {
+    "t": 0,
+    "lon": -70.8,
+    "lat": -30
+   }
+  ],
+  "obvious": [
+   "Brazil",
+   "United States of America",
+   "Qatar",
+   "Russia"
+  ],
+  "fact": "Chile hosted the men’s World Cup in 1962.",
+  "zoom": 2.0
+ }
+}

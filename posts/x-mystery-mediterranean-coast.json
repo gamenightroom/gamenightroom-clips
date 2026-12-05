@@ -1,0 +1,145 @@
+{
+ "kind": "format",
+ "style": "U",
+ "id": "mediterranean-coast",
+ "deck": "Seas, rivers & mountains",
+ "level": 1,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Mediterranean Sea",
+ "answers": [
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "u"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "u"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "u"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "u"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "r"
+  },
+  {
+   "name": "Lebanon",
+   "map": "Lebanon",
+   "tier": "r"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "r"
+  },
+  {
+   "name": "Libya",
+   "map": "Libya",
+   "tier": "r"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "r"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "r"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "r"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "e"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "e"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "e"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "e"
+  },
+  {
+   "name": "Palestine",
+   "map": "Palestine",
+   "tier": "e"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "l"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "l"
+  }
+ ],
+ "count": 22,
+ "fact": "More than 20 countries touch the Mediterranean Sea.",
+ "sub": "Its name means “in the middle of the land.”",
+ "note": "Palestine counts through Gaza.",
+ "clip": {
+  "day": 3,
+  "slot": 5,
+  "hook": "Name a country on the Mediterranean Sea",
+  "pick": "Slovenia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 14.8,
+    "lat": 46.1
+   }
+  ],
+  "common": [
+   "Spain",
+   "Italy",
+   "Greece"
+  ],
+  "minSep": 0.05,
+  "hint": "it borders Austria, and its whole coast is under 50 km long."
+ }
+}

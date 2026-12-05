@@ -1,0 +1,127 @@
+{
+ "kind": "format",
+ "style": "T",
+ "id": "summer-olympics-hosts",
+ "eyebrow": "Drop a pin in any country that has",
+ "prompt": "Hosted the Summer Olympics",
+ "answers": [
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "UK",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "u"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "u"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "r"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "r"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "r"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "e"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "e"
+  },
+  {
+   "name": "Finland",
+   "map": "Finland",
+   "tier": "l"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "l"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "l"
+  },
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "l"
+  }
+ ],
+ "fact": "The modern Summer Olympics began in 1896.",
+ "sub": "",
+ "clip": {
+  "day": 2,
+  "slot": 2,
+  "hook": "Name a country that has hosted the Summer Olympics",
+  "pick": "Finland",
+  "path": [
+   {
+    "t": 0,
+    "lon": 25.5,
+    "lat": 63.2
+   }
+  ],
+  "fact": "Helsinki hosted the Summer Olympics in 1952.",
+  "common": [
+   "United States of America",
+   "France",
+   "Japan"
+  ],
+  "minSep": 0.05
+ },
+ "count": 19
+}
