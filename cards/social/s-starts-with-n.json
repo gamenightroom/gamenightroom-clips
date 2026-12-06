@@ -1,0 +1,79 @@
+{
+ "id": "s-starts-with-n",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with N",
+ "answers": [
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "c"
+  },
+  {
+   "name": "New Zealand",
+   "map": "New Zealand",
+   "tier": "c"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "c"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "u"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "u"
+  },
+  {
+   "name": "North Korea",
+   "map": "North Korea",
+   "tier": "u"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "r"
+  },
+  {
+   "name": "Nicaragua",
+   "map": "Nicaragua",
+   "tier": "r"
+  },
+  {
+   "name": "Nauru",
+   "map": "Nauru",
+   "tier": "e"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "e"
+  },
+  {
+   "name": "Niger",
+   "map": "Niger",
+   "tier": "l"
+  }
+ ],
+ "count": 11,
+ "fact": "Niger is the biggest country in West Africa.",
+ "sub": "Eleven countries start with N.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with N",
+  "pick": "Niger",
+  "path": [
+   {
+    "t": 0,
+    "lon": 9.33,
+    "lat": 17.41
+   }
+  ]
+ }
+}

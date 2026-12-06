@@ -1,0 +1,79 @@
+{
+ "id": "s-starts-with-a",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with A",
+ "answers": [
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "c"
+  },
+  {
+   "name": "Afghanistan",
+   "map": "Afghanistan",
+   "tier": "u"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "u"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "r"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "r"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "r"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "e"
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "map": "Antigua and Barb.",
+   "tier": "e"
+  },
+  {
+   "name": "Angola",
+   "map": "Angola",
+   "tier": "l"
+  }
+ ],
+ "count": 11,
+ "fact": "Angola is bigger than Texas and California combined.",
+ "sub": "Eleven countries start with A.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with A",
+  "pick": "Angola",
+  "path": [
+   {
+    "t": 0,
+    "lon": 17.56,
+    "lat": -12.31
+   }
+  ]
+ }
+}

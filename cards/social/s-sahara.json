@@ -1,0 +1,78 @@
+{
+ "id": "s-sahara",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Part of the Sahara",
+ "answers": [
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "c"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "c"
+  },
+  {
+   "name": "Libya",
+   "map": "Libya",
+   "tier": "c"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "c"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "u"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "u"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "r"
+  },
+  {
+   "name": "Mali",
+   "map": "Mali",
+   "tier": "r"
+  },
+  {
+   "name": "Niger",
+   "map": "Niger",
+   "tier": "r"
+  },
+  {
+   "name": "Mauritania",
+   "map": "Mauritania",
+   "tier": "l"
+  }
+ ],
+ "count": 10,
+ "fact": "Mauritania's Eye of the Sahara can be seen from space.",
+ "sub": "The Sahara covers parts of ten countries.",
+ "note": "W. Sahara counts as Morocco, as in the Daily.",
+ "clip": {
+  "hook": "Name a country in the Sahara",
+  "pick": "Mauritania",
+  "path": [
+   {
+    "t": 0,
+    "lon": -10.37,
+    "lat": 20.22
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Mauritania",
+  "lockName": "Algeria"
+ }
+}

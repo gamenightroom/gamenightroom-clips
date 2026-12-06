@@ -1,0 +1,54 @@
+{
+ "id": "s-uses-pound",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country whose money is",
+ "prompt": "The pound",
+ "answers": [
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "c"
+  },
+  {
+   "name": "Lebanon",
+   "map": "Lebanon",
+   "tier": "r"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "r"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "South Sudan",
+   "map": "S. Sudan",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "South Sudan is the world's newest country, independent since 2011.",
+ "sub": "Six countries call their money the pound.",
+ "note": "British territories with their own pound (Gibraltar, the Falklands) count as the UK.",
+ "clip": {
+  "hook": "Name a country that uses the pound",
+  "pick": "S. Sudan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 30.25,
+    "lat": 7.31
+   }
+  ]
+ }
+}

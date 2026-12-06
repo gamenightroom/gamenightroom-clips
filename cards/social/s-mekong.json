@@ -1,0 +1,58 @@
+{
+ "id": "s-mekong",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Mekong River",
+ "answers": [
+  {
+   "name": "Thailand",
+   "map": "Thailand",
+   "tier": "c"
+  },
+  {
+   "name": "Vietnam",
+   "map": "Vietnam",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "u"
+  },
+  {
+   "name": "Laos",
+   "map": "Laos",
+   "tier": "u"
+  },
+  {
+   "name": "Cambodia",
+   "map": "Cambodia",
+   "tier": "u"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "The Mekong forms part of Myanmar's eastern border.",
+ "sub": "The Mekong flows through six countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country on the Mekong River",
+  "pick": "Myanmar",
+  "path": [
+   {
+    "t": 0,
+    "lon": 96.49,
+    "lat": 21.15
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Myanmar",
+  "lockName": "Thailand"
+ }
+}

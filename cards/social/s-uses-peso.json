@@ -1,0 +1,64 @@
+{
+ "id": "s-uses-peso",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country whose money is",
+ "prompt": "The peso",
+ "answers": [
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "c"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "u"
+  },
+  {
+   "name": "Cuba",
+   "map": "Cuba",
+   "tier": "u"
+  },
+  {
+   "name": "Dominican Republic",
+   "map": "Dominican Rep.",
+   "tier": "r"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "r"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "l"
+  }
+ ],
+ "count": 8,
+ "fact": "The Philippines still uses the peso, from its Spanish past.",
+ "sub": "Eight countries call their money the peso.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that uses the peso",
+  "pick": "Philippines",
+  "path": [
+   {
+    "t": 0,
+    "lon": 121.42,
+    "lat": 15.95
+   }
+  ]
+ }
+}

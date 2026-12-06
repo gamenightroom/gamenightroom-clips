@@ -1,0 +1,68 @@
+{
+ "id": "s-ancient-pyramids",
+ "deck": "Animals & ancient places",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Ancient pyramids",
+ "answers": [
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "c"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Guatemala",
+   "map": "Guatemala",
+   "tier": "u"
+  },
+  {
+   "name": "Belize",
+   "map": "Belize",
+   "tier": "r"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "r"
+  },
+  {
+   "name": "Honduras",
+   "map": "Honduras",
+   "tier": "e"
+  },
+  {
+   "name": "El Salvador",
+   "map": "El Salvador",
+   "tier": "e"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "l"
+  }
+ ],
+ "count": 8,
+ "fact": "Sudan has more ancient pyramids than Egypt.",
+ "sub": "Ancient pyramids stand in Africa and the Americas.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country with ancient pyramids",
+  "pick": "Sudan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 29.91,
+    "lat": 15.97
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Sudan",
+  "lockName": "Egypt"
+ }
+}

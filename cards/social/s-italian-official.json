@@ -1,0 +1,48 @@
+{
+ "id": "s-italian-official",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country where",
+ "prompt": "Italian is an official language",
+ "answers": [
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "c"
+  },
+  {
+   "name": "Vatican City",
+   "map": "Vatican",
+   "tier": "e"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "l"
+  }
+ ],
+ "count": 4,
+ "fact": "San Marino is the world's oldest republic.",
+ "sub": "Italian is official in four countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country where Italian is official",
+  "pick": "San Marino",
+  "path": [
+   {
+    "t": 0,
+    "lon": 12.46,
+    "lat": 43.94
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "San Marino",
+  "lockName": "Italy"
+ }
+}

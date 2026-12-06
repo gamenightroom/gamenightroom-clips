@@ -1,0 +1,48 @@
+{
+ "id": "s-borders-belgium",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Belgium",
+ "answers": [
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "c"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "l"
+  }
+ ],
+ "count": 4,
+ "fact": "Luxembourg is the world's only grand duchy.",
+ "sub": "Belgium has four neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders Belgium",
+  "pick": "Luxembourg",
+  "path": [
+   {
+    "t": 0,
+    "lon": 6.07,
+    "lat": 49.77
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Luxembourg",
+  "lockName": "France"
+ }
+}

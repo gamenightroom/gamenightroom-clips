@@ -1,0 +1,59 @@
+{
+ "id": "s-starts-with-u",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with U",
+ "answers": [
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "c"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "United States",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "United Arab Emirates",
+   "map": "United Arab Emirates",
+   "tier": "u"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "u"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "r"
+  },
+  {
+   "name": "Uzbekistan",
+   "map": "Uzbekistan",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Uzbekistan is home to Samarkand, an ancient Silk Road city.",
+ "sub": "Seven countries start with U.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with U",
+  "pick": "Uzbekistan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 63.29,
+    "lat": 41.78
+   }
+  ]
+ }
+}

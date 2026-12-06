@@ -1,0 +1,74 @@
+{
+ "id": "s-starts-with-p",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with P",
+ "answers": [
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "c"
+  },
+  {
+   "name": "Poland",
+   "map": "Poland",
+   "tier": "c"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "c"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "u"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "u"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "u"
+  },
+  {
+   "name": "Paraguay",
+   "map": "Paraguay",
+   "tier": "r"
+  },
+  {
+   "name": "Palau",
+   "map": "Palau",
+   "tier": "e"
+  },
+  {
+   "name": "Palestine",
+   "map": "Palestine",
+   "tier": "e"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "l"
+  }
+ ],
+ "count": 10,
+ "fact": "Papua New Guinea has over 800 languages, more than any other country.",
+ "sub": "Ten countries start with P.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with P",
+  "pick": "Papua New Guinea",
+  "path": [
+   {
+    "t": 0,
+    "lon": 144.23,
+    "lat": -6.6
+   }
+  ]
+ }
+}

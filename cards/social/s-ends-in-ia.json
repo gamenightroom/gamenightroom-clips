@@ -1,0 +1,224 @@
+{
+ "id": "s-ends-in-ia",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Ends in \"-ia\"",
+ "answers": [
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "u"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "u"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "u"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "u"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "u"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "r"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "r"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "r"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "r"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "r"
+  },
+  {
+   "name": "Romania",
+   "map": "Romania",
+   "tier": "r"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "r"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "r"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "r"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "e"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "e"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "e"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "e"
+  },
+  {
+   "name": "Cambodia",
+   "map": "Cambodia",
+   "tier": "e"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "e"
+  },
+  {
+   "name": "Estonia",
+   "map": "Estonia",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "e"
+  },
+  {
+   "name": "Latvia",
+   "map": "Latvia",
+   "tier": "e"
+  },
+  {
+   "name": "Liberia",
+   "map": "Liberia",
+   "tier": "e"
+  },
+  {
+   "name": "Lithuania",
+   "map": "Lithuania",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritania",
+   "map": "Mauritania",
+   "tier": "e"
+  },
+  {
+   "name": "Micronesia",
+   "map": "Micronesia",
+   "tier": "e"
+  },
+  {
+   "name": "Mongolia",
+   "map": "Mongolia",
+   "tier": "e"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Lucia",
+   "map": "Saint Lucia",
+   "tier": "e"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "e"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "e"
+  },
+  {
+   "name": "Somalia",
+   "map": "Somalia",
+   "tier": "e"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "e"
+  },
+  {
+   "name": "Zambia",
+   "map": "Zambia",
+   "tier": "e"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "l"
+  }
+ ],
+ "count": 40,
+ "fact": "Namibia is home to the Namib, the oldest desert on Earth.",
+ "sub": "Almost 40 countries end in -ia.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that ends in \"-ia\"",
+  "pick": "Namibia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 17.2,
+    "lat": -22.07
+   }
+  ]
+ }
+}

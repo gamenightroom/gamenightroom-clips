@@ -1,0 +1,159 @@
+{
+ "id": "s-eurovision-winners",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Has won Eurovision",
+ "answers": [
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "c"
+  },
+  {
+   "name": "Ireland",
+   "map": "Ireland",
+   "tier": "u"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "u"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "u"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "u"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "u"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "u"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "u"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "u"
+  },
+  {
+   "name": "Finland",
+   "map": "Finland",
+   "tier": "u"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "u"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "r"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "r"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "r"
+  },
+  {
+   "name": "Estonia",
+   "map": "Estonia",
+   "tier": "r"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "r"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "r"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "r"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "r"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "e"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "e"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "e"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Latvia",
+   "map": "Latvia",
+   "tier": "l"
+  }
+ ],
+ "count": 27,
+ "fact": "Latvia won Eurovision in 2002.",
+ "sub": "27 countries have won, through Bulgaria in 2026.",
+ "note": "Yugoslavia's 1989 win isn't a country today.",
+ "clip": {
+  "hook": "Name a country that has won Eurovision",
+  "pick": "Latvia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 24.92,
+    "lat": 56.86
+   }
+  ]
+ }
+}

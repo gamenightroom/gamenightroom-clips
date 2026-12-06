@@ -1,0 +1,58 @@
+{
+ "id": "s-german-official",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country where",
+ "prompt": "German is an official language",
+ "answers": [
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "c"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "c"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "r"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "e"
+  },
+  {
+   "name": "Liechtenstein",
+   "map": "Liechtenstein",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Liechtenstein is one of only two doubly landlocked countries.",
+ "sub": "German is official in six countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country where German is official",
+  "pick": "Liechtenstein",
+  "path": [
+   {
+    "t": 0,
+    "lon": 9.54,
+    "lat": 47.14
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Liechtenstein",
+  "lockName": "Switzerland"
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "id": "s-borders-argentina",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Argentina",
+ "answers": [
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "u"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "r"
+  },
+  {
+   "name": "Paraguay",
+   "map": "Paraguay",
+   "tier": "l"
+  }
+ ],
+ "count": 5,
+ "fact": "Paraguay is one of only two landlocked countries in South America.",
+ "sub": "Argentina has five neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders Argentina",
+  "pick": "Paraguay",
+  "path": [
+   {
+    "t": 0,
+    "lon": -58.44,
+    "lat": -23.21
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Paraguay",
+  "lockName": "Brazil"
+ }
+}

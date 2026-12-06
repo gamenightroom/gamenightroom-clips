@@ -1,0 +1,83 @@
+{
+ "id": "s-borders-france",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "France",
+ "answers": [
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "u"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "u"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "r"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "r"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "e"
+  },
+  {
+   "name": "Suriname",
+   "map": "Suriname",
+   "tier": "e"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "e"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "l"
+  }
+ ],
+ "count": 11,
+ "fact": "France's longest land border is with Brazil, through French Guiana.",
+ "sub": "France has neighbors on three continents.",
+ "note": "Brazil and Suriname via French Guiana; the Netherlands via Saint Martin.",
+ "clip": {
+  "hook": "Name a country that borders France",
+  "pick": "Brazil",
+  "path": [
+   {
+    "t": 0,
+    "lon": -53.24,
+    "lat": -10.69
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Luxembourg",
+  "lockName": "Germany"
+ }
+}

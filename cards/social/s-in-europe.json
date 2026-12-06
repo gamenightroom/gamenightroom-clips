@@ -1,0 +1,279 @@
+{
+ "id": "s-in-europe",
+ "deck": "Regions",
+ "social": true,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In Europe",
+ "answers": [
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "u"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "u"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "u"
+  },
+  {
+   "name": "Ireland",
+   "map": "Ireland",
+   "tier": "u"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "u"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "u"
+  },
+  {
+   "name": "Poland",
+   "map": "Poland",
+   "tier": "u"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "u"
+  },
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "u"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "u"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "r"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "r"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "r"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "r"
+  },
+  {
+   "name": "Finland",
+   "map": "Finland",
+   "tier": "r"
+  },
+  {
+   "name": "Hungary",
+   "map": "Hungary",
+   "tier": "r"
+  },
+  {
+   "name": "Iceland",
+   "map": "Iceland",
+   "tier": "r"
+  },
+  {
+   "name": "Romania",
+   "map": "Romania",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "r"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "r"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "r"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "r"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "e"
+  },
+  {
+   "name": "Belarus",
+   "map": "Belarus",
+   "tier": "e"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "e"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "e"
+  },
+  {
+   "name": "Estonia",
+   "map": "Estonia",
+   "tier": "e"
+  },
+  {
+   "name": "Latvia",
+   "map": "Latvia",
+   "tier": "e"
+  },
+  {
+   "name": "Lithuania",
+   "map": "Lithuania",
+   "tier": "e"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "e"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "e"
+  },
+  {
+   "name": "Moldova",
+   "map": "Moldova",
+   "tier": "e"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "e"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "e"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "e"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "e"
+  },
+  {
+   "name": "Vatican City",
+   "map": "Vatican",
+   "tier": "e"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "e"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "e"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Kazakhstan",
+   "map": "Kazakhstan",
+   "tier": "e"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "l"
+  },
+  {
+   "name": "Kosovo",
+   "map": "Kosovo",
+   "tier": "l"
+  },
+  {
+   "name": "Liechtenstein",
+   "map": "Liechtenstein",
+   "tier": "l"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "l"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "l"
+  }
+ ],
+ "count": 51,
+ "fact": "Montenegro uses the euro without being in the EU.",
+ "sub": "Europe has about 45 countries, depending on how you count.",
+ "note": "Countries partly in Europe (Turkey, Georgia, Armenia, Azerbaijan, Kazakhstan, Cyprus) count.",
+ "clip": {
+  "hook": "Name a country in Europe",
+  "pick": "Montenegro",
+  "path": [
+   {
+    "t": 0,
+    "lon": 19.24,
+    "lat": 42.79
+   }
+  ]
+ }
+}

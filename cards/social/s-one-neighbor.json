@@ -1,0 +1,99 @@
+{
+ "id": "s-one-neighbor",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Only one other country",
+ "answers": [
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "c"
+  },
+  {
+   "name": "Ireland",
+   "map": "Ireland",
+   "tier": "c"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "c"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "u"
+  },
+  {
+   "name": "Haiti",
+   "map": "Haiti",
+   "tier": "u"
+  },
+  {
+   "name": "Dominican Republic",
+   "map": "Dominican Rep.",
+   "tier": "u"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "r"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "r"
+  },
+  {
+   "name": "Vatican City",
+   "map": "Vatican",
+   "tier": "r"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "r"
+  },
+  {
+   "name": "Lesotho",
+   "map": "Lesotho",
+   "tier": "e"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "e"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "e"
+  },
+  {
+   "name": "Timor-Leste",
+   "map": "Timor-Leste",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "l"
+  }
+ ],
+ "count": 15,
+ "fact": "The Gambia is the smallest country on mainland Africa.",
+ "sub": "Land borders only.",
+ "note": "Canada now has two land neighbors (the US and Denmark, on Hans Island), and the UK touches Spain at Gibraltar.",
+ "clip": {
+  "hook": "Name a country with just one neighbor",
+  "pick": "Gambia",
+  "path": [
+   {
+    "t": 0,
+    "lon": -15.4,
+    "lat": 13.45
+   }
+  ]
+ }
+}

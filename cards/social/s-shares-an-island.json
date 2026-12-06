@@ -1,0 +1,104 @@
+{
+ "id": "s-shares-an-island",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Shares an island with another country",
+ "answers": [
+  {
+   "name": "Haiti",
+   "map": "Haiti",
+   "tier": "c"
+  },
+  {
+   "name": "Dominican Republic",
+   "map": "Dominican Rep.",
+   "tier": "c"
+  },
+  {
+   "name": "Ireland",
+   "map": "Ireland",
+   "tier": "c"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "u"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "u"
+  },
+  {
+   "name": "Timor-Leste",
+   "map": "Timor-Leste",
+   "tier": "r"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "r"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "r"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "e"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "e"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "e"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "e"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "e"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "e"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "l"
+  }
+ ],
+ "count": 16,
+ "fact": "Argentina shares Tierra del Fuego, the island at the tip of South America.",
+ "sub": "Some islands have a border running through them.",
+ "note": "Cyprus with the UK's bases; Canada and Denmark on Hans Island; the Netherlands and France on Saint Martin.",
+ "clip": {
+  "hook": "Name a country that shares an island",
+  "pick": "Argentina",
+  "path": [
+   {
+    "t": 0,
+    "lon": -67.8,
+    "lat": -54.2
+   }
+  ]
+ }
+}

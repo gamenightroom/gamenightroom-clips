@@ -1,0 +1,148 @@
+{
+ "id": "s-caribbean-sea",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Caribbean Sea",
+ "answers": [
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Cuba",
+   "map": "Cuba",
+   "tier": "c"
+  },
+  {
+   "name": "Jamaica",
+   "map": "Jamaica",
+   "tier": "c"
+  },
+  {
+   "name": "Costa Rica",
+   "map": "Costa Rica",
+   "tier": "u"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "u"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "u"
+  },
+  {
+   "name": "Venezuela",
+   "map": "Venezuela",
+   "tier": "u"
+  },
+  {
+   "name": "Haiti",
+   "map": "Haiti",
+   "tier": "u"
+  },
+  {
+   "name": "Dominican Republic",
+   "map": "Dominican Rep.",
+   "tier": "u"
+  },
+  {
+   "name": "Belize",
+   "map": "Belize",
+   "tier": "r"
+  },
+  {
+   "name": "Honduras",
+   "map": "Honduras",
+   "tier": "r"
+  },
+  {
+   "name": "Nicaragua",
+   "map": "Nicaragua",
+   "tier": "r"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "map": "Trinidad and Tobago",
+   "tier": "r"
+  },
+  {
+   "name": "Grenada",
+   "map": "Grenada",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "map": "St. Vin. and Gren.",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Lucia",
+   "map": "Saint Lucia",
+   "tier": "e"
+  },
+  {
+   "name": "Dominica",
+   "map": "Dominica",
+   "tier": "e"
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "map": "Antigua and Barb.",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "map": "St. Kitts and Nevis",
+   "tier": "e"
+  },
+  {
+   "name": "United States",
+   "map": "United States of America",
+   "tier": "e"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "e"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "e"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "e"
+  },
+  {
+   "name": "Guatemala",
+   "map": "Guatemala",
+   "tier": "l"
+  }
+ ],
+ "count": 24,
+ "fact": "Guatemala has coasts on both the Pacific and the Caribbean.",
+ "sub": "The Caribbean touches over 20 countries and territories.",
+ "note": "The US, UK, France and the Netherlands count through their Caribbean islands. The Bahamas and Barbados sit in the Atlantic, so they don't count.",
+ "clip": {
+  "hook": "Name a country on the Caribbean Sea",
+  "pick": "Guatemala",
+  "path": [
+   {
+    "t": 0,
+    "lon": -90.37,
+    "lat": 15.69
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Guatemala",
+  "lockName": "Mexico"
+ }
+}

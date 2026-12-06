@@ -1,0 +1,159 @@
+{
+ "id": "s-starts-with-s",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with S",
+ "answers": [
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "c"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "c"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "u"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "u"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "u"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "u"
+  },
+  {
+   "name": "Senegal",
+   "map": "Senegal",
+   "tier": "r"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "r"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "r"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "r"
+  },
+  {
+   "name": "Somalia",
+   "map": "Somalia",
+   "tier": "r"
+  },
+  {
+   "name": "Sri Lanka",
+   "map": "Sri Lanka",
+   "tier": "r"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "r"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "r"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "map": "St. Kitts and Nevis",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Lucia",
+   "map": "Saint Lucia",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "map": "St. Vin. and Gren.",
+   "tier": "e"
+  },
+  {
+   "name": "Samoa",
+   "map": "Samoa",
+   "tier": "e"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "e"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "map": "São Tomé and Principe",
+   "tier": "e"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Sierra Leone",
+   "map": "Sierra Leone",
+   "tier": "e"
+  },
+  {
+   "name": "South Sudan",
+   "map": "S. Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "Suriname",
+   "map": "Suriname",
+   "tier": "e"
+  },
+  {
+   "name": "Solomon Islands",
+   "map": "Solomon Is.",
+   "tier": "l"
+  }
+ ],
+ "count": 27,
+ "fact": "The Solomon Islands are made up of almost 1,000 islands.",
+ "sub": "More countries start with S than any other letter.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with S",
+  "pick": "Solomon Is.",
+  "path": [
+   {
+    "t": 0,
+    "lon": 160.17,
+    "lat": -9.62
+   }
+  ]
+ }
+}

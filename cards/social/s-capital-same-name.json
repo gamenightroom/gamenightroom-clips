@@ -1,0 +1,84 @@
+{
+ "id": "s-capital-same-name",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country whose capital",
+ "prompt": "Has the same name as the country",
+ "answers": [
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "c"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "u"
+  },
+  {
+   "name": "Guatemala",
+   "map": "Guatemala",
+   "tier": "u"
+  },
+  {
+   "name": "Kuwait",
+   "map": "Kuwait",
+   "tier": "u"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "r"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "r"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "e"
+  },
+  {
+   "name": "Vatican City",
+   "map": "Vatican",
+   "tier": "e"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "e"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "map": "São Tomé and Principe",
+   "tier": "e"
+  },
+  {
+   "name": "Djibouti",
+   "map": "Djibouti",
+   "tier": "l"
+  }
+ ],
+ "count": 12,
+ "fact": "Djibouti sits where the Red Sea meets the Gulf of Aden.",
+ "sub": "Like Mexico City in Mexico.",
+ "note": "Andorra la Vella and São Tomé count.",
+ "clip": {
+  "hook": "Name a country whose capital has the same name",
+  "pick": "Djibouti",
+  "path": [
+   {
+    "t": 0,
+    "lon": 42.56,
+    "lat": 11.75
+   }
+  ]
+ }
+}

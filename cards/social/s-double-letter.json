@@ -1,0 +1,79 @@
+{
+ "id": "s-double-letter",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "A double letter in its name",
+ "answers": [
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "c"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "c"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "u"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "r"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "e"
+  },
+  {
+   "name": "Marshall Islands",
+   "map": "Marshall Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "map": "St. Kitts and Nevis",
+   "tier": "e"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Sierra Leone",
+   "map": "Sierra Leone",
+   "tier": "e"
+  },
+  {
+   "name": "Guinea-Bissau",
+   "map": "Guinea-Bissau",
+   "tier": "l"
+  }
+ ],
+ "count": 11,
+ "fact": "Guinea-Bissau is named after its capital, Bissau.",
+ "sub": "Like the two E's in Greece.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country with a double letter",
+  "pick": "Guinea-Bissau",
+  "path": [
+   {
+    "t": 0,
+    "lon": -14.92,
+    "lat": 12.06
+   }
+  ]
+ }
+}

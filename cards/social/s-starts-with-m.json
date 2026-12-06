@@ -1,0 +1,119 @@
+{
+ "id": "s-starts-with-m",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with M",
+ "answers": [
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "c"
+  },
+  {
+   "name": "Madagascar",
+   "map": "Madagascar",
+   "tier": "u"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "u"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "u"
+  },
+  {
+   "name": "Mongolia",
+   "map": "Mongolia",
+   "tier": "u"
+  },
+  {
+   "name": "Maldives",
+   "map": "Maldives",
+   "tier": "r"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "r"
+  },
+  {
+   "name": "Moldova",
+   "map": "Moldova",
+   "tier": "r"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "r"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "r"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "r"
+  },
+  {
+   "name": "Mali",
+   "map": "Mali",
+   "tier": "e"
+  },
+  {
+   "name": "Marshall Islands",
+   "map": "Marshall Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritania",
+   "map": "Mauritania",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritius",
+   "map": "Mauritius",
+   "tier": "e"
+  },
+  {
+   "name": "Micronesia",
+   "map": "Micronesia",
+   "tier": "e"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "e"
+  },
+  {
+   "name": "Malawi",
+   "map": "Malawi",
+   "tier": "l"
+  }
+ ],
+ "count": 19,
+ "fact": "Lake Malawi has more fish species than any other lake.",
+ "sub": "Eighteen countries start with M.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with M",
+  "pick": "Malawi",
+  "path": [
+   {
+    "t": 0,
+    "lon": 34.28,
+    "lat": -13.21
+   }
+  ]
+ }
+}

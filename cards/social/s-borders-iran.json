@@ -1,0 +1,63 @@
+{
+ "id": "s-borders-iran",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Iran",
+ "answers": [
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "c"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "c"
+  },
+  {
+   "name": "Afghanistan",
+   "map": "Afghanistan",
+   "tier": "c"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "c"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "r"
+  },
+  {
+   "name": "Turkmenistan",
+   "map": "Turkmenistan",
+   "tier": "r"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Armenia was the first country to make Christianity its state religion.",
+ "sub": "Iran has seven land neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders Iran",
+  "pick": "Armenia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 44.94,
+    "lat": 40.29
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Armenia",
+  "lockName": "Turkey"
+ }
+}

@@ -1,0 +1,59 @@
+{
+ "id": "s-borders-poland",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Poland",
+ "answers": [
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "c"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "u"
+  },
+  {
+   "name": "Belarus",
+   "map": "Belarus",
+   "tier": "u"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "r"
+  },
+  {
+   "name": "Lithuania",
+   "map": "Lithuania",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Poland borders Russia through Kaliningrad, a Russian exclave on the Baltic Sea.",
+ "sub": "Poland has seven neighbors.",
+ "note": "Russia via Kaliningrad; the pin lands there.",
+ "clip": {
+  "hook": "Name a country that borders Poland",
+  "pick": "Russia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 20.8,
+    "lat": 54.7
+   }
+  ]
+ }
+}

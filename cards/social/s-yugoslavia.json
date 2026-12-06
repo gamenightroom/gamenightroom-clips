@@ -1,0 +1,63 @@
+{
+ "id": "s-yugoslavia",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Was part of Yugoslavia",
+ "answers": [
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "c"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "c"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "u"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "u"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "r"
+  },
+  {
+   "name": "Kosovo",
+   "map": "Kosovo",
+   "tier": "e"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "North Macedonia changed its name in 2019.",
+ "sub": "Seven countries came out of Yugoslavia.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that was in Yugoslavia",
+  "pick": "Macedonia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 21.68,
+    "lat": 41.6
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Macedonia",
+  "lockName": "Serbia"
+ }
+}

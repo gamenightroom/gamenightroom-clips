@@ -1,0 +1,49 @@
+{
+ "id": "s-borders-spain",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Spain",
+ "answers": [
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "e"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "e"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "l"
+  }
+ ],
+ "count": 5,
+ "fact": "Spain has two cities on the African coast, Ceuta and Melilla.",
+ "sub": "Spain has five neighbors.",
+ "note": "Morocco via Ceuta and Melilla; the UK via Gibraltar.",
+ "clip": {
+  "hook": "Name a country that borders Spain",
+  "pick": "Morocco",
+  "path": [
+   {
+    "t": 0,
+    "lon": -8.73,
+    "lat": 29.77
+   }
+  ]
+ }
+}

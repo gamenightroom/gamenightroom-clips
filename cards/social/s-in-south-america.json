@@ -1,0 +1,88 @@
+{
+ "id": "s-in-south-america",
+ "deck": "Regions",
+ "social": true,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In South America",
+ "answers": [
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "u"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "u"
+  },
+  {
+   "name": "Venezuela",
+   "map": "Venezuela",
+   "tier": "u"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "r"
+  },
+  {
+   "name": "Ecuador",
+   "map": "Ecuador",
+   "tier": "r"
+  },
+  {
+   "name": "Paraguay",
+   "map": "Paraguay",
+   "tier": "r"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "r"
+  },
+  {
+   "name": "Guyana",
+   "map": "Guyana",
+   "tier": "l"
+  },
+  {
+   "name": "Suriname",
+   "map": "Suriname",
+   "tier": "l"
+  }
+ ],
+ "count": 12,
+ "fact": "Guyana is the only South American country where English is official.",
+ "sub": "South America has 12 countries.",
+ "note": "French Guiana is part of France, so it doesn't count here.",
+ "clip": {
+  "hook": "Name a country in South America",
+  "pick": "Guyana",
+  "path": [
+   {
+    "t": 0,
+    "lon": -58.98,
+    "lat": 4.79
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Guyana",
+  "lockName": "Brazil"
+ }
+}

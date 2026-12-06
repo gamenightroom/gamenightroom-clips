@@ -1,0 +1,39 @@
+{
+ "id": "s-borders-netherlands",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "the Netherlands",
+ "answers": [
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "l"
+  }
+ ],
+ "count": 3,
+ "fact": "The Netherlands and France share a border on the Caribbean island of Saint Martin.",
+ "sub": "Only three countries touch the Netherlands.",
+ "note": "France via Saint Martin (the reveal shows mainland France; the fact explains).",
+ "clip": {
+  "hook": "Name a country that borders the Netherlands",
+  "pick": "France",
+  "path": [
+   {
+    "t": 0,
+    "lon": 2.46,
+    "lat": 46.57
+   }
+  ]
+ }
+}

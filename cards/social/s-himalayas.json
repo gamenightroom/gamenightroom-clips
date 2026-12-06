@@ -1,0 +1,53 @@
+{
+ "id": "s-himalayas",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country in",
+ "prompt": "The Himalayas",
+ "answers": [
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "u"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "l"
+  }
+ ],
+ "count": 5,
+ "fact": "The Himalayas end in the west at Nanga Parbat, in Pakistan.",
+ "sub": "The Himalayas cross five countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country in the Himalayas",
+  "pick": "Pakistan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 69.17,
+    "lat": 29.88
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Pakistan",
+  "lockName": "India"
+ }
+}

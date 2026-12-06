@@ -1,0 +1,89 @@
+{
+ "id": "s-in-oceania",
+ "deck": "Regions",
+ "social": true,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In Oceania",
+ "answers": [
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "New Zealand",
+   "map": "New Zealand",
+   "tier": "c"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "u"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "u"
+  },
+  {
+   "name": "Samoa",
+   "map": "Samoa",
+   "tier": "r"
+  },
+  {
+   "name": "Tonga",
+   "map": "Tonga",
+   "tier": "r"
+  },
+  {
+   "name": "Solomon Islands",
+   "map": "Solomon Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Kiribati",
+   "map": "Kiribati",
+   "tier": "e"
+  },
+  {
+   "name": "Marshall Islands",
+   "map": "Marshall Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Micronesia",
+   "map": "Micronesia",
+   "tier": "e"
+  },
+  {
+   "name": "Nauru",
+   "map": "Nauru",
+   "tier": "e"
+  },
+  {
+   "name": "Palau",
+   "map": "Palau",
+   "tier": "e"
+  },
+  {
+   "name": "Vanuatu",
+   "map": "Vanuatu",
+   "tier": "l"
+  }
+ ],
+ "count": 13,
+ "fact": "Vanuatu is made up of about 80 islands.",
+ "sub": "Oceania has 14 countries.",
+ "note": "Tuvalu is a right answer but has no shape on the map.",
+ "clip": {
+  "hook": "Name a country in Oceania",
+  "pick": "Vanuatu",
+  "path": [
+   {
+    "t": 0,
+    "lon": 166.85,
+    "lat": -15.23
+   }
+  ]
+ }
+}

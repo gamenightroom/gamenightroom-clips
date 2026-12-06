@@ -1,0 +1,74 @@
+{
+ "id": "s-four-letters",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Only 4 letters in its name",
+ "answers": [
+  {
+   "name": "Cuba",
+   "map": "Cuba",
+   "tier": "c"
+  },
+  {
+   "name": "Iran",
+   "map": "Iran",
+   "tier": "c"
+  },
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "c"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "c"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "u"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "u"
+  },
+  {
+   "name": "Laos",
+   "map": "Laos",
+   "tier": "r"
+  },
+  {
+   "name": "Mali",
+   "map": "Mali",
+   "tier": "r"
+  },
+  {
+   "name": "Oman",
+   "map": "Oman",
+   "tier": "r"
+  },
+  {
+   "name": "Togo",
+   "map": "Togo",
+   "tier": "l"
+  }
+ ],
+ "count": 10,
+ "fact": "Togo is less than 100 miles wide.",
+ "sub": "Ten countries have four-letter names.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country with only 4 letters",
+  "pick": "Togo",
+  "path": [
+   {
+    "t": 0,
+    "lon": 0.96,
+    "lat": 8.52
+   }
+  ]
+ }
+}

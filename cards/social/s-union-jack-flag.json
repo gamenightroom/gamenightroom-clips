@@ -1,0 +1,44 @@
+{
+ "id": "s-union-jack-flag",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "The Union Jack on its flag",
+ "answers": [
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "New Zealand",
+   "map": "New Zealand",
+   "tier": "c"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "l"
+  }
+ ],
+ "count": 4,
+ "fact": "Fiji is one of the few countries that still has the Union Jack on its flag.",
+ "sub": "Only a handful of flags still carry it.",
+ "note": "Tuvalu is a right answer but has no shape on the map.",
+ "clip": {
+  "hook": "Name a country whose flag has the Union Jack",
+  "pick": "Fiji",
+  "path": [
+   {
+    "t": 0,
+    "lon": 177.97,
+    "lat": -17.82
+   }
+  ]
+ }
+}

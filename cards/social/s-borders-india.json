@@ -1,0 +1,58 @@
+{
+ "id": "s-borders-india",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "India",
+ "answers": [
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "u"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "u"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "r"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Bhutan was one of the last countries to get TV, in 1999.",
+ "sub": "India has six neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders India",
+  "pick": "Bhutan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 90.4,
+    "lat": 27.41
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Bhutan",
+  "lockName": "China"
+ }
+}

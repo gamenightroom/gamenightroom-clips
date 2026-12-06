@@ -1,0 +1,54 @@
+{
+ "id": "s-borders-afghanistan",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Afghanistan",
+ "answers": [
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "c"
+  },
+  {
+   "name": "Iran",
+   "map": "Iran",
+   "tier": "c"
+  },
+  {
+   "name": "Turkmenistan",
+   "map": "Turkmenistan",
+   "tier": "r"
+  },
+  {
+   "name": "Uzbekistan",
+   "map": "Uzbekistan",
+   "tier": "r"
+  },
+  {
+   "name": "Tajikistan",
+   "map": "Tajikistan",
+   "tier": "r"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Afghanistan and China share a short border high in the Pamir Mountains.",
+ "sub": "Afghanistan has six neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders Afghanistan",
+  "pick": "China",
+  "path": [
+   {
+    "t": 0,
+    "lon": 75.2,
+    "lat": 37.2
+   }
+  ]
+ }
+}

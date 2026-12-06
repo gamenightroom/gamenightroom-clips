@@ -1,0 +1,229 @@
+{
+ "id": "s-pacific-ocean",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Pacific Ocean",
+ "answers": [
+  {
+   "name": "United States",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "c"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "u"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "u"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "u"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "u"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "u"
+  },
+  {
+   "name": "New Zealand",
+   "map": "New Zealand",
+   "tier": "u"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "r"
+  },
+  {
+   "name": "Ecuador",
+   "map": "Ecuador",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "r"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Vietnam",
+   "map": "Vietnam",
+   "tier": "r"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "r"
+  },
+  {
+   "name": "Guatemala",
+   "map": "Guatemala",
+   "tier": "e"
+  },
+  {
+   "name": "El Salvador",
+   "map": "El Salvador",
+   "tier": "e"
+  },
+  {
+   "name": "Nicaragua",
+   "map": "Nicaragua",
+   "tier": "e"
+  },
+  {
+   "name": "Costa Rica",
+   "map": "Costa Rica",
+   "tier": "e"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "e"
+  },
+  {
+   "name": "Taiwan",
+   "map": "Taiwan",
+   "tier": "e"
+  },
+  {
+   "name": "North Korea",
+   "map": "North Korea",
+   "tier": "e"
+  },
+  {
+   "name": "Cambodia",
+   "map": "Cambodia",
+   "tier": "e"
+  },
+  {
+   "name": "Thailand",
+   "map": "Thailand",
+   "tier": "e"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "e"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "e"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "e"
+  },
+  {
+   "name": "Timor-Leste",
+   "map": "Timor-Leste",
+   "tier": "e"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "e"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "e"
+  },
+  {
+   "name": "Samoa",
+   "map": "Samoa",
+   "tier": "e"
+  },
+  {
+   "name": "Tonga",
+   "map": "Tonga",
+   "tier": "e"
+  },
+  {
+   "name": "Vanuatu",
+   "map": "Vanuatu",
+   "tier": "e"
+  },
+  {
+   "name": "Solomon Islands",
+   "map": "Solomon Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Kiribati",
+   "map": "Kiribati",
+   "tier": "e"
+  },
+  {
+   "name": "Marshall Islands",
+   "map": "Marshall Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Micronesia",
+   "map": "Micronesia",
+   "tier": "e"
+  },
+  {
+   "name": "Palau",
+   "map": "Palau",
+   "tier": "e"
+  },
+  {
+   "name": "Nauru",
+   "map": "Nauru",
+   "tier": "e"
+  },
+  {
+   "name": "Honduras",
+   "map": "Honduras",
+   "tier": "l"
+  }
+ ],
+ "count": 41,
+ "fact": "Honduras touches the Pacific only through the small Gulf of Fonseca.",
+ "sub": "The Pacific is bigger than all of Earth's land put together.",
+ "note": "Seas that are part of the Pacific count (South China Sea, Sea of Japan, Gulf of Thailand).",
+ "clip": {
+  "hook": "Name a country on the Pacific Ocean",
+  "pick": "Honduras",
+  "path": [
+   {
+    "t": 0,
+    "lon": -86.62,
+    "lat": 14.83
+   }
+  ]
+ }
+}

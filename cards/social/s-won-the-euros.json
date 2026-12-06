@@ -1,0 +1,74 @@
+{
+ "id": "s-won-the-euros",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Has won the men's Euros",
+ "answers": [
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "u"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "r"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "e"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "e"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "e"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "l"
+  }
+ ],
+ "count": 10,
+ "fact": "Greece won Euro 2004 as huge underdogs.",
+ "sub": "Ten countries have won the men's Euros.",
+ "note": "Czechoslovakia's 1976 win counts for Czechia, and the USSR's 1960 win for Russia (UEFA's successors).",
+ "clip": {
+  "hook": "Name a country that has won the Euros",
+  "pick": "Greece",
+  "path": [
+   {
+    "t": 0,
+    "lon": 22.57,
+    "lat": 39.46
+   }
+  ]
+ }
+}

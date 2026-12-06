@@ -1,0 +1,114 @@
+{
+ "id": "s-starts-with-c",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with C",
+ "answers": [
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "u"
+  },
+  {
+   "name": "Costa Rica",
+   "map": "Costa Rica",
+   "tier": "u"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "u"
+  },
+  {
+   "name": "Cuba",
+   "map": "Cuba",
+   "tier": "u"
+  },
+  {
+   "name": "Cambodia",
+   "map": "Cambodia",
+   "tier": "r"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "r"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "r"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "r"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "r"
+  },
+  {
+   "name": "Cabo Verde",
+   "map": "Cabo Verde",
+   "tier": "e"
+  },
+  {
+   "name": "Comoros",
+   "map": "Comoros",
+   "tier": "e"
+  },
+  {
+   "name": "Congo",
+   "map": "Congo",
+   "tier": "e"
+  },
+  {
+   "name": "DR Congo",
+   "map": "Dem. Rep. Congo",
+   "tier": "e"
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "map": "Côte d'Ivoire",
+   "tier": "e"
+  },
+  {
+   "name": "Central African Republic",
+   "map": "Central African Rep.",
+   "tier": "l"
+  }
+ ],
+ "count": 18,
+ "fact": "The Central African Republic sits right in the middle of Africa.",
+ "sub": "DR Congo counts too, since people call it Congo.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with C",
+  "pick": "Central African Rep.",
+  "path": [
+   {
+    "t": 0,
+    "lon": 20.46,
+    "lat": 6.57
+   }
+  ]
+ }
+}

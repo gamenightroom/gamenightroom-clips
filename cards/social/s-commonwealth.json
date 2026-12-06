@@ -1,0 +1,299 @@
+{
+ "id": "s-commonwealth",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country in",
+ "prompt": "The Commonwealth",
+ "answers": [
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "c"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "c"
+  },
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "u"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "u"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "u"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "u"
+  },
+  {
+   "name": "Jamaica",
+   "map": "Jamaica",
+   "tier": "u"
+  },
+  {
+   "name": "New Zealand",
+   "map": "New Zealand",
+   "tier": "u"
+  },
+  {
+   "name": "Ghana",
+   "map": "Ghana",
+   "tier": "r"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "r"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "r"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "r"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "r"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "r"
+  },
+  {
+   "name": "Sri Lanka",
+   "map": "Sri Lanka",
+   "tier": "r"
+  },
+  {
+   "name": "Bahamas",
+   "map": "Bahamas",
+   "tier": "r"
+  },
+  {
+   "name": "Barbados",
+   "map": "Barbados",
+   "tier": "r"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "map": "Trinidad and Tobago",
+   "tier": "r"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "r"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "r"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "r"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "e"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "e"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "e"
+  },
+  {
+   "name": "Lesotho",
+   "map": "Lesotho",
+   "tier": "e"
+  },
+  {
+   "name": "Malawi",
+   "map": "Malawi",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritius",
+   "map": "Mauritius",
+   "tier": "e"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "e"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Sierra Leone",
+   "map": "Sierra Leone",
+   "tier": "e"
+  },
+  {
+   "name": "Zambia",
+   "map": "Zambia",
+   "tier": "e"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "e"
+  },
+  {
+   "name": "Maldives",
+   "map": "Maldives",
+   "tier": "e"
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "map": "Antigua and Barb.",
+   "tier": "e"
+  },
+  {
+   "name": "Belize",
+   "map": "Belize",
+   "tier": "e"
+  },
+  {
+   "name": "Dominica",
+   "map": "Dominica",
+   "tier": "e"
+  },
+  {
+   "name": "Grenada",
+   "map": "Grenada",
+   "tier": "e"
+  },
+  {
+   "name": "Guyana",
+   "map": "Guyana",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "map": "St. Kitts and Nevis",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Lucia",
+   "map": "Saint Lucia",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "map": "St. Vin. and Gren.",
+   "tier": "e"
+  },
+  {
+   "name": "Kiribati",
+   "map": "Kiribati",
+   "tier": "e"
+  },
+  {
+   "name": "Nauru",
+   "map": "Nauru",
+   "tier": "e"
+  },
+  {
+   "name": "Papua New Guinea",
+   "map": "Papua New Guinea",
+   "tier": "e"
+  },
+  {
+   "name": "Samoa",
+   "map": "Samoa",
+   "tier": "e"
+  },
+  {
+   "name": "Solomon Islands",
+   "map": "Solomon Is.",
+   "tier": "e"
+  },
+  {
+   "name": "Tonga",
+   "map": "Tonga",
+   "tier": "e"
+  },
+  {
+   "name": "Vanuatu",
+   "map": "Vanuatu",
+   "tier": "e"
+  },
+  {
+   "name": "Gabon",
+   "map": "Gabon",
+   "tier": "l"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "l"
+  },
+  {
+   "name": "Rwanda",
+   "map": "Rwanda",
+   "tier": "l"
+  },
+  {
+   "name": "Togo",
+   "map": "Togo",
+   "tier": "l"
+  }
+ ],
+ "count": 55,
+ "fact": "Rwanda joined the Commonwealth in 2009 without ever being a British colony.",
+ "sub": "The Commonwealth has 56 countries.",
+ "note": "Tuvalu is a member but has no shape on the map.",
+ "clip": {
+  "hook": "Name a country in the Commonwealth",
+  "pick": "Rwanda",
+  "path": [
+   {
+    "t": 0,
+    "lon": 29.92,
+    "lat": -1.99
+   }
+  ]
+ }
+}

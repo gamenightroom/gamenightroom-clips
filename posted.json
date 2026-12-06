@@ -503,5 +503,12 @@
    }
   ],
   "paused": "Dec 6 (Aman: upload only what works). Dec 6 beat the clock and Dec 7 obvious answers moved to Buffer drafts; Dec 8–10 not queued. reservedCards no longer apply."
+ },
+ "socialCards": {
+  "status": "waiting for Aman's approval (Dec 6)",
+  "dir": "cards/social",
+  "count": 60,
+  "doc": "claude/Social clips · 60 social-only map questions to approve (Dec 6).md",
+  "rules": "Not in any Daily deck, so no spoiler rule. Render with render.mjs --style Q --no-intro (header reads DAILY MAP GAME), or as a fail clip (style F) when the card has failReady. Use only after Aman approves; skip any he cuts."
  }
 }

@@ -1,0 +1,149 @@
+{
+ "id": "s-wild-lions",
+ "deck": "Animals & ancient places",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Wild lions",
+ "answers": [
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "c"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "c"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "c"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "u"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "u"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "u"
+  },
+  {
+   "name": "Zambia",
+   "map": "Zambia",
+   "tier": "u"
+  },
+  {
+   "name": "Zimbabwe",
+   "map": "Zimbabwe",
+   "tier": "u"
+  },
+  {
+   "name": "Angola",
+   "map": "Angola",
+   "tier": "r"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "r"
+  },
+  {
+   "name": "Malawi",
+   "map": "Malawi",
+   "tier": "r"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "r"
+  },
+  {
+   "name": "Rwanda",
+   "map": "Rwanda",
+   "tier": "r"
+  },
+  {
+   "name": "Benin",
+   "map": "Benin",
+   "tier": "e"
+  },
+  {
+   "name": "Burkina Faso",
+   "map": "Burkina Faso",
+   "tier": "e"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "e"
+  },
+  {
+   "name": "Central African Republic",
+   "map": "Central African Rep.",
+   "tier": "e"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "e"
+  },
+  {
+   "name": "DR Congo",
+   "map": "Dem. Rep. Congo",
+   "tier": "e"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "e"
+  },
+  {
+   "name": "Niger",
+   "map": "Niger",
+   "tier": "e"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "e"
+  },
+  {
+   "name": "Senegal",
+   "map": "Senegal",
+   "tier": "e"
+  },
+  {
+   "name": "South Sudan",
+   "map": "S. Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "l"
+  }
+ ],
+ "count": 25,
+ "fact": "India's Gir Forest is the only place outside Africa with wild lions.",
+ "sub": "Wild lions live in about 25 countries.",
+ "note": "African range from Panthera (24 countries); best-effort at the margins.",
+ "clip": {
+  "hook": "Name a country with wild lions",
+  "pick": "India",
+  "path": [
+   {
+    "t": 0,
+    "lon": 79.53,
+    "lat": 22.8
+   }
+  ]
+ }
+}

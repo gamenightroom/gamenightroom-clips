@@ -1,0 +1,58 @@
+{
+ "id": "s-adriatic-sea",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Adriatic Sea",
+ "answers": [
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "c"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "u"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "u"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "r"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Bosnia and Herzegovina's whole coast is under 15 miles long.",
+ "sub": "Six countries touch the Adriatic.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country on the Adriatic Sea",
+  "pick": "Bosnia and Herz.",
+  "path": [
+   {
+    "t": 0,
+    "lon": 17.77,
+    "lat": 44.17
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Bosnia and Herz.",
+  "lockName": "Croatia"
+ }
+}

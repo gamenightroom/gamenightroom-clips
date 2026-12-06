@@ -1,0 +1,49 @@
+{
+ "id": "s-borders-colombia",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Colombia",
+ "answers": [
+  {
+   "name": "Venezuela",
+   "map": "Venezuela",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "u"
+  },
+  {
+   "name": "Ecuador",
+   "map": "Ecuador",
+   "tier": "u"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "l"
+  }
+ ],
+ "count": 5,
+ "fact": "Colombia is the only South American country that borders Central America.",
+ "sub": "Colombia has five neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders Colombia",
+  "pick": "Panama",
+  "path": [
+   {
+    "t": 0,
+    "lon": -80.11,
+    "lat": 8.53
+   }
+  ]
+ }
+}

@@ -1,0 +1,48 @@
+{
+ "id": "s-swahili-official",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country where",
+ "prompt": "Swahili is an official language",
+ "answers": [
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "c"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "c"
+  },
+  {
+   "name": "Rwanda",
+   "map": "Rwanda",
+   "tier": "e"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "l"
+  }
+ ],
+ "count": 4,
+ "fact": "Uganda added Swahili as an official language in 2005.",
+ "sub": "Swahili is official in four countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country where Swahili is official",
+  "pick": "Uganda",
+  "path": [
+   {
+    "t": 0,
+    "lon": 32.37,
+    "lat": 1.27
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Uganda",
+  "lockName": "Kenya"
+ }
+}

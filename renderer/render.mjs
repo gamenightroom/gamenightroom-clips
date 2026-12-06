@@ -1184,7 +1184,7 @@ function qHeader(ctx, t) {
   ctx.beginPath(); ctx.moveTo(130, 277); ctx.lineTo(102, 277); ctx.moveTo(116, 263); ctx.lineTo(102, 277); ctx.lineTo(116, 291); ctx.stroke();
   for (const dx of [-16, 0, 16]) { ctx.beginPath(); ctx.arc(960 + dx, 277, 5, 0, Math.PI * 2); ctx.fill(); }
   ctx.restore();
-  spacedJ(ctx, 'RAREST FINDS · TODAY’S DAILY', W / 2, 372, 600, 24, SKY, 0.22);
+  spacedJ(ctx, card.social ? 'RAREST FINDS · DAILY MAP GAME' : 'RAREST FINDS · TODAY’S DAILY', W / 2, 372, 600, 24, SKY, 0.22); // social-only cards aren't a Daily (Dec 6)
   let size = 74; ctx.font = `${size}px Fig800`;
   while (size > 50 && wrap(ctx, Q_HOOK, 900).length > 2) { size -= 2; ctx.font = `${size}px Fig800`; }
   const n = wrap(ctx, Q_HOOK, 900).length, lines = qBalanced(ctx, Q_HOOK, 900, n);

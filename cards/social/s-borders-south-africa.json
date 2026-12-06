@@ -1,0 +1,54 @@
+{
+ "id": "s-borders-south-africa",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "South Africa",
+ "answers": [
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "c"
+  },
+  {
+   "name": "Zimbabwe",
+   "map": "Zimbabwe",
+   "tier": "c"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "u"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "u"
+  },
+  {
+   "name": "Lesotho",
+   "map": "Lesotho",
+   "tier": "r"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Eswatini is one of the world's last absolute monarchies.",
+ "sub": "South Africa has six neighbors.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that borders South Africa",
+  "pick": "eSwatini",
+  "path": [
+   {
+    "t": 0,
+    "lon": 31.48,
+    "lat": -26.56
+   }
+  ]
+ }
+}

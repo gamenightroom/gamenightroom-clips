@@ -1,0 +1,59 @@
+{
+ "id": "s-has-a-j",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "A \"J\" in its name",
+ "answers": [
+  {
+   "name": "Jamaica",
+   "map": "Jamaica",
+   "tier": "c"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "c"
+  },
+  {
+   "name": "Jordan",
+   "map": "Jordan",
+   "tier": "u"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "r"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Djibouti",
+   "map": "Djibouti",
+   "tier": "e"
+  },
+  {
+   "name": "Tajikistan",
+   "map": "Tajikistan",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Over 90% of Tajikistan is mountains.",
+ "sub": "Only seven countries have a J.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country with a J in its name",
+  "pick": "Tajikistan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 71.03,
+    "lat": 38.53
+   }
+  ]
+ }
+}

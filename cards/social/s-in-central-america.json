@@ -1,0 +1,59 @@
+{
+ "id": "s-in-central-america",
+ "deck": "Regions",
+ "social": true,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In Central America",
+ "answers": [
+  {
+   "name": "Costa Rica",
+   "map": "Costa Rica",
+   "tier": "c"
+  },
+  {
+   "name": "Panama",
+   "map": "Panama",
+   "tier": "c"
+  },
+  {
+   "name": "Guatemala",
+   "map": "Guatemala",
+   "tier": "u"
+  },
+  {
+   "name": "Honduras",
+   "map": "Honduras",
+   "tier": "u"
+  },
+  {
+   "name": "El Salvador",
+   "map": "El Salvador",
+   "tier": "r"
+  },
+  {
+   "name": "Nicaragua",
+   "map": "Nicaragua",
+   "tier": "r"
+  },
+  {
+   "name": "Belize",
+   "map": "Belize",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Belize is the only Central American country where English is official.",
+ "sub": "Seven countries sit between Mexico and Colombia.",
+ "note": "Mexico is in North America, so it doesn't count.",
+ "clip": {
+  "hook": "Name a country in Central America",
+  "pick": "Belize",
+  "path": [
+   {
+    "t": 0,
+    "lon": -88.72,
+    "lat": 17.19
+   }
+  ]
+ }
+}

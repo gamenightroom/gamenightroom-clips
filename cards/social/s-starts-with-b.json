@@ -1,0 +1,109 @@
+{
+ "id": "s-starts-with-b",
+ "deck": "Letters & names",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Starts with B",
+ "answers": [
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "u"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "u"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "u"
+  },
+  {
+   "name": "Bahamas",
+   "map": "Bahamas",
+   "tier": "r"
+  },
+  {
+   "name": "Barbados",
+   "map": "Barbados",
+   "tier": "r"
+  },
+  {
+   "name": "Belarus",
+   "map": "Belarus",
+   "tier": "r"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "r"
+  },
+  {
+   "name": "Bahrain",
+   "map": "Bahrain",
+   "tier": "e"
+  },
+  {
+   "name": "Belize",
+   "map": "Belize",
+   "tier": "e"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "e"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "e"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "e"
+  },
+  {
+   "name": "Burkina Faso",
+   "map": "Burkina Faso",
+   "tier": "e"
+  },
+  {
+   "name": "Benin",
+   "map": "Benin",
+   "tier": "l"
+  },
+  {
+   "name": "Burundi",
+   "map": "Burundi",
+   "tier": "l"
+  }
+ ],
+ "count": 17,
+ "fact": "Benin is where the voodoo religion began.",
+ "sub": "Seventeen countries start with B.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that starts with B",
+  "pick": "Benin",
+  "path": [
+   {
+    "t": 0,
+    "lon": 2.33,
+    "lat": 9.64
+   }
+  ]
+ }
+}

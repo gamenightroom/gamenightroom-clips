@@ -1,0 +1,298 @@
+{
+ "id": "s-in-africa",
+ "deck": "Regions",
+ "social": true,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In Africa",
+ "answers": [
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "c"
+  },
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "c"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "c"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "c"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "u"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "u"
+  },
+  {
+   "name": "Ghana",
+   "map": "Ghana",
+   "tier": "u"
+  },
+  {
+   "name": "Madagascar",
+   "map": "Madagascar",
+   "tier": "u"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "u"
+  },
+  {
+   "name": "Angola",
+   "map": "Angola",
+   "tier": "r"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "r"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "r"
+  },
+  {
+   "name": "DR Congo",
+   "map": "Dem. Rep. Congo",
+   "tier": "r"
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "map": "Côte d'Ivoire",
+   "tier": "r"
+  },
+  {
+   "name": "Libya",
+   "map": "Libya",
+   "tier": "r"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "r"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "r"
+  },
+  {
+   "name": "Rwanda",
+   "map": "Rwanda",
+   "tier": "r"
+  },
+  {
+   "name": "Senegal",
+   "map": "Senegal",
+   "tier": "r"
+  },
+  {
+   "name": "Somalia",
+   "map": "Somalia",
+   "tier": "r"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "r"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "r"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "r"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "r"
+  },
+  {
+   "name": "Zimbabwe",
+   "map": "Zimbabwe",
+   "tier": "r"
+  },
+  {
+   "name": "Benin",
+   "map": "Benin",
+   "tier": "e"
+  },
+  {
+   "name": "Burkina Faso",
+   "map": "Burkina Faso",
+   "tier": "e"
+  },
+  {
+   "name": "Central African Republic",
+   "map": "Central African Rep.",
+   "tier": "e"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "e"
+  },
+  {
+   "name": "Congo",
+   "map": "Congo",
+   "tier": "e"
+  },
+  {
+   "name": "Gabon",
+   "map": "Gabon",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "e"
+  },
+  {
+   "name": "Guinea",
+   "map": "Guinea",
+   "tier": "e"
+  },
+  {
+   "name": "Liberia",
+   "map": "Liberia",
+   "tier": "e"
+  },
+  {
+   "name": "Malawi",
+   "map": "Malawi",
+   "tier": "e"
+  },
+  {
+   "name": "Mali",
+   "map": "Mali",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritania",
+   "map": "Mauritania",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritius",
+   "map": "Mauritius",
+   "tier": "e"
+  },
+  {
+   "name": "Niger",
+   "map": "Niger",
+   "tier": "e"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Sierra Leone",
+   "map": "Sierra Leone",
+   "tier": "e"
+  },
+  {
+   "name": "South Sudan",
+   "map": "S. Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "Togo",
+   "map": "Togo",
+   "tier": "e"
+  },
+  {
+   "name": "Zambia",
+   "map": "Zambia",
+   "tier": "e"
+  },
+  {
+   "name": "Burundi",
+   "map": "Burundi",
+   "tier": "l"
+  },
+  {
+   "name": "Cabo Verde",
+   "map": "Cabo Verde",
+   "tier": "l"
+  },
+  {
+   "name": "Comoros",
+   "map": "Comoros",
+   "tier": "l"
+  },
+  {
+   "name": "Djibouti",
+   "map": "Djibouti",
+   "tier": "l"
+  },
+  {
+   "name": "Equatorial Guinea",
+   "map": "Eq. Guinea",
+   "tier": "l"
+  },
+  {
+   "name": "Eritrea",
+   "map": "Eritrea",
+   "tier": "l"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "l"
+  },
+  {
+   "name": "Guinea-Bissau",
+   "map": "Guinea-Bissau",
+   "tier": "l"
+  },
+  {
+   "name": "Lesotho",
+   "map": "Lesotho",
+   "tier": "l"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "map": "São Tomé and Principe",
+   "tier": "l"
+  }
+ ],
+ "count": 54,
+ "fact": "Lesotho is completely surrounded by one other country.",
+ "sub": "Africa has 54 countries.",
+ "note": "W. Sahara and Somaliland count as Morocco/Somalia here, as in the Daily.",
+ "clip": {
+  "hook": "Name a country in Africa",
+  "pick": "Lesotho",
+  "path": [
+   {
+    "t": 0,
+    "lon": 28.23,
+    "lat": -29.58
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Lesotho",
+  "lockName": "South Africa"
+ }
+}

@@ -1,0 +1,119 @@
+{
+ "id": "s-g20",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country in",
+ "prompt": "The G20",
+ "answers": [
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "c"
+  },
+  {
+   "name": "United States",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "u"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "u"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "u"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "u"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "u"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "u"
+  },
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "u"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "r"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "r"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "r"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "r"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "r"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "l"
+  }
+ ],
+ "count": 19,
+ "fact": "Indonesia is the world's largest island country.",
+ "sub": "The G20 has 19 countries, plus the EU and the African Union.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country in the G20",
+  "pick": "Indonesia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 114.01,
+    "lat": -0.19
+   }
+  ]
+ }
+}

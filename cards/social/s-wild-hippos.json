@@ -1,0 +1,214 @@
+{
+ "id": "s-wild-hippos",
+ "deck": "Animals & ancient places",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Wild hippos",
+ "answers": [
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "c"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "c"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "c"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "u"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "u"
+  },
+  {
+   "name": "Zambia",
+   "map": "Zambia",
+   "tier": "u"
+  },
+  {
+   "name": "Zimbabwe",
+   "map": "Zimbabwe",
+   "tier": "u"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "r"
+  },
+  {
+   "name": "Malawi",
+   "map": "Malawi",
+   "tier": "r"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "r"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "r"
+  },
+  {
+   "name": "Angola",
+   "map": "Angola",
+   "tier": "e"
+  },
+  {
+   "name": "Benin",
+   "map": "Benin",
+   "tier": "e"
+  },
+  {
+   "name": "Burkina Faso",
+   "map": "Burkina Faso",
+   "tier": "e"
+  },
+  {
+   "name": "Burundi",
+   "map": "Burundi",
+   "tier": "e"
+  },
+  {
+   "name": "Cameroon",
+   "map": "Cameroon",
+   "tier": "e"
+  },
+  {
+   "name": "Central African Republic",
+   "map": "Central African Rep.",
+   "tier": "e"
+  },
+  {
+   "name": "Chad",
+   "map": "Chad",
+   "tier": "e"
+  },
+  {
+   "name": "Congo",
+   "map": "Congo",
+   "tier": "e"
+  },
+  {
+   "name": "Côte d'Ivoire",
+   "map": "Côte d'Ivoire",
+   "tier": "e"
+  },
+  {
+   "name": "DR Congo",
+   "map": "Dem. Rep. Congo",
+   "tier": "e"
+  },
+  {
+   "name": "Gabon",
+   "map": "Gabon",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "e"
+  },
+  {
+   "name": "Ghana",
+   "map": "Ghana",
+   "tier": "e"
+  },
+  {
+   "name": "Guinea",
+   "map": "Guinea",
+   "tier": "e"
+  },
+  {
+   "name": "Guinea-Bissau",
+   "map": "Guinea-Bissau",
+   "tier": "e"
+  },
+  {
+   "name": "Mali",
+   "map": "Mali",
+   "tier": "e"
+  },
+  {
+   "name": "Niger",
+   "map": "Niger",
+   "tier": "e"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "e"
+  },
+  {
+   "name": "Rwanda",
+   "map": "Rwanda",
+   "tier": "e"
+  },
+  {
+   "name": "Senegal",
+   "map": "Senegal",
+   "tier": "e"
+  },
+  {
+   "name": "Sierra Leone",
+   "map": "Sierra Leone",
+   "tier": "e"
+  },
+  {
+   "name": "Somalia",
+   "map": "Somalia",
+   "tier": "e"
+  },
+  {
+   "name": "South Sudan",
+   "map": "S. Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "e"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "e"
+  },
+  {
+   "name": "Togo",
+   "map": "Togo",
+   "tier": "e"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "l"
+  }
+ ],
+ "count": 38,
+ "fact": "Colombia's wild hippos come from Pablo Escobar's private zoo.",
+ "sub": "Wild hippos live in about 30 African countries, and one more.",
+ "note": "African range best-effort; Colombia's feral herd is the twist.",
+ "clip": {
+  "hook": "Name a country with wild hippos",
+  "pick": "Colombia",
+  "path": [
+   {
+    "t": 0,
+    "lon": -73.08,
+    "lat": 3.9
+   }
+  ]
+ }
+}

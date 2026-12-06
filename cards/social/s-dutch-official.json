@@ -1,0 +1,39 @@
+{
+ "id": "s-dutch-official",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country where",
+ "prompt": "Dutch is an official language",
+ "answers": [
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "c"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "c"
+  },
+  {
+   "name": "Suriname",
+   "map": "Suriname",
+   "tier": "l"
+  }
+ ],
+ "count": 3,
+ "fact": "Suriname is the only country in South America where Dutch is official.",
+ "sub": "Dutch is official in three countries.",
+ "note": "Aruba, Curaçao and Sint Maarten count as the Netherlands.",
+ "clip": {
+  "hook": "Name a country where Dutch is official",
+  "pick": "Suriname",
+  "path": [
+   {
+    "t": 0,
+    "lon": -55.91,
+    "lat": 4.13
+   }
+  ]
+ }
+}

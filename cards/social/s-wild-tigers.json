@@ -1,0 +1,78 @@
+{
+ "id": "s-wild-tigers",
+ "deck": "Animals & ancient places",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Wild tigers",
+ "answers": [
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "u"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "u"
+  },
+  {
+   "name": "Thailand",
+   "map": "Thailand",
+   "tier": "u"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "r"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "r"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "e"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "e"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "l"
+  }
+ ],
+ "count": 10,
+ "fact": "Russia's Siberian tigers are among the biggest cats on Earth.",
+ "sub": "Wild tigers live in about ten countries.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country with wild tigers",
+  "pick": "Russia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 95.53,
+    "lat": 65.89
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Russia",
+  "lockName": "China"
+ }
+}

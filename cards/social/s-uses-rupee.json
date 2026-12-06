@@ -1,0 +1,54 @@
+{
+ "id": "s-uses-rupee",
+ "deck": "Languages, money & flags",
+ "social": true,
+ "eyebrow": "Drop a pin in any country whose money is",
+ "prompt": "The rupee",
+ "answers": [
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "c"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "u"
+  },
+  {
+   "name": "Sri Lanka",
+   "map": "Sri Lanka",
+   "tier": "u"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Mauritius",
+   "map": "Mauritius",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Mauritius was the only home of the dodo.",
+ "sub": "Six countries call their money the rupee.",
+ "note": "Indonesia's rupiah and the Maldives' rufiyaa are different currencies.",
+ "clip": {
+  "hook": "Name a country that uses the rupee",
+  "pick": "Mauritius",
+  "path": [
+   {
+    "t": 0,
+    "lon": 57.57,
+    "lat": -20.28
+   }
+  ]
+ }
+}

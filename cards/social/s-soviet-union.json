@@ -1,0 +1,103 @@
+{
+ "id": "s-soviet-union",
+ "deck": "History, groups & events",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Was part of the Soviet Union",
+ "answers": [
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "c"
+  },
+  {
+   "name": "Belarus",
+   "map": "Belarus",
+   "tier": "u"
+  },
+  {
+   "name": "Kazakhstan",
+   "map": "Kazakhstan",
+   "tier": "u"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "u"
+  },
+  {
+   "name": "Uzbekistan",
+   "map": "Uzbekistan",
+   "tier": "r"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "r"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "r"
+  },
+  {
+   "name": "Estonia",
+   "map": "Estonia",
+   "tier": "r"
+  },
+  {
+   "name": "Latvia",
+   "map": "Latvia",
+   "tier": "r"
+  },
+  {
+   "name": "Lithuania",
+   "map": "Lithuania",
+   "tier": "r"
+  },
+  {
+   "name": "Turkmenistan",
+   "map": "Turkmenistan",
+   "tier": "e"
+  },
+  {
+   "name": "Kyrgyzstan",
+   "map": "Kyrgyzstan",
+   "tier": "e"
+  },
+  {
+   "name": "Tajikistan",
+   "map": "Tajikistan",
+   "tier": "e"
+  },
+  {
+   "name": "Moldova",
+   "map": "Moldova",
+   "tier": "l"
+  }
+ ],
+ "count": 15,
+ "fact": "Moldova holds the record for the world's largest wine collection.",
+ "sub": "Fifteen countries came out of the Soviet Union.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country that was in the Soviet Union",
+  "pick": "Moldova",
+  "path": [
+   {
+    "t": 0,
+    "lon": 28.47,
+    "lat": 47.19
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Moldova",
+  "lockName": "Ukraine"
+ }
+}

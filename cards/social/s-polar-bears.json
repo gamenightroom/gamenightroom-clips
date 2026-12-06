@@ -1,0 +1,54 @@
+{
+ "id": "s-polar-bears",
+ "deck": "Animals & ancient places",
+ "social": true,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Wild polar bears",
+ "answers": [
+  {
+   "name": "United States",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "c"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "u"
+  },
+  {
+   "name": "Greenland",
+   "map": "Greenland",
+   "tier": "u"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Norway's Svalbard islands have more polar bears than people.",
+ "sub": "Polar bears live in five countries.",
+ "note": "Greenland counts on its own and as Denmark. The pin lands on Svalbard.",
+ "clip": {
+  "hook": "Name a country with wild polar bears",
+  "pick": "Norway",
+  "path": [
+   {
+    "t": 0,
+    "lon": 16.5,
+    "lat": 78.5
+   }
+  ]
+ }
+}

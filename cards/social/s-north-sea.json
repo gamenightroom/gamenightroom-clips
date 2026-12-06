@@ -1,0 +1,63 @@
+{
+ "id": "s-north-sea",
+ "deck": "Seas, rivers & mountains",
+ "social": true,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The North Sea",
+ "answers": [
+  {
+   "name": "United Kingdom",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "c"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "c"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "u"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "u"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "e"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "Belgium's whole coast is only about 40 miles long.",
+ "sub": "Seven countries touch the North Sea.",
+ "note": null,
+ "clip": {
+  "hook": "Name a country on the North Sea",
+  "pick": "Belgium",
+  "path": [
+   {
+    "t": 0,
+    "lon": 4.65,
+    "lat": 50.64
+   }
+  ]
+ },
+ "failReady": {
+  "pick": "Belgium",
+  "lockName": "Netherlands"
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "id": "s-borders-turkey",
+ "deck": "Borders",
+ "social": true,
+ "eyebrow": "Drop a pin in any country that borders",
+ "prompt": "Turkey",
+ "answers": [
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "c"
+  },
+  {
+   "name": "Iran",
+   "map": "Iran",
+   "tier": "c"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "c"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "u"
+  },
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "u"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "r"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "r"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "l"
+  }
+ ],
+ "count": 8,
+ "fact": "Turkey and Azerbaijan share a border of only about 11 miles.",
+ "sub": "Turkey has eight neighbors.",
+ "note": "Azerbaijan via its exclave Nakhchivan; the pin lands there.",
+ "clip": {
+  "hook": "Name a country that borders Turkey",
+  "pick": "Azerbaijan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 45.3,
+    "lat": 39.3
+   }
+  ]
+ }
+}
