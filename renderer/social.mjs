@@ -25,6 +25,9 @@ const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : un
 const [postFile, out] = argv;
 const post = JSON.parse(fs.readFileSync(postFile, 'utf8'));
 const stillsArg = opt('--stills');
+// Easy trivia (Aman, Dec 5): Guess it opens on the question with a 3-second clock and the answer lands at ~4 s. --classic keeps the Dec 4 timing.
+const FAST = post.kind === 'guess' && !argv.includes('--classic');
+const FAST_CD = post.seconds ?? 3, FAST_INTRO = FAST_CD + 0.3, FAST_XF = 0.3;
 
 const FOH = '#142347', CREAM = '#F6E9D7', GOLD = '#F6C453', GOLD_INK = '#412402', RED = '#C8322B', SKY = '#8FC7E8', FACE = '#1B1446';
 const SAFE = { l: 70, r: 1010, rBand: 872, bandTop: 900 };
@@ -161,8 +164,8 @@ function lidCard(ctx, key, cx, cy, w, alpha = 1, rot = 0) {
 // Both are there from the first frame (the thumbnail, offset 100 ms). Then a 0.4 s hand-off into the game.
 const INTRO = 2.2, XF = 0.4, PROMPT_C = 590;
 // Fit the prompt as big as it goes, centred near y 860. A line that reaches below y 900 must stay inside x 208–872 (the apps' buttons sit on the right).
-function fitPrompt(ctx, text, C = 860) { // 3 lines at most, unless 4 lines make the text at least 10% bigger without leaving a short word alone
-  const r3 = fitPromptN(ctx, text, C, 3), r4 = fitPromptN(ctx, text, C, 4);
+function fitPrompt(ctx, text, C = 860, maxH = Infinity) { // 3 lines at most, unless 4 lines make the text at least 10% bigger without leaving a short word alone
+  const r3 = fitPromptN(ctx, text, C, 3, maxH), r4 = fitPromptN(ctx, text, C, 4, maxH);
   const r = r4 && !r4.orphan && (!r3 || r4.size >= r3.size * 1.1) ? r4 : r3;
   if (r) return r;
   ctx.font = '72px Fig800'; return { size: 72, lh: 78, top: 700, lines: wrap(ctx, text, 664) };
@@ -175,12 +178,13 @@ function promptSplits(words, n) { // every way to cut the words into n lines
   if (words.length >= n) rec(0, n, []);
   return out;
 }
-function fitPromptN(ctx, text, C, maxN) { // the biggest size that fits in maxN lines; at that size the most even split wins
+function fitPromptN(ctx, text, C, maxN, maxH = Infinity) { // the biggest size that fits in maxN lines; at that size the most even split wins
   const words = text.split(' '), isOrphan = (l) => !l.includes(' ') && l.replace(/[^A-Za-z0-9]/g, '').length <= 4;
   for (let s = 136; s >= 72; s -= 2) {
     ctx.font = `${s}px Fig800`;
     const lh = Math.round(s * 1.08);
     for (let n = 1; n <= maxN; n++) {
+      if (n * lh > maxH) continue;
       const top = Math.round(C - (n * lh) / 2);
       const widths = Array.from({ length: n }, (_, i) => (top + (i + 1) * lh > 900 ? 664 : 860));
       let best = null, bestScore = Infinity;
@@ -195,8 +199,8 @@ function fitPromptN(ctx, text, C, maxN) { // the biggest size that fits in maxN 
   }
   return null;
 }
-function drawPrompt(ctx, text, ink, t, intro, C = 860) {
-  const P = fitPrompt(ctx, text, C), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
+function drawPrompt(ctx, text, ink, t, intro, C = 860, maxH = Infinity) {
+  const P = fitPrompt(ctx, text, C, maxH), z = 1 + 0.03 * clamp(t / intro); // a slow push-in keeps the still frame alive
   ctx.save(); ctx.translate(540, C); ctx.scale(z, z); ctx.translate(-540, -C);
   ctx.font = `${P.size}px Fig800`; ctx.fillStyle = ink; ctx.textAlign = 'center';
   P.lines.forEach((l, i) => ctx.fillText(l, W / 2, P.top + Math.round(P.size * 0.86) + i * P.lh));
@@ -207,7 +211,29 @@ function boxLayer(ctx, t, o) { // "Now playing" over the game's card box, under 
   spaced(ctx, o.boxLabel || 'NOW PLAYING', W / 2, 1000, 700, 30, o.ink, 0.3);
   lidCard(ctx, o.lid, 540, 1210 + fl, 500 * (0.92 + 0.08 * pop), 1, 0);
 }
+function clock(ctx, t, n0, cx, cy, r, ink) { // counts n0 … 1, one beat a second, draining red; then TIME!
+  const k = clamp(t / n0), n = Math.max(0, n0 - Math.floor(t));
+  shadow(ctx, () => { ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill(); });
+  ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+  if (k < 1) { ctx.strokeStyle = RED; ctx.lineWidth = r * 0.11; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(cx, cy, r - r * 0.16, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - k)); ctx.stroke(); ctx.lineCap = 'butt'; }
+  const pp = 1 + 0.18 * (1 - easeOut((t % 1) / 0.25));
+  ctx.save(); ctx.translate(cx, cy); ctx.scale(pp, pp); ctx.textAlign = 'center';
+  if (n > 0) { jost(ctx, 700, 160); ctx.fillStyle = NAVY_FACE; ctx.fillText(String(n), 0, 56); }
+  else { ctx.font = '80px Fig900'; ctx.fillStyle = RED; ctx.fillText('TIME!', 0, 28); }
+  ctx.restore();
+}
+function fastPromptScreen(ctx, t, o, k = 0) { // the question, the game's name and a 3-second clock; nothing else
+  ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(0, -60 * easeInOut(k));
+  pill(ctx, `GUESS IT · ${FAST_CD} SECONDS`, W / 2, 256, o.ink, o.bg, 30);
+  drawPrompt(ctx, o.q, o.ink, t, FAST_INTRO, 640, 560);
+  clock(ctx, t, FAST_CD, 540, 1150, 160, o.ink);
+  ctx.font = '50px Fig800'; ctx.fillStyle = o.ink; ctx.textAlign = 'center';
+  ctx.fillText(t < FAST_CD ? (post.nudge || 'Say your guess out loud') : 'Got a number? Let’s see…', 540, 1420);
+  ctx.restore();
+}
 function promptScreen(ctx, t, o, k = 0) {
+  if (FAST) return fastPromptScreen(ctx, t, o, k);
   ctx.fillStyle = o.bg; ctx.fillRect(0, 0, W, H);
   ctx.save(); ctx.translate(0, -80 * easeInOut(k));
   drawPrompt(ctx, o.q, o.ink, t, INTRO, PROMPT_C);
@@ -221,8 +247,9 @@ function promptScreen(ctx, t, o, k = 0) {
 function makeGuess() {
   const lid = LIDS[post.game];
   const BG = post.bg || lid.box, INK = post.ink || lid.ink;
-  const T = { g: [0.55, 1.2, 1.85], fall: 0.4, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 10.2, loop: 0.35 };
-  T.card = T.rev + 0.35; T.win = T.rev + 0.9;
+  const T = FAST ? { g: [0, 0.1, 0.2], fall: 0.3, cd0: -9, cd1: -9, roll: 0.45, rev: 0.7, fin: 3.7, loop: 0.35 }
+    : { g: [0.55, 1.2, 1.85], fall: 0.4, cd0: 2.9, cd1: 5.9, roll: 5.9, rev: 6.6, fin: 10.2, loop: 0.35 };
+  T.card = T.rev + (FAST ? 0.25 : 0.35); T.win = T.rev + (FAST ? 0.8 : 0.9);
   const TRACK = { x0: 238, x1: 842, y: 1240 };
   const STAGE = { cy: 832, w: 600 };
   const vx = (v) => lerp(TRACK.x0, TRACK.x1, clamp((v - post.min) / (post.max - post.min)));
@@ -231,7 +258,9 @@ function makeGuess() {
   const guesses = post.guesses.map((v, i) => ({ v, kind: kinds[i], land: T.g[i] + T.fall, drop: T.g[i], lift: 0 }));
   guesses.forEach((g, i) => { for (let j = 0; j < i; j++) if (Math.abs(vx(guesses[j].v) - vx(g.v)) < 160 && guesses[j].lift === g.lift) g.lift += 62; });
   const best = guesses.reduce((a, b) => (Math.abs(b.v - post.answer) < Math.abs(a.v - post.answer) ? b : a));
-  const events = [{ t: 0, k: 'open' }, ...guesses.map((g, i) => ({ t: g.land, k: 'thunk', n: i })), { t: T.cd0 - 0.25, k: 'whoosh' },
+  const events = FAST ? [{ t: 0, k: 'open' }, ...guesses.map((g, i) => ({ t: g.land, k: 'thunk', n: i })), { t: T.roll, k: 'roll', d: T.rev - T.roll }, { t: T.rev, k: 'reveal' },
+    { t: T.card, k: 'swish' }, { t: T.win, k: 'crown' }]
+    : [{ t: 0, k: 'open' }, ...guesses.map((g, i) => ({ t: g.land, k: 'thunk', n: i })), { t: T.cd0 - 0.25, k: 'whoosh' },
     { t: T.cd0, k: 'beep' }, { t: T.cd0 + 1, k: 'beep' }, { t: T.cd0 + 2, k: 'beep2' }, { t: T.roll, k: 'roll', d: T.rev - T.roll }, { t: T.rev, k: 'reveal' },
     { t: T.card, k: 'swish' }, { t: T.win, k: 'crown' }];
   const CH = 92; // character height
@@ -257,11 +286,11 @@ function makeGuess() {
     }
     for (const g of guesses) {
       if (t < g.drop) continue;
-      const f = clamp((t - g.drop) / T.fall), cy0 = TRACK.y - CH / 2 - 8, cy = lerp(-100, cy0, f * f), x = vx(g.v);
+      const f = clamp((t - g.drop) / T.fall), cy0 = TRACK.y - CH / 2 - 8, cy = lerp(FAST ? cy0 - 150 : -100, cy0, f * f), x = vx(g.v);
       const dim = t >= T.win && g !== best ? 0.6 : 1;
       const sq = t > g.land && t < g.land + 0.25 ? 0.16 * (1 - Math.abs((t - g.land) / 0.125 - 1)) : 0;
       const hop = g === best && t >= T.win ? -Math.abs(Math.sin((t - T.win) * 7)) * 14 * Math.max(0, 1 - (t - T.win) / 1.6) : 0;
-      ctx.save(); ctx.globalAlpha = dim; character(ctx, g.kind, x, cy + hop, CH, { squash: sq, shadow: f >= 1 }); ctx.restore();
+      ctx.save(); ctx.globalAlpha = dim * (FAST ? clamp(f * 2.5) : 1); character(ctx, g.kind, x, cy + hop, CH, { squash: sq, shadow: f >= 1 }); ctx.restore();
       if (t > g.land + 0.05) { // the guess chip
         const a = prog(t, g.land + 0.05, 0.2) * dim; ctx.save(); ctx.globalAlpha = a;
         const label = fmt(g.v); jost(ctx, 700, 32); const w = ctx.measureText(label).width + 36, cyc = cy0 - CH / 2 - 42 - g.lift;
@@ -297,7 +326,9 @@ function makeGuess() {
     ctx.strokeStyle = NAVY_FACE; ctx.lineWidth = 4; rr(ctx, cx - w / 2, cy - h / 2, w, h, 32); ctx.stroke();
     spaced(ctx, 'THE ANSWER', cx, cy - h / 2 + 44, 700, 26, GOLD_INK, 0.22);
     const cu = easeOut((t - T.card) / 0.6), v = post.countFrom != null ? lerp(post.countFrom, post.answer, cu) : post.answer * cu;
-    jost(ctx, 700, 140); ctx.fillStyle = NAVY_FACE; ctx.textAlign = 'center'; ctx.fillText(fmt(t - T.card > 0.6 ? post.answer : v), cx, cy + 62);
+    const shown = fmt(t - T.card > 0.6 ? post.answer : v); let as = 140; jost(ctx, 700, as); // long answers ("1 in 15,300") shrink to fit the card
+    { const fw = (() => { jost(ctx, 700, 140); return ctx.measureText(fmt(post.answer)).width; })(); as = Math.max(72, Math.min(140, Math.floor(140 * (w - 70) / fw))); }
+    jost(ctx, 700, as); ctx.fillStyle = NAVY_FACE; ctx.textAlign = 'center'; ctx.fillText(shown, cx, cy + 62 - (140 - as) * 0.18);
     ctx.font = '29px Fig700'; ctx.fillStyle = NAVY_FACE;
     const fl = wrap(ctx, post.fact, w - 70); balanced(ctx, post.fact, w - 70, fl.length).slice(0, 2).forEach((l, i) => ctx.fillText(l, cx, cy + 108 + i * 35));
     ctx.restore();
@@ -305,7 +336,7 @@ function makeGuess() {
   function base(ctx, t) {
     ctx.fillStyle = BG; ctx.fillRect(0, 0, W, H);
     top(ctx);
-    lidCard(ctx, post.game, 540, STAGE.cy, STAGE.w, 1 - prog(t, T.cd0 - 0.25, 0.3), 0);
+    lidCard(ctx, post.game, 540, STAGE.cy, STAGE.w, FAST ? 1 - prog(t, T.card - 0.2, 0.25) : 1 - prog(t, T.cd0 - 0.25, 0.3), 0);
     countdown(ctx, t);
     answerCard(ctx, t);
     track(ctx, t);
@@ -313,7 +344,7 @@ function makeGuess() {
   }
   const intro = { lid: post.game, bg: BG, ink: INK, q: post.q, eyebrow: `GUESS IT · ${lid.name.toUpperCase()}`, sub: post.introSub || 'Guess before the reveal', crew: kinds,
     cta: (ctx) => cta(ctx, 0, post.cta || `Play ${lid.name} free · link in bio`, INK, BG, 'gamenightroom.com', INK, 99) };
-  return { T, events, base, quiet: [[T.cd0, T.rev]], intro };
+  return { T, events, base, quiet: FAST ? [[-FAST_INTRO, T.rev]] : [[T.cd0, T.rev]], intro };
 }
 
 // ================================================================ SPIN
@@ -386,11 +417,11 @@ function makeSpin() {
 
 // ================================================================ output
 const M = post.kind === 'guess' ? makeGuess() : makeSpin();
-const ID = M.intro ? INTRO : 0, DUR = M.T.fin + ID; // the game runs ID seconds late, after the prompt screen
+const ID = M.intro ? (FAST ? FAST_INTRO : INTRO) : 0, DUR = M.T.fin + ID; const XFX = FAST ? FAST_XF : XF; // the game runs ID seconds late, after the prompt screen
 let _f0 = null, _pi = null;
 function frame(ctx, t) {
   if (t >= ID) return M.base(ctx, t - ID);
-  const k = prog(t, ID - XF, XF, easeInOut);
+  const k = prog(t, ID - XFX, XFX, easeInOut);
   if (k <= 0) return promptScreen(ctx, t, M.intro, 0);
   M.base(ctx, 0);
   if (!_pi) _pi = createCanvas(W, H);
@@ -418,7 +449,7 @@ if (stillsArg) {
   ff.on('close', (code) => {
     if (code !== 0) { console.error('ffmpeg failed', code); process.exit(1); }
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: DUR, events: [...M.events.map((e) => (e.k === 'open' ? e : { ...e, t: +(e.t + ID).toFixed(3) })), ...(ID ? [{ t: 0.08, k: 'pop' }, { t: ID - 0.32, k: 'whoosh' }] : [])], quiet: M.quiet.map(([a, b]) => [a + ID, b + ID]), T: {} }));
+    fs.writeFileSync(evFile, JSON.stringify({ v: 6, duration: DUR, events: [...M.events.map((e) => (e.k === 'open' ? e : { ...e, t: +(e.t + ID).toFixed(3) })), ...(FAST ? [...Array.from({ length: FAST_CD }, (_, i) => ({ t: i, k: i === FAST_CD - 1 ? 'beep2' : 'beep' })), { t: FAST_CD, k: 'ding' }, { t: ID - 0.25, k: 'whoosh' }] : ID ? [{ t: 0.08, k: 'pop' }, { t: ID - 0.32, k: 'whoosh' }] : [])], quiet: M.quiet.map(([a, b]) => [a + ID, b + ID]), T: {} }));
     const a = spawnSync('python3', [path.join(HERE, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
     const m = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', tmp, '-i', wav, '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '44100', '-shortest', '-movflags', '+faststart', tmp2], { stdio: 'inherit' });

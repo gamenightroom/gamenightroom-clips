@@ -1,5 +1,5 @@
 // GameNightRoom · new clip formats (Dec 5), built on the Rarest Finds clip renderer v5 (render.mjs).
-// --style T beat the clock · F fail of the day · U unfinished reveal · L tier list · K obvious answers lose · IG Instagram carousel (PNG slides)
+// --style E easy trivia (default from Dec 6) · T beat the clock · F fail of the day · U unfinished reveal · L tier list · K obvious answers lose · IG Instagram carousel (PNG slides)
 // node formats.mjs <post.json> <out.mp4> --style T   ·   node formats.mjs <post.json> <outdir> --style IG
 // Original header follows.
 // GameNightRoom · Rarest Finds clip renderer v5.
@@ -33,7 +33,7 @@ const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const [cardFile, out] = argv;
 const STYLE = (opt('--style') || 'A').toUpperCase();
-const QFAM = ['Q', 'T', 'F', 'U', 'L', 'K', 'IG'].includes(STYLE);
+const QFAM = ['Q', 'T', 'E', 'F', 'U', 'L', 'K', 'IG'].includes(STYLE);
 const stillsArg = opt('--stills');
 const card = JSON.parse(fs.readFileSync(cardFile, 'utf8'));
 
@@ -1640,6 +1640,39 @@ function evT() {
   ev(TT.intro + TT.roll, 'roll', { d: TT.rev - TT.roll }); ev(TT.intro + TT.rev, 'reveal'); ev(TT.intro + TT.card, 'swish');
 }
 
+// ---------------------------------------------------------------- E · easy trivia (Dec 5, the default from Dec 6)
+// Aman (Dec 5): lean into trivia. Only "Name a country with a Z" held viewers past 5 s, and every reveal so far
+// landed after people had left. So: frame 1 is the question and a 3-second clock; the answers land at ~3.6 s,
+// the Legendary one at ~4.3 s, and the whole thing loops at 7 s.
+const TE = { cd: X.seconds ?? 3, xf: 0.3 };
+TE.intro = TE.cd + 0.3;
+Object.assign(TE, { pins: [0, 0.12, 0.24], fall: 0.3, roll: 0.6, rev: 0.95, card: 1.15, ask: 2.0, fin: 3.7 });
+function ePromptScreen(ctx, t, k = 0) {
+  ctx.fillStyle = FOH; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.translate(0, -60 * easeInOut(k));
+  xPill(ctx, X.eyebrowE || `${TE.cd} SECONDS · GO`, 300, GOLD_T, GOLD_INK, 30);
+  drawPrompt(ctx, Q_HOOK, CREAM, t, TE.intro, 600);
+  xClock(ctx, t, 0, TE.cd, 540, 1150, 170, 1, 160);
+  ctx.font = '50px Fig800'; ctx.fillStyle = CREAM; ctx.textAlign = 'center';
+  ctx.fillText(t < TE.cd ? (X.nudge || 'Say one out loud') : 'Got one? Let’s see…', 540, 1420);
+  ctx.restore();
+}
+function eMain(ctx, u) {
+  commonsAndPick(ctx, u, { ...TE, commonPill: `MOST PEOPLE SAY · +${TIER.c.pts}` });
+  xAsk(ctx, X.ask || 'Got a rarer one? Comment it', 1282, prog(u, TE.ask, 0.3));
+  xHdr(ctx, { eyebrow: 'RAREST FINDS · DAILY MAP GAME', hook: Q_HOOK, sub: u < TE.rev ? 'Most people say…' : 'The rarest one…' });
+  xCta(ctx, u, CTA_LABEL, CTA_URL, TE.rev + 0.9);
+}
+function drawE(ctx, t) { xIntro(ctx, t, TE.intro, TE.xf, ePromptScreen, eMain); }
+const FIN_E = TE.intro + TE.fin;
+function evE() {
+  ev(0, 'open'); for (let i = 0; i < TE.cd; i++) ev(i, i === TE.cd - 1 ? 'beep2' : 'beep');
+  QUIET.push([0, TE.intro]);
+  ev(TE.cd, 'ding'); ev(TE.intro - 0.25, 'whoosh');
+  TE.pins.slice(0, COMMONS.length).forEach((p, j) => ev(TE.intro + p + TE.fall, 'thunk', { n: j }));
+  ev(TE.intro + TE.roll, 'roll', { d: TE.rev - TE.roll }); ev(TE.intro + TE.rev, 'reveal'); ev(TE.intro + TE.card, 'swish');
+}
+
 // ---------------------------------------------------------------- F · fail of the day
 // Yellow drags the pin over the Legendary country, hovers… and locks in a Common one next door. Then the reveal.
 const FT = { enter: 0.25, lock: 3.0, oops: 4.3, roll: 5.5, rev: 6.0, card: 6.3, ask: 7.7, fin: 10.0 };
@@ -2006,9 +2039,9 @@ async function carousel(dir) {
 }
 
 // ---------------------------------------------------------------- output (the new formats)
-const PICKER = { T: [drawT, FIN_T, evT], F: [drawF, FIN_F, evF], U: [drawU, FIN_U, evU], L: [drawL, FIN_L, evL], K: [drawK, FIN_K, evK] };
+const PICKER = { T: [drawT, FIN_T, evT], E: [drawE, FIN_E, evE], F: [drawF, FIN_F, evF], U: [drawU, FIN_U, evU], L: [drawL, FIN_L, evL], K: [drawK, FIN_K, evK] };
 if (POSTER) { await carousel(out); process.exit(0); }
-if (!PICKER[STYLE]) { console.error('formats.mjs: --style must be T, F, U, L, K or IG'); process.exit(1); }
+if (!PICKER[STYLE]) { console.error('formats.mjs: --style must be T, E, F, U, L, K or IG'); process.exit(1); }
 const [DRAW0, FIN] = PICKER[STYLE];
 let _f0 = null;
 function DRAW(ctx, t) { // the format, a 0.35 s fade back to frame 1 so it loops, grain, and the guides when asked
