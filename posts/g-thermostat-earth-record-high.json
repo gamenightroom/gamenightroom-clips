@@ -1,0 +1,1 @@
+{"kind": "guess", "game": "thermostat", "q": "What's the hottest temperature ever recorded on Earth?", "min": 90, "max": 160, "answer": 134, "guesses": [100, 122, 152], "fmt": "{v}°F", "countFrom": 0, "fact": "Death Valley hit it in 1913, at a spot called Furnace Creek.", "src": "WMO: highest temperature 56.7 °C (134 °F), Death Valley, 10 July 1913; NOAA NCEI"}

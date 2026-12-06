@@ -1,0 +1,119 @@
+{
+ "kind": "fail",
+ "style": "F",
+ "id": "borders-germany",
+ "deck": "Size & borders",
+ "level": 1,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Borders Germany",
+ "answers": [
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "c"
+  },
+  {
+   "name": "Poland",
+   "map": "Poland",
+   "tier": "c"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "u"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "u"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "u"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "r"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "r"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "l"
+  }
+ ],
+ "count": 9,
+ "fact": "Germany has nine neighbors.",
+ "sub": "Its longest border runs about 500 miles.",
+ "source": "CIA World Factbook",
+ "clip": {
+  "day": 2,
+  "slot": 5,
+  "hook": "Name a country that borders Germany",
+  "pick": "Luxembourg",
+  "path": [
+   {
+    "t": 0,
+    "lon": 6.12,
+    "lat": 49.78
+   }
+  ],
+  "common": [
+   "France"
+  ],
+  "lockName": "France",
+  "drag": [
+   {
+    "t": 0.25,
+    "lon": 9.6,
+    "lat": 50.4
+   },
+   {
+    "t": 1.1,
+    "lon": 6.15,
+    "lat": 49.8
+   },
+   {
+    "t": 1.6,
+    "lon": 5.95,
+    "lat": 49.92
+   },
+   {
+    "t": 2.1,
+    "lon": 6.2,
+    "lat": 49.68
+   },
+   {
+    "t": 2.75,
+    "lon": 4.3,
+    "lat": 48.4
+   }
+  ],
+  "frame": [
+   [
+    3.2,
+    48.2
+   ],
+   [
+    9.8,
+    51.0
+   ],
+   [
+    4.6,
+    50.9
+   ]
+  ],
+  "fact": "Luxembourg is slightly smaller than Rhode Island."
+ }
+}
