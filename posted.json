@@ -1,5 +1,5 @@
 {
- "about": "From Dec 7 (Aman, Dec 6: \"Let's upload what works for now\"): only easy map clips that open on the game screen. 09:00 map (style Q --no-intro) on TikTok, Instagram and YouTube; 16:00 fail of the day (style F; style Q --no-intro if no card fits) on all three; 19:00 map (style Q --no-intro) on TikTok and YouTube. Paused: style E, number trivia (fast and classic Guess it; its reveal is to be rebuilt with real gameplay), the 17:30 format tests, shelf spins and how-tos. Times are America/Los_Angeles. A Rarest Finds card only posts after its Daily is over: #n is played on Dec 1 + n, 2026. History: before Dec 5, 12:00 Daily / 17:00 Guess it / 20:00 spin; Dec 5, 09:00 Q, 12:00/16:00 Guess it, 19:00 spin; Dec 6, 09:00 style E, 12:00 fast Guess it, then the Dec 6 swap.",
+ "about": "From Dec 6 evening (Aman, Dec 6: post more; 60 social-only cards approved): only easy map clips that open on the game screen. TikTok 5 a day: 09:00 map, 12:00 map, 16:00 fail of the day, 19:00 map, 21:00 map. Instagram 3: 09:00, 16:00, 19:00. YouTube 3: 09:00, 16:00, 19:00. Cards come from the Daily (only after their day is played: #n is played on Dec 1 + n) and from cards/social (no spoiler rule). Styles: Q --no-intro, and F for fail clips. Paused: style E, number trivia, the format tests, shelf spins and how-tos. Times are America/Los_Angeles.",
  "slots": {
   "09:00": {
    "kind": "map",
@@ -8,6 +8,13 @@
     "tiktok",
     "instagram",
     "youtube"
+   ]
+  },
+  "12:00": {
+   "kind": "map",
+   "style": "Q --no-intro",
+   "channels": [
+    "tiktok"
    ]
   },
   "16:00": {
@@ -21,13 +28,21 @@
   },
   "19:00": {
    "kind": "map",
-   "style": "Q --no-intro, a different deck from 09:00",
+   "style": "Q --no-intro",
    "channels": [
     "tiktok",
+    "instagram",
     "youtube"
    ]
   },
-  "since": "2026-12-07",
+  "21:00": {
+   "kind": "map",
+   "style": "Q --no-intro",
+   "channels": [
+    "tiktok"
+   ]
+  },
+  "since": "2026-12-06 (21:00), whole days from 2026-12-07",
   "paused": [
    "style E",
    "number trivia (fast and classic Guess it)",
@@ -35,7 +50,7 @@
    "shelf spins",
    "how-tos"
   ],
-  "note": "TikTok 3 a day, YouTube 3 (its Buffer limit), Instagram 2. Every TikTok and Instagram caption ends with #gamenightroom (Aman, Dec 5)."
+  "note": "TikTok 5, Instagram 3, YouTube 3 (Buffer's YouTube limit). No two cards from the same deck in a day. Every TikTok and Instagram caption ends with #gamenightroom."
  },
  "posts": [
   {
@@ -414,6 +429,91 @@
    "card": "mens-world-cup-hosts",
    "pick": "Chile",
    "note": "swapped Dec 6 1:20 pm from the Thermostat fast Guess it (same Buffer posts, new video and text)"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "21:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "s-borders-france",
+   "pick": "Brazil",
+   "social": true,
+   "file": "clips/q-social-borders-france.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b15ed6016d4a81b5afbec88"
+   },
+   "sha": "f96d65cbbbcfc4dbf571931f80944595fe05018f"
+  },
+  {
+   "date": "2026-12-06",
+   "slot": "19:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "spanish-official",
+   "pick": "Eq. Guinea",
+   "file": "clips/q-rf-003-spanish-official-n.mp4",
+   "channels": [
+    "instagram"
+   ],
+   "buffer": {
+    "instagram": "6b15ed62e154bdb5d42ceae1"
+   },
+   "sha": "0ff355ac8fa00910b54b34494e2cc596212cc670",
+   "note": "Instagram copy of the 19:00 TT/YT post"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "12:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "s-wild-lions",
+   "pick": "India",
+   "social": true,
+   "file": "clips/q-social-wild-lions.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b15ed6168318216fab5ae1a"
+   },
+   "sha": "f96d65cbbbcfc4dbf571931f80944595fe05018f"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "19:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "mens-world-cup-hosts",
+   "pick": "Chile",
+   "file": "clips/q-rf-003-mens-world-cup-hosts-n.mp4",
+   "channels": [
+    "instagram"
+   ],
+   "buffer": {
+    "instagram": "6b15ed62e73672f5f7cd1fab"
+   },
+   "sha": "0ff355ac8fa00910b54b34494e2cc596212cc670",
+   "note": "Instagram copy of the 19:00 TT/YT post"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "21:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "s-starts-with-u",
+   "pick": "Uzbekistan",
+   "social": true,
+   "file": "clips/q-social-starts-with-u.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b15ed6168318216fab5aea2"
+   },
+   "sha": "f96d65cbbbcfc4dbf571931f80944595fe05018f"
   }
  ],
  "formatTests": {
@@ -509,6 +609,11 @@
   "dir": "cards/social",
   "count": 60,
   "doc": "claude/Social clips · 60 social-only map questions to approve (Dec 6).md",
-  "rules": "Not in any Daily deck, so no spoiler rule. Render with render.mjs --style Q --no-intro (header reads DAILY MAP GAME), or as a fail clip (style F) when the card has failReady. Use only after Aman approves; skip any he cuts."
+  "rules": "Not in any Daily deck, so no spoiler rule. Render with render.mjs --style Q --no-intro (header reads DAILY MAP GAME), or as a fail clip (style F) when the card has failReady. Use only after Aman approves; skip any he cuts.",
+  "used": [
+   "s-borders-france",
+   "s-wild-lions",
+   "s-starts-with-u"
+  ]
  }
 }
