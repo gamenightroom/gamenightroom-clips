@@ -1294,7 +1294,8 @@ function drawQBase(ctx, t) {
 
 // ---------------------------------------------------------------- opening: the prompt, with the Pin Drop card box below it (Aman, Dec 4)
 // The question big in the top half; under it "Now playing · Today's Daily" and the box. Both from the first frame. Then the map.
-const Q_INTRO = 2.2, Q_XF = 0.4, Q_PROMPT_C = 590;
+// --no-intro (Aman, Dec 6): open straight on the game screen, like the Z clip and the fail clips that held viewers; no prompt card.
+const Q_INTRO = argv.includes('--no-intro') ? 0 : 2.2, Q_XF = 0.4, Q_PROMPT_C = 590;
 const Q_LID = await loadImage(fs.readFileSync(path.join(HERE, 'assets/lids', 'pin-drop.png')));
 const NAVY_FACE = '#1B1446';
 function capsule(ctx, x, y, w, h, rot = 0) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); rr(ctx, -w / 2, -h / 2, w, h, w / 2); ctx.fill(); ctx.restore(); }
@@ -1457,7 +1458,7 @@ if (stillsArg) {
     if (argv.includes('--silent')) { fs.renameSync(tmp, out); console.log('rendered (silent)', out, frames, 'frames'); return; }
     // the soundtrack: original music and effects timed to this clip (audio.py), then muxed in
     const base = out.replace(/\.mp4$/, ''), evFile = base + '.events.json', wav = base + '.wav', tmp2 = base + '.mux.mp4';
-    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin + Q_INTRO, intro: Q_INTRO, box: 1, T: Object.fromEntries(Object.entries(QT).map(([k, v]) => [k, typeof v === 'number' && !['fall', 'loop'].includes(k) ? +(v + Q_INTRO).toFixed(3) : v])), pins: QC.map((q) => [q.drop + Q_INTRO, q.land + Q_INTRO]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
+    fs.writeFileSync(evFile, JSON.stringify(STYLE === 'Q' ? { v: 5, style: 'Q', duration: QT.fin + Q_INTRO, intro: Q_INTRO, box: Q_INTRO ? 1 : 0, T: Object.fromEntries(Object.entries(QT).map(([k, v]) => [k, typeof v === 'number' && !['fall', 'loop'].includes(k) ? +(v + Q_INTRO).toFixed(3) : v])), pins: QC.map((q) => [q.drop + Q_INTRO, q.land + Q_INTRO]) } : { v: 4, style: STYLE, duration: T.fin, T, hovers: hoverChanges() }));
     const here = path.dirname(new URL(import.meta.url).pathname);
     const a = spawnSync('python3', [path.join(here, 'audio.py'), evFile, wav], { stdio: 'inherit' });
     if (a.status !== 0) { console.error('audio failed'); process.exit(1); }
