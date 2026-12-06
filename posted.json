@@ -1,8 +1,9 @@
 {
- "about": "Every clip rendered and queued in Buffer. From Dec 5 (Aman, Dec 4): 09:00 Daily (style Q) on TikTok, Instagram and YouTube; 12:00 Guess it on TikTok; 16:00 Guess it on all three; 19:00 platform (shelf spin or a new game) on TikTok and YouTube. TikTok 4 a day, YouTube 3 (its Buffer limit), Instagram 2. Times are America/Los_Angeles. A Rarest Finds card only posts after its Daily is over: #n is played on Dec 1 + n, 2026. Before Dec 5: 12:00 Daily, 17:00 Guess it, 20:00 spin on all three channels.",
+ "about": "Every clip rendered and queued in Buffer. From Dec 6 (Aman, Dec 5: trivia first): 09:00 map trivia (Rarest Finds card, style E) on TikTok, Instagram and YouTube; 12:00 number trivia (fast Guess it) on TikTok; 16:00 fail of the day (style F; style E if no card fits) on all three; 17:30 format test Dec 5–10 on TikTok and Instagram; 19:00 number trivia (a different game) on TikTok and YouTube. TikTok 4 a day (5 while the format test runs), YouTube 3 (its Buffer limit), Instagram 2 (3 with the test). Times are America/Los_Angeles. A Rarest Finds card only posts after its Daily is over: #n is played on Dec 1 + n, 2026. Before Dec 5: 12:00 Daily, 17:00 Guess it, 20:00 spin on all three channels; Dec 5: 09:00 Daily (Q), 12:00/16:00 Guess it, 19:00 spin.",
  "slots": {
   "09:00": {
-   "kind": "daily",
+   "kind": "map",
+   "style": "E",
    "channels": [
     "tiktok",
     "instagram",
@@ -10,34 +11,46 @@
    ]
   },
   "12:00": {
-   "kind": "guess",
+   "kind": "number",
+   "style": "fast Guess it",
    "channels": [
     "tiktok"
    ]
   },
   "16:00": {
-   "kind": "guess",
+   "kind": "fail",
+   "style": "F (E if no card fits)",
    "channels": [
     "tiktok",
     "instagram",
     "youtube"
-   ]
+   ],
+   "since": "2026-12-07"
+  },
+  "17:30": {
+   "kind": "format",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "until": "2026-12-10"
   },
   "19:00": {
-   "kind": "platform",
+   "kind": "number",
+   "style": "fast Guess it, a different game from 12:00",
    "channels": [
     "tiktok",
     "youtube"
    ]
   },
-  "since": "2026-12-05",
+  "since": "2026-12-06",
   "before": {
    "12:00": "daily",
    "17:00": "guess",
    "20:00": "spin",
    "channels": "all three"
   },
-  "note": "YouTube takes at most 3 posts a day through Buffer, so it skips 12:00. Instagram takes 09:00 and 16:00 only (Aman, Dec 4)."
+  "note": "YouTube takes at most 3 posts a day through Buffer, so it skips 12:00. Instagram takes 09:00 and 16:00 (plus the 17:30 format test). Every TikTok and Instagram caption ends with #gamenightroom (Aman, Dec 5)."
  },
  "posts": [
   {
@@ -152,46 +165,78 @@
   {
    "date": "2026-12-06",
    "slot": "09:00",
-   "kind": "rarest-finds",
+   "kind": "map",
    "day": 4,
    "card": "ends-in-stan",
    "pick": "Turkmenistan",
-   "file": "clips/q-rf-004-ends-in-stan.mp4",
-   "look": "q"
+   "file": "clips/e-rf-004-ends-in-stan.mp4",
+   "look": "e",
+   "style": "E",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b124eaa55e39afb9a4a79e6",
+    "instagram": "6b124eabf33bf60cfdaf9b0a",
+    "youtube": "6b124eac2fdb99400be2d201"
+   },
+   "note": "swapped Dec 5 night from clips/q-rf-004-ends-in-stan.mp4 (style Q) to style E; caption kept"
   },
   {
    "date": "2026-12-06",
    "slot": "12:00",
-   "kind": "guess",
+   "kind": "number",
    "game": "life-size",
    "post": "posts/g-life-size-minifig.json",
-   "file": "clips/g-life-size-minifig.mp4",
+   "file": "clips/e-life-size-minifig.mp4",
    "channels": [
     "tiktok"
    ],
    "buffer": {
     "tiktok": "6b132829eeb274c85c0a910a"
-   }
+   },
+   "note": "swapped Dec 5 night from clips/g-life-size-minifig.mp4 to the fast Guess it; caption kept"
   },
   {
    "date": "2026-12-06",
    "slot": "16:00",
-   "kind": "guess",
+   "kind": "number",
    "game": "second-guess",
    "post": "posts/g-second-guess-prius.json",
-   "file": "clips/g-second-guess-prius.mp4"
+   "file": "clips/e-second-guess-prius.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b124ec450a418a646365a64",
+    "instagram": "6b124ec4f33bf60cfdafa797",
+    "youtube": "6b124ec62fdb99400be2de8b"
+   },
+   "note": "swapped Dec 5 night from clips/g-second-guess-prius.mp4 to the fast Guess it (guesses 13.5/4/9 so the crown clears the answer card); caption kept"
   },
   {
    "date": "2026-12-06",
    "slot": "19:00",
-   "kind": "spin",
-   "game": "camera-roll",
-   "post": "posts/s-camera-roll.json",
-   "file": "clips/s-camera-roll.mp4",
+   "kind": "map",
+   "file": "clips/e-rf-003-spanish-official.mp4",
    "channels": [
     "tiktok",
     "youtube"
-   ]
+   ],
+   "style": "E",
+   "day": 3,
+   "card": "spanish-official",
+   "pick": "Eq. Guinea",
+   "look": "e",
+   "buffer": {
+    "tiktok": "6b124ef8a18c5738a0193784",
+    "youtube": "6b124f067081b199b5074c6a"
+   },
+   "note": "was the Camera Roll shelf spin (clips/s-camera-roll.mp4, no longer used); video and text replaced Dec 5 night"
   },
   {
    "date": "2026-12-04",
@@ -277,6 +322,103 @@
     "instagram": "6b13dcdf8161f1a0ede812ba"
    },
    "note": "format test (Aman, Dec 5)"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "09:00",
+   "kind": "map",
+   "style": "E",
+   "day": 5,
+   "card": "eras-tour",
+   "pick": "Singapore",
+   "file": "clips/e-rf-005-eras-tour.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b14f2bf1c202fc1dc57fd59",
+    "instagram": "6b14f2c06f7991d6c516199f",
+    "youtube": "6b14f2c01c202fc1dc57fd97"
+   },
+   "sha": "e915e7b6b2e3af5e006909abb7458e3417b1ae29"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "12:00",
+   "kind": "number",
+   "game": "long-shot",
+   "id": "lightning-lifetime",
+   "post": "posts/g-long-shot-lightning-lifetime.json",
+   "file": "clips/e-long-shot-lightning-lifetime.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b14f2c1917a597feb8f0c4b"
+   },
+   "sha": "e915e7b6b2e3af5e006909abb7458e3417b1ae29"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "16:00",
+   "kind": "fail",
+   "style": "F",
+   "day": 2,
+   "card": "borders-germany",
+   "pick": "Luxembourg",
+   "lock": "France",
+   "post": "posts/x-fail-borders-germany.json",
+   "file": "clips/x-fail-borders-germany.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b14f2dab4760ec00e4b1ab2",
+    "instagram": "6b14f2dc1835e1e9e91bfc8a",
+    "youtube": "6b14f2de8f3fff7d72c0bc76"
+   },
+   "sha": "e915e7b6b2e3af5e006909abb7458e3417b1ae29"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "17:30",
+   "kind": "format",
+   "style": "K",
+   "card": "mens-world-cup-hosts",
+   "post": "posts/x-obvious-mens-world-cup-hosts.json",
+   "file": "clips/x-obvious-mens-world-cup-hosts.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "tiktok": "6b14f2df6f7991d6c51632f9",
+    "instagram": "6b14f2e08f3fff7d72c0c01f"
+   },
+   "note": "format test (Aman, Dec 5)",
+   "sha": "e915e7b6b2e3af5e006909abb7458e3417b1ae29"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "19:00",
+   "kind": "number",
+   "game": "thermostat",
+   "id": "earth-record-high",
+   "post": "posts/g-thermostat-earth-record-high.json",
+   "file": "clips/e-thermostat-earth-record-high.mp4",
+   "channels": [
+    "tiktok",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b14f2e1917a597feb8f17c1",
+    "youtube": "6b14f2e36f7991d6c5163b26"
+   },
+   "sha": "e915e7b6b2e3af5e006909abb7458e3417b1ae29"
   }
  ],
  "formatTests": {
@@ -334,7 +476,11 @@
     "style": "K",
     "name": "Obvious answers lose",
     "post": "posts/x-obvious-mens-world-cup-hosts.json",
-    "file": "clips/x-obvious-mens-world-cup-hosts.mp4"
+    "file": "clips/x-obvious-mens-world-cup-hosts.mp4",
+    "buffer": {
+     "tiktok": "6b14f2df6f7991d6c51632f9",
+     "instagram": "6b14f2e08f3fff7d72c0c01f"
+    }
    },
    {
     "date": "2026-12-08",
