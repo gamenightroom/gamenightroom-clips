@@ -415,9 +415,9 @@
    "slot": "18:00",
    "kind": "promo",
    "game": "imposter",
-   "title": "Who's bluffing?",
-   "file": "clips/promo-imposter-whos-bluffing.mp4",
-   "seconds": 24,
+   "title": "How to play Imposter (explainer)",
+   "file": "https://assets.vidiq.com/compositions/ec1dd903-da8d-48c0-84e0-ba2229f6280a/bu889gdx7ne5qzaaecojx6zz.mp4",
+   "seconds": 34,
    "channels": [
     "tiktok",
     "instagram",
@@ -433,8 +433,10 @@
     "youtube": "6b16642c171fd13e2f795696",
     "tiktok": "6b16e91d6adf7a9748c55e2b"
    },
-   "sha": "54529a95a95ed3fec7c2395e6e248f9f60212875",
-   "note": "Imposter acquisition test (Aman, Dec 6, 11:38 pm: post it at prime time on all three). Extra post on top of the schedule; not a map card."
+   "sha": "b60cabc316e2147cc179dbf8eea2345fa4f608a6",
+   "note": "Imposter acquisition test (Aman, Dec 6, 11:38 pm: post it at prime time on all three). Extra post on top of the schedule; not a map card.",
+   "source_novo": "clips/samples/imposter-explainer-v2-novo.mp4",
+   "replaced": "Dec 7, 2:40 pm (Aman): the Social Gamebox-style Imposter explainer (vidIQ voice, true iPhone proportions) replaced \"Who's bluffing?\" in the same three Buffer posts; new captions; AI label on for TikTok and Instagram"
   },
   {
    "date": "2026-12-07",
