@@ -514,6 +514,105 @@
     "tiktok": "6b15ed6168318216fab5aea2"
    },
    "sha": "f96d65cbbbcfc4dbf571931f80944595fe05018f"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "09:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 2,
+   "card": "drives-on-left",
+   "pick": "Suriname",
+   "file": "clips/q-rf-002-drives-on-left-n.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b16436dd51de05ba654cb59",
+    "instagram": "6b16436e171fd13e2f6922e3",
+    "youtube": "6b16436ed51de05ba654cbff"
+   },
+   "sha": "0ff355ac8fa00910b54b34494e2cc596212cc670"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "12:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "card": "s-borders-spain",
+   "pick": "Morocco",
+   "social": true,
+   "file": "clips/q-social-borders-spain.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b16437e66486dea50a1f38b"
+   },
+   "sha": "74f1dbd3edebcca814d9b5989816024901751b7f"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "16:00",
+   "kind": "fail",
+   "style": "F",
+   "card": "s-in-asia",
+   "pick": "Laos",
+   "lock": "China",
+   "social": true,
+   "post": "posts/x-fail-in-asia.json",
+   "file": "clips/x-fail-in-asia.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b16437f66486dea50a1f3b7",
+    "instagram": "6b16437fa5bed0ae3e3ce5bc",
+    "youtube": "6b16437f171fd13e2f692659"
+   },
+   "sha": "74f1dbd3edebcca814d9b5989816024901751b7f"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "19:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 6,
+   "card": "eu-members",
+   "pick": "Cyprus",
+   "file": "clips/q-rf-006-eu-members-n.mp4",
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "tiktok": "6b16438f171fd13e2f6928fb",
+    "instagram": "6b16438f171fd13e2f692934",
+    "youtube": "6b16439077dee7f043e55974"
+   },
+   "sha": "74f1dbd3edebcca814d9b5989816024901751b7f"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "21:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 6,
+   "card": "winter-olympics-hosts",
+   "pick": "Bosnia and Herz.",
+   "file": "clips/q-rf-006-winter-olympics-hosts-n.mp4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b164390a5bed0ae3e3cea1a"
+   },
+   "sha": "74f1dbd3edebcca814d9b5989816024901751b7f"
   }
  ],
  "formatTests": {
@@ -613,7 +712,9 @@
   "used": [
    "s-borders-france",
    "s-wild-lions",
-   "s-starts-with-u"
+   "s-starts-with-u",
+   "s-borders-spain",
+   "s-in-asia"
   ]
  }
 }
