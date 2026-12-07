@@ -412,23 +412,48 @@
   },
   {
    "date": "2026-12-07",
+   "slot": "18:00",
+   "kind": "promo",
+   "game": "imposter",
+   "title": "Who's bluffing?",
+   "file": "clips/promo-imposter-whos-bluffing.mp4",
+   "seconds": 24,
+   "channels": [
+    "tiktok",
+    "instagram",
+    "youtube"
+   ],
+   "times": {
+    "tiktok": "18:00",
+    "instagram": "18:00",
+    "youtube": "19:10"
+   },
+   "buffer": {
+    "instagram": "6b16642b66486dea50b2755d",
+    "youtube": "6b16642c171fd13e2f795696",
+    "tiktok": "pending: TikTok was at the 10-post cap; queued after the Dec 7 09:00 post goes out"
+   },
+   "sha": "54529a95a95ed3fec7c2395e6e248f9f60212875",
+   "note": "Imposter acquisition test (Aman, Dec 6, 11:38 pm: post it at prime time on all three). Extra post on top of the schedule; not a map card."
+  },
+  {
+   "date": "2026-12-07",
    "slot": "19:00",
    "kind": "map",
    "file": "clips/q-rf-003-mens-world-cup-hosts-n.mp4",
    "channels": [
-    "tiktok",
-    "youtube"
+    "tiktok"
    ],
    "buffer": {
     "tiktok": "6b14f2e1917a597feb8f17c1",
-    "youtube": "6b14f2e36f7991d6c5163b26"
+    "youtube_draft": "6b14f2e36f7991d6c5163b26"
    },
    "sha": "0ff355ac8fa00910b54b34494e2cc596212cc670",
    "style": "Q --no-intro",
    "day": 3,
    "card": "mens-world-cup-hosts",
    "pick": "Chile",
-   "note": "swapped Dec 6 1:20 pm from the Thermostat fast Guess it (same Buffer posts, new video and text)"
+   "note": "swapped Dec 6 1:20 pm from the Thermostat fast Guess it (same Buffer posts, new video and text); YouTube moved to drafts Dec 6, 11:45 pm (Aman): the Imposter promo takes YT's 19:00 slot at 19:10 (YouTube allows 3 posts per rolling 24 h)"
   },
   {
    "date": "2026-12-06",
