@@ -656,6 +656,25 @@
    "buffer": {
     "tiktok": "6b17393a6c365516ba81b450"
    }
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "20:00",
+   "kind": "explainer",
+   "game": "opening-bid",
+   "title": "How to play Opening Bid (Gamebox-style explainer, vidIQ voice)",
+   "file": "clips/samples/ob-explainer-novo.mp4",
+   "sha": "d1eb062b7a1a39f11c53d30d6503bf97e40f5249",
+   "composed": "https://assets.vidiq.com/compositions/ec1dd903-da8d-48c0-84e0-ba2229f6280a/lvib91u556lvci5xq9lp9xml.mp4",
+   "channels": [
+    "tiktok",
+    "instagram"
+   ],
+   "buffer": {
+    "tiktok": "6b173fa886f1594f80a6a144",
+    "instagram": "6b173fa886f1594f80a6a181"
+   },
+   "note": "IG at 20:30. YouTube skipped: 3-per-24h limit full until Dec 8 09:00."
   }
  ],
  "formatTests": {
