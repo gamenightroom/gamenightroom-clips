@@ -1,0 +1,93 @@
+{
+ "id": "winter-olympics-hosts",
+ "deck": "Sports",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that has",
+ "prompt": "Hosted the Winter Olympics",
+ "answers": [
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "u"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "u"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "u"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "u"
+  },
+  {
+   "name": "Norway",
+   "map": "Norway",
+   "tier": "r"
+  },
+  {
+   "name": "Switzerland",
+   "map": "Switzerland",
+   "tier": "r"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "r"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "e"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "e"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "l"
+  }
+ ],
+ "count": 13,
+ "fact": "The first Winter Olympics were held in 1924.",
+ "sub": "Milan–Cortina 2026 was the 25th Winter Games.",
+ "source": "IOC",
+ "note": "Counted by where the host city is today. Includes Milan–Cortina 2026.",
+ "clip": {
+  "day": 6,
+  "slot": 2,
+  "hook": "Name a country that has hosted the Winter Olympics",
+  "pick": "Bosnia and Herz.",
+  "path": [
+   {
+    "t": 0,
+    "lon": 18.0,
+    "lat": 44.1
+   }
+  ],
+  "fact": "Sarajevo hosted the Winter Olympics in 1984."
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "id": "eu-members",
+ "deck": "Language & money",
+ "level": 1,
+ "eyebrow": "Drop a pin in any country in",
+ "prompt": "The European Union",
+ "answers": [
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "c"
+  },
+  {
+   "name": "Germany",
+   "map": "Germany",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "u"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "u"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "u"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "u"
+  },
+  {
+   "name": "Ireland",
+   "map": "Ireland",
+   "tier": "u"
+  },
+  {
+   "name": "Sweden",
+   "map": "Sweden",
+   "tier": "u"
+  },
+  {
+   "name": "Poland",
+   "map": "Poland",
+   "tier": "u"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "u"
+  },
+  {
+   "name": "Denmark",
+   "map": "Denmark",
+   "tier": "r"
+  },
+  {
+   "name": "Finland",
+   "map": "Finland",
+   "tier": "r"
+  },
+  {
+   "name": "Czechia",
+   "map": "Czechia",
+   "tier": "r"
+  },
+  {
+   "name": "Hungary",
+   "map": "Hungary",
+   "tier": "r"
+  },
+  {
+   "name": "Romania",
+   "map": "Romania",
+   "tier": "r"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "r"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "e"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "e"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "e"
+  },
+  {
+   "name": "Estonia",
+   "map": "Estonia",
+   "tier": "e"
+  },
+  {
+   "name": "Latvia",
+   "map": "Latvia",
+   "tier": "e"
+  },
+  {
+   "name": "Lithuania",
+   "map": "Lithuania",
+   "tier": "e"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "e"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "l"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "l"
+  }
+ ],
+ "count": 27,
+ "fact": "The EU has 27 member countries.",
+ "sub": "Norway, Switzerland and the UK aren’t members.",
+ "source": "European Union",
+ "clip": {
+  "day": 6,
+  "slot": 1,
+  "hook": "Name a country in the European Union",
+  "pick": "Cyprus",
+  "path": [
+   {
+    "t": 0,
+    "lon": 32.95,
+    "lat": 34.92
+   }
+  ],
+  "fact": "The EU has 27 member countries."
+ }
+}

@@ -1,0 +1,322 @@
+{
+ "kind": "fail",
+ "style": "F",
+ "id": "in-asia",
+ "social": true,
+ "deck": "Regions",
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "In Asia",
+ "answers": [
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "c"
+  },
+  {
+   "name": "South Korea",
+   "map": "South Korea",
+   "tier": "c"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "u"
+  },
+  {
+   "name": "Malaysia",
+   "map": "Malaysia",
+   "tier": "u"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "u"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "u"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "u"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "u"
+  },
+  {
+   "name": "Thailand",
+   "map": "Thailand",
+   "tier": "u"
+  },
+  {
+   "name": "Vietnam",
+   "map": "Vietnam",
+   "tier": "u"
+  },
+  {
+   "name": "Afghanistan",
+   "map": "Afghanistan",
+   "tier": "r"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "r"
+  },
+  {
+   "name": "Cambodia",
+   "map": "Cambodia",
+   "tier": "r"
+  },
+  {
+   "name": "Iran",
+   "map": "Iran",
+   "tier": "r"
+  },
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "r"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "r"
+  },
+  {
+   "name": "Mongolia",
+   "map": "Mongolia",
+   "tier": "r"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "r"
+  },
+  {
+   "name": "North Korea",
+   "map": "North Korea",
+   "tier": "r"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "r"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "r"
+  },
+  {
+   "name": "Sri Lanka",
+   "map": "Sri Lanka",
+   "tier": "r"
+  },
+  {
+   "name": "Taiwan",
+   "map": "Taiwan",
+   "tier": "r"
+  },
+  {
+   "name": "United Arab Emirates",
+   "map": "United Arab Emirates",
+   "tier": "r"
+  },
+  {
+   "name": "Bahrain",
+   "map": "Bahrain",
+   "tier": "e"
+  },
+  {
+   "name": "Jordan",
+   "map": "Jordan",
+   "tier": "e"
+  },
+  {
+   "name": "Kazakhstan",
+   "map": "Kazakhstan",
+   "tier": "e"
+  },
+  {
+   "name": "Kuwait",
+   "map": "Kuwait",
+   "tier": "e"
+  },
+  {
+   "name": "Lebanon",
+   "map": "Lebanon",
+   "tier": "e"
+  },
+  {
+   "name": "Maldives",
+   "map": "Maldives",
+   "tier": "e"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "e"
+  },
+  {
+   "name": "Oman",
+   "map": "Oman",
+   "tier": "e"
+  },
+  {
+   "name": "Palestine",
+   "map": "Palestine",
+   "tier": "e"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "e"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "e"
+  },
+  {
+   "name": "Uzbekistan",
+   "map": "Uzbekistan",
+   "tier": "e"
+  },
+  {
+   "name": "Yemen",
+   "map": "Yemen",
+   "tier": "e"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "e"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "e"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "e"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "l"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "l"
+  },
+  {
+   "name": "Kyrgyzstan",
+   "map": "Kyrgyzstan",
+   "tier": "l"
+  },
+  {
+   "name": "Laos",
+   "map": "Laos",
+   "tier": "l"
+  },
+  {
+   "name": "Tajikistan",
+   "map": "Tajikistan",
+   "tier": "l"
+  },
+  {
+   "name": "Timor-Leste",
+   "map": "Timor-Leste",
+   "tier": "l"
+  },
+  {
+   "name": "Turkmenistan",
+   "map": "Turkmenistan",
+   "tier": "l"
+  }
+ ],
+ "count": 50,
+ "fact": "Laos is the only landlocked country in Southeast Asia.",
+ "sub": "Asia is home to over half the world's people.",
+ "note": "Countries partly in Asia (Russia, Turkey, Georgia, Armenia, Azerbaijan, Cyprus) count.",
+ "clip": {
+  "hook": "Name a country in Asia",
+  "pick": "Laos",
+  "path": [
+   {
+    "t": 0,
+    "lon": 102.6,
+    "lat": 19.8
+   }
+  ],
+  "common": [
+   "China"
+  ],
+  "lockName": "China",
+  "drag": [
+   {
+    "t": 0.25,
+    "lon": 110.2,
+    "lat": 16.6
+   },
+   {
+    "t": 1.1,
+    "lon": 102.8,
+    "lat": 19.7
+   },
+   {
+    "t": 1.6,
+    "lon": 102.3,
+    "lat": 20.2
+   },
+   {
+    "t": 2.1,
+    "lon": 103.1,
+    "lat": 19.4
+   },
+   {
+    "t": 2.75,
+    "lon": 102.2,
+    "lat": 23.4
+   }
+  ],
+  "frame": [
+   [
+    99.5,
+    11.0
+   ],
+   [
+    108.0,
+    24.6
+   ],
+   [
+    100.0,
+    24.6
+   ]
+  ],
+  "fact": "Laos is the only landlocked country in Southeast Asia."
+ }
+}
