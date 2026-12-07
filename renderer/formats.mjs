@@ -1205,7 +1205,7 @@ function qCta(ctx, t) {
   const pulse = 1 + 0.045 * Math.sin(Math.PI * clamp((t - (QT.rev + 0.9)) / 0.5));
   ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(pulse, pulse); ctx.translate(-(x + w / 2), -(y + h / 2));
   ctx.fillStyle = BTN_RED; rr(ctx, x, y, w, h, 32); ctx.fill();
-  const label = 'Today’s 5 are live · link in bio';
+  const label = card.social ? 'Free daily map game · link in bio' : 'Today’s 5 are live · link in bio'; // social-only cards aren't today's 5 (Dec 7)
   let fs = 44; ctx.font = `${fs}px Fig800`; while (fs > 30 && ctx.measureText(label).width > w - 60) { fs--; ctx.font = `${fs}px Fig800`; }
   ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, x + w / 2, y + h / 2 + fs * 0.36);
   ctx.restore();
@@ -1580,7 +1580,7 @@ const showName = (name) => displayName(name).toUpperCase();
 const PICK_HEAD = `${showName(pickName)} · ${pickTier.name.toUpperCase()}`;
 const PICK_BIG = '+' + fmt(pickTier.pts);
 const PICK_FACT = X.fact || card.fact;
-const CTA_LABEL = X.cta || 'Today’s 5 are live · link in bio', CTA_URL = X.url || 'gamenightroom.com/daily';
+const CTA_LABEL = X.cta || (card.social ? 'Free daily map game · link in bio' : 'Today’s 5 are live · link in bio'), CTA_URL = X.url || 'gamenightroom.com/daily';
 const EV = []; const QUIET = []; // sound events for audio.py v6
 const ev = (t, k, more = {}) => EV.push({ t: +t.toFixed(3), k, ...more });
 

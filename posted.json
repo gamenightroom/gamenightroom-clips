@@ -1,27 +1,18 @@
 {
- "about": "From Dec 6 evening (Aman, Dec 6: post more; 60 social-only cards approved): only easy map clips that open on the game screen. TikTok 5 a day: 09:00 map, 12:00 map, 16:00 fail of the day, 19:00 map, 21:00 map. Instagram 3: 09:00, 16:00, 19:00. YouTube 3: 09:00, 16:00, 19:00. Cards come from the Daily (only after their day is played: #n is played on Dec 1 + n) and from cards/social (no spoiler rule). Styles: Q --no-intro, and F for fail clips. Paused: style E, number trivia, the format tests, shelf spins and how-tos. Times are America/Los_Angeles.",
+ "about": "From Dec 7, 3 pm (Aman): TikTok gets ONE post a day at a prime-time slot (18:00 by default; Dec 7 test at 15:30), a different-looking video every day, made in Aman's chats, never a map card (TikTok stopped distributing 5 near-identical map clips a day on Dec 6-7). The nightly task no longer touches TikTok. Instagram 3 a day and YouTube 3 a day keep the map schedule: 09:00 map, 16:00 fail of the day, 19:00 map. Captions are written fresh each time (no template); every clip gets its own lo-fi bed (audio.py picks it from the file name); social-only cards say 'Free daily map game' instead of 'Today's 5 are live'. Earlier: From Dec 6 evening (Aman, Dec 6: post more; 60 social-only cards approved): only easy map clips that open on the game screen. TikTok 5 a day: 09:00 map, 12:00 map, 16:00 fail of the day, 19:00 map, 21:00 map. Instagram 3: 09:00, 16:00, 19:00. YouTube 3: 09:00, 16:00, 19:00. Cards come from the Daily (only after their day is played: #n is played on Dec 1 + n) and from cards/social (no spoiler rule). Styles: Q --no-intro, and F for fail clips. Paused: style E, number trivia, the format tests, shelf spins and how-tos. Times are America/Los_Angeles.",
  "slots": {
   "09:00": {
    "kind": "map",
    "style": "Q --no-intro",
    "channels": [
-    "tiktok",
     "instagram",
     "youtube"
-   ]
-  },
-  "12:00": {
-   "kind": "map",
-   "style": "Q --no-intro",
-   "channels": [
-    "tiktok"
    ]
   },
   "16:00": {
    "kind": "fail",
    "style": "F (Q --no-intro if no card fits)",
    "channels": [
-    "tiktok",
     "instagram",
     "youtube"
    ]
@@ -30,27 +21,21 @@
    "kind": "map",
    "style": "Q --no-intro",
    "channels": [
-    "tiktok",
     "instagram",
     "youtube"
    ]
   },
-  "21:00": {
-   "kind": "map",
-   "style": "Q --no-intro",
-   "channels": [
-    "tiktok"
-   ]
+  "tiktok": {
+   "18:00": "one new-format video a day, queued from Aman's chats; never a map card; the nightly task never creates or edits TikTok posts"
   },
-  "since": "2026-12-06 (21:00), whole days from 2026-12-07",
+  "since": "2026-12-07 15:00 (Aman)",
   "paused": [
    "style E",
    "number trivia (fast and classic Guess it)",
    "17:30 format tests",
    "shelf spins",
    "how-tos"
-  ],
-  "note": "TikTok 5, Instagram 3, YouTube 3 (Buffer's YouTube limit). No two cards from the same deck in a day. Every TikTok and Instagram caption ends with #gamenightroom."
+  ]
  },
  "posts": [
   {
@@ -640,6 +625,37 @@
     "tiktok": "6b164390a5bed0ae3e3cea1a"
    },
    "sha": "74f1dbd3edebcca814d9b5989816024901751b7f"
+  },
+  {
+   "date": "2026-12-07",
+   "slot": "15:30",
+   "kind": "runway",
+   "game": "high-noon",
+   "title": "Would you false-start?",
+   "file": "clips/samples/high-noon-refined.mp4",
+   "sha": "ed31e346b00ca45c55ca77474e0c2400f4a908d4",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b173c96ed2dd96a9067637d"
+   },
+   "note": "Aman's Runway video (made via ChatGPT), refined: true-proportion iPhone, centred; sound levelled to -16 LUFS. TikTok format test (is the same-template look why nothing gets distributed?)"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "18:00",
+   "kind": "draft20",
+   "game": "opening-bid",
+   "title": "$20 Drive-thru Draft",
+   "file": "clips/samples/ob-draft20-drivethru.mp4",
+   "sha": "639c5e6343589ac27d18bd9d8220c3b289443d5c",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b17393a6c365516ba81b450"
+   }
   }
  ],
  "formatTests": {
@@ -742,6 +758,20 @@
    "s-starts-with-u",
    "s-borders-spain",
    "s-in-asia"
+  ]
+ },
+ "tiktokDrafts": {
+  "note": "Dec 7, 2:55 pm: these scheduled TikTok map posts were moved to Buffer drafts (not deleted) when TikTok went to 1 a day",
+  "ids": [
+   "6b14f2dab4760ec00e4b1ab2",
+   "6b14f2e1917a597feb8f17c1",
+   "6b15ed6168318216fab5aea2",
+   "6b16436dd51de05ba654cb59",
+   "6b16437e66486dea50a1f38b",
+   "6b16437f66486dea50a1f3b7",
+   "6b16438f171fd13e2f6928fb",
+   "6b164390a5bed0ae3e3cea1a",
+   "6b16e91d6adf7a9748c55e2b (Imposter explainer, held until TikTok reach recovers)"
   ]
  }
 }

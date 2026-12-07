@@ -7,7 +7,7 @@ events.json comes from render.mjs: the timeline T, the style, the duration and t
 luggage tag changes country. Everything is synthesized here (no samples, no licensed music),
 so it is safe to publish anywhere.
 """
-import json
+import json, os
 import sys
 
 import numpy as np
@@ -273,6 +273,28 @@ def sparkle(buf, t, n=6, gain=0.035):
 # C major lo-fi turnaround: Fmaj9 – Em7 – Dm9 – Cmaj9 (roots up an octave so phone speakers carry them)
 L_PROG = [(53, [57, 60, 64, 67]), (52, [55, 59, 62, 64]), (50, [53, 57, 60, 64]), (48, [52, 55, 59, 62])]
 L_MEL = [[None, 76, None, 79], [None, 74, 76, None], [None, 72, None, 74], [79, None, 76, None]]  # sparse, C pentatonic
+
+# Music variety (Aman, Dec 7: TikTok stopped showing 5 near-identical clips a day): every clip gets its own lo-fi bed,
+# one of four progressions in one of six keys at one of five tempos, picked from the output file name, so two clips
+# rarely share a bed. ev["music"] (an int) forces one.
+import hashlib as _hl
+_SEED = int(ev["music"]) if ev.get("music") is not None else int(_hl.md5(os.path.basename(OUT).encode()).hexdigest()[:8], 16)
+_PROGS = [
+    (L_PROG, L_MEL),  # Fmaj9 – Em7 – Dm9 – Cmaj9
+    ([(50, [53, 57, 60, 64]), (55, [59, 62, 65, 69]), (48, [52, 55, 59, 62]), (45, [48, 52, 55, 60])],
+     [[None, 74, None, 77], [None, 72, 74, None], [None, 76, None, 79], [72, None, 74, None]]),  # Dm9 – G13 – Cmaj9 – Am7
+    ([(57, [60, 64, 67, 71]), (53, [57, 60, 64, 67]), (48, [52, 55, 59, 62]), (55, [59, 62, 65, 69])],
+     [[None, 76, None, 72], [None, 69, 72, None], [None, 74, None, 76], [79, None, 74, None]]),  # Am9 – Fmaj7 – Cmaj7 – G9
+    ([(53, [57, 60, 64, 67]), (55, [59, 62, 65, 69]), (52, [55, 59, 62, 65]), (57, [60, 64, 67, 71])],
+     [[None, 72, None, 76], [None, 74, 79, None], [None, 76, None, 74], [72, None, 69, None]]),  # Fmaj7 – G9 – Em7 – Am9
+]
+_KEY = [-3, -2, -1, 0, 1, 2][(_SEED // 4) % 6]
+_p, _m = _PROGS[_SEED % 4]
+L_PROG = [(r + _KEY, [n + _KEY for n in ch]) for r, ch in _p]
+L_MEL = [[(n + _KEY) if n else None for n in bar] for bar in _m]
+LBPM = [74, 78, 80, 84, 88][(_SEED // 24) % 5]
+LBEAT = 60 / LBPM
+rng = np.random.default_rng(_SEED % (2 ** 32))
 
 
 def lofi_bed(quiet, calm_after=None):
