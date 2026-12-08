@@ -24,7 +24,7 @@ GlobalFonts.registerFromPath(path.join(HERE, 'assets/fonts/Anton-Regular.ttf'), 
 GlobalFonts.registerFromPath('/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf', 'Emoji');
 const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
-const out = argv[0], stillsArg = opt('--stills'), voiceDir = opt('--voices');
+const out = argv[0], stillsArg = opt('--stills'), voiceDir = opt('--voices'), noVox = argv.includes('--novox');
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const easeOut = (x) => 1 - Math.pow(1 - clamp(x), 3);
 const easeInOut = (x) => { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
@@ -179,8 +179,8 @@ function table(ctx, t, o = {}) {
 }
 
 // ---------- the script. Each line: id, speaker, text, gap before. Times come from how long each line takes to say
-const CPS = 0.052;
-function sayTime(text) { let t = 0; for (const c of text) t += c === '…' ? 0.42 : c === ',' ? 0.16 : '.!?'.includes(c) ? 0.2 : CPS; return t; }
+const CPS = 0.064; // close to a real voice reading these lines
+function sayTime(text) { let t = 0; for (const c of text) t += c === '…' ? 0.5 : c === ',' ? 0.18 : '.!?'.includes(c) ? 0.22 : CPS; return t; }
 const SCENES = [
   { id: 'dna', lines: [['mom', 'The DNA test came back.', 0.55], ['mom', 'Someone at this table… isn’t really family.', 0.3]], tail: 0.25 },
   { id: 'look', lines: [], tail: 1.9 },
@@ -228,7 +228,7 @@ const BLIPS = [];
 for (const l of LINES) {
   if (VOICE[l.id]) continue; let t = l.t0, k = 0;
   for (const c of l.text) {
-    const d = c === '…' ? 0.42 : c === ',' ? 0.16 : '.!?'.includes(c) ? 0.2 : CPS;
+    const d = c === '…' ? 0.5 : c === ',' ? 0.18 : '.!?'.includes(c) ? 0.22 : CPS;
     if (/[a-z0-9$]/i.test(c) && k % 3 === 0) BLIPS.push({ who: l.who, t, d: 0.095, p: PITCH[l.who] * (0.9 + ((k * 7919) % 23) / 100) });
     if (/[a-z0-9$]/i.test(c)) k++; t += d;
   }
@@ -519,7 +519,7 @@ if (stillsArg) {
     const s = Object.fromEntries(SCENES.map((x) => [x.id, x.t0]));
     const cl = LINES.filter((x) => x.scene === 'clues');
     fs.writeFileSync(plan, JSON.stringify({
-      duration: DUR, blips: BLIPS, voices: LINES.filter((l) => VOICE[l.id]).map((l) => ({ t: l.t0, file: VOICE[l.id].file })),
+      duration: DUR, blips: noVox ? [] : BLIPS, voices: LINES.filter((l) => VOICE[l.id]).map((l) => ({ t: l.t0, file: VOICE[l.id].file })),
       thunder: [s.dna + 0.12, L('L05').t0 - 0.02], rain: [0, s.files, s.clues, s.end],
       stings: [[s.look + 0.02, 0], [s.look + 0.57, 1], [s.look + 1.12, 2], [s.reveal + 0.3, 3], [s.glance + 1.15, 4]],
       imposterHit: L('L05').t0, doorbell: s.door + 0.05, swish: [s.files, s.files + 1.45, s.files + 2.85, s.end], pops: [cl[1].t0 - 0.28, cl[2].t0 - 0.28, cl[3].t0 - 0.28, s.who, s.next].map((x) => +x.toFixed(3)),
