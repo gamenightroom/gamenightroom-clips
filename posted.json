@@ -650,12 +650,10 @@
    "title": "$20 Drive-thru Draft",
    "file": "clips/samples/ob-draft20-drivethru.mp4",
    "sha": "639c5e6343589ac27d18bd9d8220c3b289443d5c",
-   "channels": [
-    "tiktok"
-   ],
-   "buffer": {
-    "tiktok": "6b17393a6c365516ba81b450"
-   }
+   "channels": [],
+   "buffer": {},
+   "tiktokDraft": "6b17393a6c365516ba81b450",
+   "note": "Moved to TikTok drafts Dec 7 16:29 (Aman: hold the best videos, incl. Opening Bid, until TikTok reach recovers)."
   },
   {
    "date": "2026-12-07",
@@ -676,6 +674,22 @@
    },
    "note": "All three channels at 16:30 (Aman, 16:14). Swapped to v2 (spacing clean-up) at 16:03. YouTube Imposter explainer (6b16642c171fd13e2f795696, was 19:10) moved to drafts to free the 3-per-day slot. TikTok copy moved to drafts (Aman, 16:15): keep TikTok at 1 post a day; post it on a later day.",
    "tiktokDraft": "6b173fa886f1594f80a6a144"
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "18:00",
+   "kind": "recovery-wib",
+   "game": "map-quiz",
+   "title": "Which is bigger? map quiz #1 (countries)",
+   "file": "clips/recovery/wib-1-countries.mp4",
+   "sha": "f77abc6a11a630cac096503111a2581c14e1269f",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b1750558a5d2505764ad1e1"
+   },
+   "note": "TikTok recovery week post 1: original format, no link in the caption, no hero content."
   }
  ],
  "formatTests": {
@@ -792,10 +806,15 @@
    "6b16438f171fd13e2f6928fb",
    "6b164390a5bed0ae3e3cea1a",
    "6b16e91d6adf7a9748c55e2b (Imposter explainer, held until TikTok reach recovers)",
-   "6b173fa886f1594f80a6a144 (Opening Bid explainer, for a later day)"
+   "6b173fa886f1594f80a6a144 (Opening Bid explainer, for a later day)",
+   "6b17393a6c365516ba81b450 ($20 Drive-thru Draft, held until TikTok reach recovers)"
   ]
  },
  "youtubeDrafts": [
   "6b16642c171fd13e2f795696"
- ]
+ ],
+ "tiktokRecovery": {
+  "started": "2026-12-07",
+  "rule": "1 TikTok a day at 18:00, every one a different original format, no URL in captions, no template map cards. Hero videos (Imposter explainer, Opening Bid explainer, $20 Draft) stay in drafts until two posts in a row pass 300 views at 24 hours in the TikTok app."
+ }
 }
