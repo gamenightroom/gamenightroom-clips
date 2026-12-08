@@ -667,16 +667,15 @@
    "sha": "5bc116c149f1c1fd886e5a69600243536b8c01e9",
    "composed": "https://assets.vidiq.com/compositions/ec1dd903-da8d-48c0-84e0-ba2229f6280a/xo7z1v75h9c5um3eufvpv2ql.mp4",
    "channels": [
-    "tiktok",
     "instagram",
     "youtube"
    ],
    "buffer": {
-    "tiktok": "6b173fa886f1594f80a6a144",
     "instagram": "6b173fa886f1594f80a6a181",
     "youtube": "6b174c1847d203cbe2c7b9af"
    },
-   "note": "All three channels at 16:30 (Aman, 16:14). Swapped to v2 (spacing clean-up) at 16:03. YouTube Imposter explainer (6b16642c171fd13e2f795696, was 19:10) moved to drafts to free the 3-per-day slot."
+   "note": "All three channels at 16:30 (Aman, 16:14). Swapped to v2 (spacing clean-up) at 16:03. YouTube Imposter explainer (6b16642c171fd13e2f795696, was 19:10) moved to drafts to free the 3-per-day slot. TikTok copy moved to drafts (Aman, 16:15): keep TikTok at 1 post a day; post it on a later day.",
+   "tiktokDraft": "6b173fa886f1594f80a6a144"
   }
  ],
  "formatTests": {
