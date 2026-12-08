@@ -1029,7 +1029,7 @@
  ],
  "tiktokRecovery": {
   "started": "2026-12-07",
-  "rule": "4 TikToks a day at 09:00, 12:00, 16:00 and 19:00 PT (Aman, Dec 8, 1:14 pm), each a different format: 09:00 Daily map card with answers held back; 12:00 a map-card twist (Fail of the day / Obvious answers lose / 5-second clock); 16:00 format test (Paint Chip pick, Which is bigger, $20 draft); 19:00 main video (explainers, DNA Test, skits). No URL in captions. Buffer free plan caps scheduled posts at 10.",
+  "rule": "4 TikToks a day at 09:00, 12:00, 16:00 and 19:00 PT. Aman, Dec 8 3:48 pm: map videos are repetitive; at most one map video (Daily tease, fail, obvious, clock, shape, which-is-bigger) every 4th-5th post. Every other post a different non-map format (Paint Chip, Who's closer, explainers, $20 draft, skits, promos). No URL in captions. Buffer free plan caps scheduled posts at 10.",
   "dec8Reset": {
    "drafted": {
     "wib-1": "6b1750558a5d2505764ad1e1",
@@ -1040,98 +1040,89 @@
    },
    "scheduled": [
     {
-     "at": "2026-12-08T14:00-08:00",
-     "fmt": "fail",
-     "clip": "x-fail-borders-germany.mp4",
-     "post": "6b14f2dab4760ec00e4b1ab2"
+     "at": "2026-12-08T14:00",
+     "fmt": "map: fail",
+     "post": "6b14f2dab4760ec00e4b1ab2",
+     "status": "sent"
     },
     {
-     "at": "2026-12-08T16:00-08:00",
-     "fmt": "paint chip",
-     "clip": "recovery/paintchip-pick-1.mp4",
-     "post": "6b177dadb0e92e6cb1bd10b6"
+     "at": "2026-12-08T15:49",
+     "fmt": "paint chip 1",
+     "post": "6b177dadb0e92e6cb1bd10b6",
+     "status": "shared now"
     },
     {
-     "at": "2026-12-08T19:00-08:00",
-     "fmt": "explainer",
-     "clip": "Imposter explainer (vidIQ)",
+     "at": "2026-12-08T19:00",
+     "fmt": "Imposter explainer",
      "post": "6b16e91d6adf7a9748c55e2b"
     },
     {
-     "at": "2026-12-09T09:00-08:00",
-     "fmt": "tease",
-     "clip": "recovery/tease-andes.mp4",
+     "at": "2026-12-09T09:00",
+     "fmt": "Who's closer 1",
+     "post": "6b175522966eb50a7a266645"
+    },
+    {
+     "at": "2026-12-09T12:00",
+     "fmt": "$20 Drive-thru draft",
+     "post": "6b17393a6c365516ba81b450"
+    },
+    {
+     "at": "2026-12-09T16:00",
+     "fmt": "map: Andes tease",
      "post": "6b1873f077fc20f12a780f08"
     },
     {
-     "at": "2026-12-09T12:00-08:00",
-     "fmt": "fail",
-     "clip": "x-fail-in-asia.mp4",
-     "post": "6b16437f66486dea50a1f3b7"
+     "at": "2026-12-09T19:00",
+     "fmt": "Mic Drop explainer",
+     "post": "6b18978adb94c08c06d322e5"
     },
     {
-     "at": "2026-12-09T16:00-08:00",
-     "fmt": "which is bigger",
-     "clip": "recovery/wib-1-countries.mp4",
-     "post": "6b1750558a5d2505764ad1e1"
+     "at": "2026-12-10T09:00",
+     "fmt": "paint chip 2",
+     "post": "6b1873fe410c97b4fb304361"
     },
     {
-     "at": "2026-12-09T19:00-08:00",
-     "fmt": "explainer",
-     "clip": "Opening Bid explainer (vidIQ)",
+     "at": "2026-12-10T12:00",
+     "fmt": "Opening Bid explainer",
      "post": "6b173fa886f1594f80a6a144"
     },
     {
-     "at": "2026-12-10T09:00-08:00",
-     "fmt": "tease",
-     "clip": "recovery/tease-black-sea.mp4",
+     "at": "2026-12-10T16:00",
+     "fmt": "map: Black Sea tease",
      "post": "6b1873fded80e8e6a84d8d9d"
     },
     {
-     "at": "2026-12-10T12:00-08:00",
-     "fmt": "obvious",
-     "clip": "x-obvious-mens-world-cup-hosts.mp4",
-     "post": "6b14f2df6f7991d6c51632f9"
-    },
-    {
-     "at": "2026-12-10T16:00-08:00",
-     "fmt": "paint chip",
-     "clip": "recovery/paintchip-pick-2.mp4",
-     "post": "6b1873fe410c97b4fb304361"
+     "at": "2026-12-10T19:00",
+     "fmt": "DNA Test skit",
+     "post": "6b18740f410c97b4fb304b8f"
     }
    ],
    "waitingOnBufferUpload": [],
    "note": "Uploads work again (Dec 8, 1:17 pm).",
    "queued": [
     {
-     "at": "2026-12-10T19:00-08:00",
-     "fmt": "skit",
-     "clip": "ads/dna-test-final.mp4",
-     "post": "6b18740f410c97b4fb304b8f",
-     "status": "draft until a slot frees up (10-post cap)"
+     "at": "2026-12-11T09:00",
+     "fmt": "paint chip 3 (render a new set)"
     },
     {
-     "at": "2026-12-11T09:00-08:00",
-     "fmt": "tease",
-     "clip": "to render from Daily set #10"
+     "at": "2026-12-11T12:00",
+     "fmt": "Who's closer 2",
+     "post": "6b17565ba8ee5de046900faa"
     },
     {
-     "at": "2026-12-11T12:00-08:00",
-     "fmt": "clock",
-     "clip": "x-clock-summer-olympics-hosts.mp4",
-     "post": "6b13dcde7e23856cadb2a89b"
+     "at": "2026-12-11T16:00",
+     "fmt": "map: Fri Daily tease (render from set #10)"
     },
     {
-     "at": "2026-12-11T16:00-08:00",
-     "fmt": "draft",
-     "clip": "samples/ob-draft20-drivethru.mp4",
-     "post": "6b17393a6c365516ba81b450"
-    },
-    {
-     "at": "2026-12-11T19:00-08:00",
-     "fmt": "explainer",
-     "clip": "samples/micdrop-explainer-novo.mp4"
+     "at": "2026-12-11T19:00",
+     "fmt": "Imposter promo 'Who's bluffing' or a skit if voices arrive",
+     "clip": "promo-imposter-whos-bluffing.mp4"
     }
+   ],
+   "draftedMaps": [
+    "6b16437f66486dea50a1f3b7 fail Asia",
+    "6b1750558a5d2505764ad1e1 which is bigger",
+    "6b14f2df6f7991d6c51632f9 obvious WC hosts"
    ]
   }
  }
