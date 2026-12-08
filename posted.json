@@ -419,7 +419,7 @@
     "tiktok": "6b16e91d6adf7a9748c55e2b"
    },
    "sha": "b60cabc316e2147cc179dbf8eea2345fa4f608a6",
-   "note": "Imposter acquisition test (Aman, Dec 6, 11:38 pm: post it at prime time on all three). Extra post on top of the schedule; not a map card.",
+   "note": "Imposter acquisition test (Aman, Dec 6, 11:38 pm: post it at prime time on all three). Extra post on top of the schedule; not a map card. YouTube copy moved to drafts Dec 7 16:15 for the Opening Bid explainer.",
    "source_novo": "clips/samples/imposter-explainer-v2-novo.mp4",
    "replaced": "Dec 7, 2:40 pm (Aman): the Social Gamebox-style Imposter explainer (vidIQ voice, true iPhone proportions) replaced \"Who's bluffing?\" in the same three Buffer posts; new captions; AI label on for TikTok and Instagram"
   },
@@ -659,7 +659,7 @@
   },
   {
    "date": "2026-12-07",
-   "slot": "20:00",
+   "slot": "16:30",
    "kind": "explainer",
    "game": "opening-bid",
    "title": "How to play Opening Bid (Gamebox-style explainer, vidIQ voice)",
@@ -668,13 +668,15 @@
    "composed": "https://assets.vidiq.com/compositions/ec1dd903-da8d-48c0-84e0-ba2229f6280a/xo7z1v75h9c5um3eufvpv2ql.mp4",
    "channels": [
     "tiktok",
-    "instagram"
+    "instagram",
+    "youtube"
    ],
    "buffer": {
     "tiktok": "6b173fa886f1594f80a6a144",
-    "instagram": "6b173fa886f1594f80a6a181"
+    "instagram": "6b173fa886f1594f80a6a181",
+    "youtube": "6b174c1847d203cbe2c7b9af"
    },
-   "note": "IG at 20:30. YouTube skipped: 3-per-24h limit full until Dec 8 09:00. Swapped to v2 (spacing clean-up) at 16:03."
+   "note": "All three channels at 16:30 (Aman, 16:14). Swapped to v2 (spacing clean-up) at 16:03. YouTube Imposter explainer (6b16642c171fd13e2f795696, was 19:10) moved to drafts to free the 3-per-day slot."
   }
  ],
  "formatTests": {
@@ -792,5 +794,8 @@
    "6b164390a5bed0ae3e3cea1a",
    "6b16e91d6adf7a9748c55e2b (Imposter explainer, held until TikTok reach recovers)"
   ]
- }
+ },
+ "youtubeDrafts": [
+  "6b16642c171fd13e2f795696"
+ ]
 }
