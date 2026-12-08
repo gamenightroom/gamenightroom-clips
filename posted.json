@@ -763,6 +763,22 @@
    "buffer": {
     "tiktok": "6b17565c8146f41ca3b32450"
    }
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "19:00",
+   "kind": "recovery-paintchip-pick",
+   "game": "paint-chip",
+   "title": "Paint Chip ad: pick the real color (A–D), school bus / Tiffany / Shrek / Barbie",
+   "file": "clips/recovery/paintchip-pick-1.mp4",
+   "sha": "b57b89d51189f23f5161af97b7855d47d57f7879",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b177dadb0e92e6cb1bd10b6"
+   },
+   "note": "Aman approved this format Dec 7 7:46 pm ('This is great'): game premise, not 1:1 screens; four options so it's clear what you pick."
   }
  ],
  "formatTests": {
