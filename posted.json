@@ -779,6 +779,131 @@
     "tiktok": "6b177dadb0e92e6cb1bd10b6"
    },
    "note": "Aman approved this format Dec 7 7:46 pm ('This is great'): game premise, not 1:1 screens; four options so it's clear what you pick."
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "09:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 7,
+   "card": "new-seven-wonders",
+   "pick": "Jordan",
+   "file": "clips/q-rf-007-new-seven-wonders-n.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b1795eb94f7f1d40f71a46f",
+    "youtube": "6b1795ece9a01f6c1ca0f016"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "Name a country with a New 7 Wonder 🏛️ #shorts"
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "16:00",
+   "kind": "fail",
+   "style": "F",
+   "day": 7,
+   "card": "copa-america-winners",
+   "pick": "Bolivia",
+   "lock": "Brazil",
+   "post": "posts/x-fail-copa-america-winners.json",
+   "file": "clips/x-fail-copa-america-winners.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b1795ede9a01f6c1ca0f09c",
+    "youtube": "6b1795edeec48920d0ea2564"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "Yellow fumbled the Copa América question 😬 #shorts"
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "19:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 7,
+   "card": "population-100m",
+   "pick": "Ethiopia",
+   "file": "clips/q-rf-007-population-100m-n.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b1795ee94f7f1d40f71a621",
+    "youtube": "6b1795efe9a01f6c1ca0f233"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "Only 16 countries have 100 million+ people 🌏 #shorts"
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "09:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 8,
+   "card": "f1-2025-races",
+   "pick": "Azerbaijan",
+   "file": "clips/q-rf-008-f1-2025-races-n.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b17960694f7f1d40f71b39d",
+    "youtube": "6b179606e9a01f6c1ca103fe"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "F1 2025: name a host country 🏎️ #shorts"
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "16:00",
+   "kind": "fail",
+   "style": "F",
+   "day": 4,
+   "card": "borders-china",
+   "pick": "Bhutan",
+   "lock": "India",
+   "post": "posts/x-fail-borders-china.json",
+   "file": "clips/x-fail-borders-china.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b179607eec48920d0ea37da",
+    "youtube": "6b179607eec48920d0ea3877"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "Yellow vs. China's 14 neighbors 🫠 #shorts",
+   "note": "Bhutan is Epic (+750), the clip says so"
+  },
+  {
+   "date": "2026-12-10",
+   "slot": "19:00",
+   "kind": "map",
+   "style": "Q --no-intro",
+   "day": 3,
+   "card": "mediterranean-coast",
+   "pick": "Slovenia",
+   "file": "clips/q-rf-003-mediterranean-coast-n.mp4",
+   "channels": [
+    "instagram",
+    "youtube"
+   ],
+   "buffer": {
+    "instagram": "6b17960894f7f1d40f71b4ab",
+    "youtube": "6b1796097206e7ff6207a095"
+   },
+   "sha": "022c8c56211f3dda4aebd5bc7772de3a71c44139",
+   "ytTitle": "Mediterranean quiz: how rare can you go? 🌊 #shorts"
   }
  ],
  "formatTests": {
