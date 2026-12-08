@@ -1,0 +1,124 @@
+{
+ "kind": "fail",
+ "style": "F",
+ "id": "copa-america-winners",
+ "deck": "Sports",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that has",
+ "prompt": "Won the Copa America",
+ "answers": [
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "c"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "u"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "r"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "r"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "e"
+  },
+  {
+   "name": "Paraguay",
+   "map": "Paraguay",
+   "tier": "e"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "l"
+  }
+ ],
+ "fact": "The Copa America is the oldest national-team tournament still played.",
+ "sub": "It began in 1916.",
+ "source": "CONMEBOL",
+ "note": "Ecuador and Venezuela have never won it.",
+ "count": 8,
+ "clip": {
+  "day": 7,
+  "slot": 4,
+  "hook": "Name a country that’s won the Copa America",
+  "pick": "Bolivia",
+  "path": [
+   {
+    "t": 0,
+    "lon": -64.8,
+    "lat": -16.8
+   }
+  ],
+  "common": [
+   "Brazil"
+  ],
+  "lockName": "Brazil",
+  "drag": [
+   {
+    "t": 0.25,
+    "lon": -54.5,
+    "lat": -19.5
+   },
+   {
+    "t": 1.1,
+    "lon": -64.9,
+    "lat": -16.7
+   },
+   {
+    "t": 1.6,
+    "lon": -65.6,
+    "lat": -16.1
+   },
+   {
+    "t": 2.1,
+    "lon": -64.4,
+    "lat": -17.2
+   },
+   {
+    "t": 2.75,
+    "lon": -58.6,
+    "lat": -12.4
+   }
+  ],
+  "frame": [
+   [
+    -69.8,
+    -22.6
+   ],
+   [
+    -56.5,
+    -9.8
+   ],
+   [
+    -69.5,
+    -10.0
+   ],
+   [
+    -63.0,
+    -28.5
+   ]
+  ],
+  "fact": "Bolivia’s only title came in 1963, on home soil.",
+  "sub": "Yellow knows South America. Supposedly.",
+  "say1": "Free points.",
+  "say2": "Locked.",
+  "say3": "…no way.",
+  "oops": "BOLIVIA. Right next door."
+ }
+}

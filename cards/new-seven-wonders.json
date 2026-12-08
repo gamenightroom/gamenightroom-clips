@@ -1,0 +1,63 @@
+{
+ "id": "new-seven-wonders",
+ "deck": "Travel & pop culture",
+ "level": 1,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "One of the New 7 Wonders",
+ "answers": [
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "u"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "u"
+  },
+  {
+   "name": "Jordan",
+   "map": "Jordan",
+   "tier": "l"
+  }
+ ],
+ "fact": "The New 7 Wonders were chosen by a worldwide public vote in 2007.",
+ "sub": "Egypt’s pyramids were made an honorary site, not one of the seven.",
+ "source": "New7Wonders Foundation (2007)",
+ "note": "Great Wall, Petra, Christ the Redeemer, Machu Picchu, Chichén Itzá, Colosseum, Taj Mahal.",
+ "count": 7,
+ "clip": {
+  "day": 7,
+  "slot": 5,
+  "hook": "Name a country with one of the New 7 Wonders",
+  "pick": "Jordan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 36.1,
+    "lat": 30.9
+   }
+  ],
+  "fact": "Petra was carved into rose-red cliffs over 2,000 years ago."
+ }
+}

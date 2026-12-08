@@ -1,0 +1,153 @@
+{
+ "kind": "fail",
+ "style": "F",
+ "id": "borders-china",
+ "deck": "Size & borders",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Borders China",
+ "answers": [
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "Mongolia",
+   "map": "Mongolia",
+   "tier": "c"
+  },
+  {
+   "name": "North Korea",
+   "map": "North Korea",
+   "tier": "u"
+  },
+  {
+   "name": "Vietnam",
+   "map": "Vietnam",
+   "tier": "u"
+  },
+  {
+   "name": "Kazakhstan",
+   "map": "Kazakhstan",
+   "tier": "u"
+  },
+  {
+   "name": "Nepal",
+   "map": "Nepal",
+   "tier": "u"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "r"
+  },
+  {
+   "name": "Laos",
+   "map": "Laos",
+   "tier": "r"
+  },
+  {
+   "name": "Myanmar",
+   "map": "Myanmar",
+   "tier": "r"
+  },
+  {
+   "name": "Bhutan",
+   "map": "Bhutan",
+   "tier": "e"
+  },
+  {
+   "name": "Kyrgyzstan",
+   "map": "Kyrgyzstan",
+   "tier": "e"
+  },
+  {
+   "name": "Tajikistan",
+   "map": "Tajikistan",
+   "tier": "e"
+  },
+  {
+   "name": "Afghanistan",
+   "map": "Afghanistan",
+   "tier": "l"
+  }
+ ],
+ "fact": "China borders 14 countries, tied for the most of any country.",
+ "sub": "Its land borders run for about 14,000 miles.",
+ "source": "CIA World Factbook",
+ "count": 14,
+ "clip": {
+  "day": 4,
+  "slot": 4,
+  "hook": "Name a country that borders China",
+  "pick": "Bhutan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 90.45,
+    "lat": 27.45
+   }
+  ],
+  "common": [
+   "India"
+  ],
+  "lockName": "India",
+  "drag": [
+   {
+    "t": 0.25,
+    "lon": 95.5,
+    "lat": 30.6
+   },
+   {
+    "t": 1.1,
+    "lon": 90.5,
+    "lat": 27.4
+   },
+   {
+    "t": 1.6,
+    "lon": 89.95,
+    "lat": 27.6
+   },
+   {
+    "t": 2.1,
+    "lon": 90.85,
+    "lat": 27.25
+   },
+   {
+    "t": 2.75,
+    "lon": 91.4,
+    "lat": 25.95
+   }
+  ],
+  "frame": [
+   [
+    87.8,
+    25.4
+   ],
+   [
+    93.6,
+    29.4
+   ],
+   [
+    88.2,
+    29.4
+   ],
+   [
+    90.5,
+    23.2
+   ]
+  ],
+  "fact": "Bhutan measures success in Gross National Happiness.",
+  "sub": "Yellow vs. the Himalayas. Round one.",
+  "say1": "Big neighbour. Easy.",
+  "say2": "Done.",
+  "say3": "…hm.",
+  "oops": "Bhutan was sitting RIGHT THERE."
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "id": "f1-2025-races",
+ "deck": "Sports",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Hosted an F1 race in 2025",
+ "answers": [
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "c"
+  },
+  {
+   "name": "UK",
+   "map": "United Kingdom",
+   "tier": "c"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "c"
+  },
+  {
+   "name": "Australia",
+   "map": "Australia",
+   "tier": "u"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "u"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "u"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "u"
+  },
+  {
+   "name": "Canada",
+   "map": "Canada",
+   "tier": "u"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "u"
+  },
+  {
+   "name": "United Arab Emirates",
+   "map": "United Arab Emirates",
+   "tier": "u"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "r"
+  },
+  {
+   "name": "Bahrain",
+   "map": "Bahrain",
+   "tier": "r"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "r"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "r"
+  },
+  {
+   "name": "Belgium",
+   "map": "Belgium",
+   "tier": "r"
+  },
+  {
+   "name": "Hungary",
+   "map": "Hungary",
+   "tier": "r"
+  },
+  {
+   "name": "Austria",
+   "map": "Austria",
+   "tier": "r"
+  },
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "r"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "l"
+  }
+ ],
+ "fact": "The 2025 season had a record-tying 24 races.",
+ "sub": "One country hosted three of them.",
+ "source": "Formula 1 2025 calendar (24 races)",
+ "count": 21,
+ "clip": {
+  "day": 8,
+  "slot": 2,
+  "hook": "Name a country that hosted an F1 race in 2025",
+  "pick": "Azerbaijan",
+  "path": [
+   {
+    "t": 0,
+    "lon": 47.8,
+    "lat": 40.3
+   }
+  ],
+  "fact": "Baku’s street circuit races past the walls of its old city."
+ }
+}

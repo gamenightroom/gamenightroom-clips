@@ -1,0 +1,68 @@
+{
+ "id": "andes",
+ "deck": "Seas, rivers & mountains",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "The Andes run through",
+ "answers": [
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "c"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "u"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "u"
+  },
+  {
+   "name": "Ecuador",
+   "map": "Ecuador",
+   "tier": "r"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "r"
+  },
+  {
+   "name": "Venezuela",
+   "map": "Venezuela",
+   "tier": "l"
+  }
+ ],
+ "count": 7,
+ "fact": "The Andes are the longest mountain range on land.",
+ "sub": "About 7,000 km, through 7 countries.",
+ "source": "Encyclopaedia Britannica",
+ "clip": {
+  "day": 8,
+  "slot": 5,
+  "hook": "Name a country the Andes run through",
+  "pick": "Venezuela",
+  "path": [
+   {
+    "t": 0,
+    "lon": -66.3,
+    "lat": 7.6
+   }
+  ],
+  "fact": "The Andes are the longest mountain range on land.",
+  "commonPts": {
+   "Chile": [
+    -70.0,
+    -27.0
+   ]
+  }
+ }
+}

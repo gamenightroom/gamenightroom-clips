@@ -1,0 +1,107 @@
+{
+ "id": "population-100m",
+ "deck": "Size & borders",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Over 100 million people",
+ "answers": [
+  {
+   "name": "China",
+   "map": "China",
+   "tier": "c"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "c"
+  },
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "c"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Indonesia",
+   "map": "Indonesia",
+   "tier": "u"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "u"
+  },
+  {
+   "name": "Japan",
+   "map": "Japan",
+   "tier": "u"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "u"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "r"
+  },
+  {
+   "name": "Nigeria",
+   "map": "Nigeria",
+   "tier": "r"
+  },
+  {
+   "name": "Bangladesh",
+   "map": "Bangladesh",
+   "tier": "r"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "e"
+  },
+  {
+   "name": "Philippines",
+   "map": "Philippines",
+   "tier": "e"
+  },
+  {
+   "name": "Vietnam",
+   "map": "Vietnam",
+   "tier": "e"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "l"
+  },
+  {
+   "name": "DR Congo",
+   "map": "Dem. Rep. Congo",
+   "tier": "l"
+  }
+ ],
+ "fact": "Only 16 countries have more than 100 million people.",
+ "sub": "About two in three people on Earth live in one of them.",
+ "source": "UN World Population Prospects 2024",
+ "count": 16,
+ "clip": {
+  "day": 7,
+  "slot": 2,
+  "hook": "Name a country with over 100 million people",
+  "pick": "Ethiopia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 39.5,
+    "lat": 8.6
+   }
+  ],
+  "fact": "Only 16 countries have more than 100 million people."
+ }
+}
