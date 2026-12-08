@@ -1029,6 +1029,57 @@
  ],
  "tiktokRecovery": {
   "started": "2026-12-07",
-  "rule": "3 TikToks a day at 09:00, 16:00 and 19:00 PT (Aman, Dec 7, 4:40 pm), every video unique, no format twice in a day, no URL in captions, no template map cards. Hero videos (Imposter explainer, Opening Bid explainer, $20 Draft) stay in drafts until two posts in a row pass 300 views at 24 hours in the TikTok app."
+  "rule": "3 TikToks a day at 09:00, 16:00 and 19:00 PT. From Dec 8 (Aman, 1:03 pm): no more filler and no more holding back the hero videos. 09:00 = map card from that day's Daily with the answers held back (tease); 16:00 = format test (Paint Chip pick etc.); 19:00 = main video (Imposter, Opening Bid, Mic Drop explainers, $20 Draft, DNA Test, skits). No URL in captions.",
+  "dec8Reset": {
+   "drafted": {
+    "wib-1": "6b1750558a5d2505764ad1e1",
+    "closer-1": "6b175522966eb50a7a266645",
+    "closer-2": "6b17565ba8ee5de046900faa",
+    "shape-2": "6b17565c966eb50a7a26e378",
+    "wib-2": "6b17565c8146f41ca3b32450"
+   },
+   "scheduled": [
+    {
+     "at": "2026-12-08T16:00-08:00",
+     "clip": "recovery/paintchip-pick-1.mp4",
+     "post": "6b177dadb0e92e6cb1bd10b6"
+    },
+    {
+     "at": "2026-12-08T19:00-08:00",
+     "clip": "Imposter explainer (vidIQ)",
+     "post": "6b16e91d6adf7a9748c55e2b"
+    },
+    {
+     "at": "2026-12-09T16:00-08:00",
+     "clip": "samples/ob-draft20-drivethru.mp4",
+     "post": "6b17393a6c365516ba81b450"
+    },
+    {
+     "at": "2026-12-09T19:00-08:00",
+     "clip": "Opening Bid explainer (vidIQ)",
+     "post": "6b173fa886f1594f80a6a144"
+    }
+   ],
+   "waitingOnBufferUpload": [
+    {
+     "at": "2026-12-09T09:00-08:00",
+     "clip": "recovery/tease-andes.mp4"
+    },
+    {
+     "at": "2026-12-10T09:00-08:00",
+     "clip": "recovery/tease-black-sea.mp4"
+    },
+    {
+     "at": "2026-12-10T16:00-08:00",
+     "clip": "recovery/paintchip-pick-2.mp4"
+    },
+    {
+     "at": "2026-12-10T19:00-08:00",
+     "clip": "ads/dna-test-final.mp4",
+     "aiLabel": true
+    }
+   ],
+   "note": "Buffer upload_asset refused: connector needs reconnecting with media upload access."
+  }
  }
 }
