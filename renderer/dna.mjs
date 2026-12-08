@@ -77,7 +77,7 @@ function drawChar(ctx, key, x, base, h, st = {}) {
   ctx.save(); ctx.translate(x, base - (st.hop || 0)); ctx.rotate(st.tilt || 0); ctx.scale(sx, sy); ctx.translate(-w / 2, -h * (177 / 190));
   ctx.drawImage(c.img, 0, 0, w, h);
   if (st.shine) { // a glint on a bald head
-    const k = st.shine; ctx.save(); ctx.translate(w * 0.33, h * ((c.top + 16) / 190)); ctx.scale(k, k); ctx.fillStyle = '#FFFFFF';
+    const k = st.shine; ctx.save(); ctx.translate(w * 0.74, h * ((c.top + 30) / 190)); ctx.scale(k, k); ctx.fillStyle = '#FFFFFF';
     ctx.beginPath(); for (let i = 0; i < 8; i++) { const r = i % 2 ? 7 : 30; const a = i * Math.PI / 4 - Math.PI / 2; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); } ctx.closePath(); ctx.fill(); ctx.restore();
   }
   if (st.cap) { ctx.save(); ctx.scale(w / 160, h / 190); ctx.fillStyle = '#2B4C9B'; ctx.beginPath(); ctx.moveTo(30, 24); ctx.quadraticCurveTo(34, -10, 80, -12); ctx.quadraticCurveTo(126, -10, 130, 24); ctx.closePath(); ctx.fill();
@@ -92,6 +92,7 @@ const headTop = (key, base, h) => base - h * (177 - CH[key].top) / 190;
 // ---------- the dining room (world space)
 function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
 const RAIN = Array.from({ length: 60 }, (_, i) => ({ x: (i * 97.3) % 290, s: 0.6 + ((i * 37) % 10) / 12, o: (i * 53) % 600 }));
+const CARDS = [['grandma', 'GRANDMA'], ['mom', 'MOM', 'Linda'], ['dad', 'DAD'], ['jake', 'SON', 'Jake']];
 const TABLE_Y = 1235; // back edge of the table top; everyone sits just behind it
 const SEAT = { grandma: [175, 250], mom: [400, 272], dad: [632, 345], jake: [852, 250] }; // x, height
 const baseOf = (k) => TABLE_Y + 12 + SEAT[k][1] * (177 - CH[k].bot) / 190;
@@ -151,20 +152,29 @@ function room(ctx, t, o = {}) {
 }
 function table(ctx, t, o = {}) {
   const ty = TABLE_Y;
-  ctx.fillStyle = '#F2EBDD'; ctx.beginPath(); ctx.moveTo(-60, ty); ctx.lineTo(1140, ty); ctx.lineTo(1190, ty + 70); ctx.lineTo(-110, ty + 70); ctx.closePath(); ctx.fill(); // cloth top
-  ctx.fillStyle = '#E3D9C6'; ctx.fillRect(-110, ty + 70, 1300, 1600); // cloth drape
-  ctx.fillStyle = 'rgba(0,0,0,0.06)'; for (let x = -80; x < 1180; x += 110) ctx.fillRect(x, ty + 90, 10, 1600);
-  ctx.fillStyle = '#9E2F2A'; ctx.beginPath(); ctx.moveTo(380, ty); ctx.lineTo(680, ty); ctx.lineTo(700, ty + 70); ctx.lineTo(360, ty + 70); ctx.closePath(); ctx.fill(); ctx.fillRect(360, ty + 70, 340, 1600); // runner
+  const TD = 170; // table top depth
+  ctx.fillStyle = '#F2EBDD'; ctx.beginPath(); ctx.moveTo(-60, ty); ctx.lineTo(1140, ty); ctx.lineTo(1200, ty + TD); ctx.lineTo(-120, ty + TD); ctx.closePath(); ctx.fill(); // cloth top
+  ctx.fillStyle = '#E3D9C6'; ctx.fillRect(-120, ty + TD, 1320, 1600); // cloth drape
+  ctx.fillStyle = 'rgba(0,0,0,0.06)'; for (let x = -80; x < 1180; x += 110) ctx.fillRect(x, ty + TD + 20, 10, 1600);
+  ctx.fillStyle = '#9E2F2A'; ctx.beginPath(); ctx.moveTo(380, ty); ctx.lineTo(680, ty); ctx.lineTo(712, ty + TD); ctx.lineTo(348, ty + TD); ctx.closePath(); ctx.fill(); ctx.fillRect(348, ty + TD, 364, 1600); // runner
   // plates
   for (const k of ['grandma', 'mom', 'dad', 'jake']) { const x = SEAT[k][0]; ctx.fillStyle = '#FFFFFF'; ctx.beginPath(); ctx.ellipse(x, ty + 40, 76, 18, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#EDE6DA'; ctx.beginPath(); ctx.ellipse(x, ty + 40, 46, 10, 0, 0, 7); ctx.fill(); }
   // candles
-  for (const x of [520, 760]) { ctx.fillStyle = '#F7F1E3'; ctx.fillRect(x - 7, ty - 52, 14, 66); const fl = 1 + 0.12 * Math.sin(t * 17 + x); ctx.fillStyle = '#FFC23D'; ctx.beginPath(); ctx.ellipse(x, ty - 62, 6 * fl, 13 * fl, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#C9A24A'; ctx.fillRect(x - 13, ty + 8, 26, 8); }
-  // the envelope
+  for (const x of [288, 762]) { ctx.fillStyle = '#F7F1E3'; ctx.fillRect(x - 7, ty - 52, 14, 66); const fl = 1 + 0.12 * Math.sin(t * 17 + x); ctx.fillStyle = '#FFC23D'; ctx.beginPath(); ctx.ellipse(x, ty - 62, 6 * fl, 13 * fl, 0, 0, 7); ctx.fill(); ctx.fillStyle = '#C9A24A'; ctx.fillRect(x - 13, ty + 8, 26, 8); }
+  // the envelope, lying at the front of the table between Mom and Dad
   if (o.envelope !== false) {
-    ctx.save(); ctx.translate(540, ty + 44); ctx.rotate(-0.05);
-    ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(-118, -34, 244, 92); ctx.fillStyle = '#E2C27E'; ctx.fillRect(-122, -42, 244, 92);
-    ctx.strokeStyle = 'rgba(120,80,30,0.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-122, -42); ctx.lineTo(0, 10); ctx.lineTo(122, -42); ctx.stroke();
-    ctx.fillStyle = '#B3261E'; ctx.font = '700 30px CourB'; ctx.textAlign = 'center'; ctx.fillText('DNA RESULTS', 0, 38); ctx.restore();
+    ctx.save(); ctx.translate(516, ty + 136); ctx.rotate(-0.04);
+    ctx.fillStyle = 'rgba(0,0,0,0.2)'; ctx.fillRect(-112, -24, 230, 62); ctx.fillStyle = '#E2C27E'; ctx.fillRect(-116, -30, 232, 62);
+    ctx.strokeStyle = 'rgba(120,80,30,0.45)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-116, -30); ctx.lineTo(0, 2); ctx.lineTo(116, -30); ctx.stroke();
+    ctx.fillStyle = '#B3261E'; ctx.font = '700 29px CourB'; ctx.textAlign = 'center'; ctx.fillText('DNA RESULTS', 0, 25); ctx.restore();
+  }
+  // place cards: who is who
+  for (const [k, role, name] of CARDS) {
+    const x = SEAT[k][0]; ctx.font = '900 34px Fig900'; const w = Math.max(118, ctx.measureText(role).width + 36), h = name ? 74 : 50, y1 = ty + 100;
+    ctx.fillStyle = 'rgba(0,0,0,0.18)'; rr(ctx, x - w / 2 + 4, y1 - h + 6, w, h, 8); ctx.fill();
+    ctx.fillStyle = '#FFFFFF'; rr(ctx, x - w / 2, y1 - h, w, h, 8); ctx.fill(); ctx.strokeStyle = '#C9B48E'; ctx.lineWidth = 2; ctx.stroke();
+    ctx.fillStyle = NAVY; ctx.textAlign = 'center'; ctx.fillText(role, x, y1 - h + 38);
+    if (name) { ctx.font = '700 24px Fig700'; ctx.fillStyle = '#6B6F86'; ctx.fillText(name, x, y1 - 10); }
   }
 }
 
@@ -368,6 +378,25 @@ function family(ctx, t, m = {}) {
 const lightning = (t, at) => { const d = t - at; if (d < 0 || d > 0.6) return 0; return Math.max(0, 1 - d / 0.12) + (d > 0.18 && d < 0.32 ? 0.8 * (1 - (d - 0.18) / 0.14) : 0); };
 const anchor = (c, k, dy = 14) => toScreen(c, SEAT[k][0], headTop(k, baseOf(k), SEAT[k][1]) - dy);
 function flashOver(ctx, fl, a = 0.35) { if (fl > 0) { ctx.fillStyle = `rgba(235,240,255,${a * clamp(fl)})`; ctx.fillRect(0, 0, W, H); } }
+function chip(ctx, text, x, y, s = 1, bg = NAVY, fg = '#FFFFFF', rot = 0, fontName = '900 34px Fig900') {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); ctx.font = fontName; const w = ctx.measureText(text).width + 36;
+  ctx.fillStyle = 'rgba(0,0,0,0.22)'; rr(ctx, -w / 2 + 4, -26 + 6, w, 52, 26); ctx.fill(); ctx.fillStyle = bg; rr(ctx, -w / 2, -26, w, 52, 26); ctx.fill();
+  ctx.fillStyle = fg; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(text, 0, 2); ctx.restore();
+}
+function wordBanner(ctx, a = 1) { // the audience knows the word and the imposter; the family doesn't
+  ctx.save(); ctx.globalAlpha = a; const x = W / 2, y = 330;
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; rr(ctx, x - 230 + 6, y - 78 + 8, 460, 156, 22); ctx.fill(); ctx.fillStyle = IMP.red; rr(ctx, x - 230, y - 78, 460, 156, 22); ctx.fill();
+  ctx.fillStyle = '#FFFFFF'; ctx.font = '800 28px Fig800'; spaced(ctx, 'THE SECRET WORD', x, y - 28, 3); ctx.font = '400 96px Anton'; ctx.textAlign = 'center'; ctx.fillText('DAD', x, y + 64); ctx.restore();
+}
+function impTag(ctx, c, s = 1, a = 1) { // an "IMPOSTER" sticker on top of Dad's dome, only the audience can see it
+  const [x, y] = toScreen(c, SEAT.dad[0] + 4, headTop('dad', baseOf('dad'), SEAT.dad[1]) + 46);
+  ctx.save(); ctx.globalAlpha = a; chip(ctx, '🤫 IMPOSTER', x, y, s * c.z * 0.56, IMP.red, '#FFFFFF', -0.06, '400 40px Anton'); ctx.restore();
+}
+function caption(ctx, text, a = 1) {
+  ctx.save(); ctx.globalAlpha = a; ctx.font = '900 54px Fig900'; ctx.textAlign = 'center'; const lines = wrap(ctx, text, 900);
+  lines.forEach((ln, i) => { ctx.lineWidth = 10; ctx.strokeStyle = 'rgba(40,0,0,0.55)'; ctx.lineJoin = 'round'; ctx.strokeText(ln, W / 2, 330 + i * 64); ctx.fillStyle = '#FFFFFF'; ctx.fillText(ln, W / 2, 330 + i * 64); });
+  ctx.restore();
+}
 function emoji(ctx, ch, x, y, s, a = 1) { ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.scale(s, s); ctx.font = '110px Emoji'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(ch, 0, 0); ctx.restore(); }
 
 function sceneDraw(ctx, t) {
@@ -403,9 +432,11 @@ function sceneDraw(ctx, t) {
     redRoom(ctx);
     const seq = [['word', 0, 'jake'], ['imposter', 1.45, 'dad'], ['order', 2.85, null]]; let i = 0; for (let j = 0; j < seq.length; j++) if (lt >= seq[j][1]) i = j;
     const mix = clamp((lt - seq[i][1]) / 0.22); const pin = easeOut(lt / 0.35);
-    phone(ctx, SCR[seq[i][0]], 590, 1105, 1.62 + 0.06 * back(pin), clamp(pin * 1.4), i > 0 ? SCR[seq[i - 1][0]] : null, i > 0 ? mix : 1);
+    phone(ctx, SCR[seq[i][0]], 590, 1250, 1.62 + 0.06 * back(pin), clamp(pin * 1.4), i > 0 ? SCR[seq[i - 1][0]] : null, i > 0 ? mix : 1);
+    const caps = ['Everyone gets the secret word…', '…except the imposter: Dad.', 'One word each. Then point at the imposter.'];
+    caption(ctx, caps[i], i === 0 ? clamp(lt / 0.25) : clamp((lt - seq[i][1]) / 0.2));
     const who = seq[i][2];
-    if (who) { const up = easeOut((lt - seq[i][1]) / 0.3); drawChar(ctx, who, 175, 1880 - 170 * up, who === 'dad' ? 420 : 330, { face: who === 'dad' ? { eyes: 'wide', brows: 'sad', mouth: 'grit' } : { eyes: 'narrow', mouth: 'smirk' }, lookX: 8, lookY: -6, sweat: who === 'dad' ? 2 : 0, tilt: 0.08 }); }
+    if (who) { const up = easeOut((lt - seq[i][1]) / 0.3); drawChar(ctx, who, 165, 1930 - 170 * up, who === 'dad' ? 420 : 330, { face: who === 'dad' ? { eyes: 'wide', brows: 'sad', mouth: 'grit' } : { eyes: 'narrow', mouth: 'smirk' }, lookX: 8, lookY: -6, sweat: who === 'dad' ? 2 : 0, tilt: 0.08 }); }
   } else if (sc.id === 'clues') {
     const cl = LINES.filter((x) => x.scene === 'clues'); let i = 0; cl.forEach((x, j) => { if (t >= x.t0 - 0.28) i = j; });
     const shots = [C(742, 1.6), C(410, 1.12, 1300), C(520, 1.5), C(632, 2.05, 1380)];
@@ -415,7 +446,8 @@ function sceneDraw(ctx, t) {
     cam(ctx, c, () => { room(ctx, t, {}); family(ctx, t, {
       jake: { face: { eyes: 'narrow', mouth: 'smirk' }, lookX: -8 }, grandma: { face: { eyes: 'narrow', mouth: 'flat' }, lookX: 9 },
       mom: { face: { eyes: 'narrow', mouth: 'flat' }, lookX: 8 }, dad: { face: dadFace, lookX: i === 3 ? Math.sin(t * 14) * 6 : 0, sweat: i === 3 ? 2 : i > 0 ? 1 : 0, shine: glint ? 0.4 + 0.9 * back(glint) : 0 } }); table(ctx, t); });
-    const [x, y] = anchor(c, cur.who); bubble(ctx, l && l.scene === 'clues' && t >= cur.t0 - 0.05 ? cur : null, t, x, y, { maxW: 640, minY: 300, size: 72 });
+    impTag(ctx, c, 1, clamp(lt / 0.3)); wordBanner(ctx, clamp(lt / 0.25));
+    const [x, y] = anchor(c, cur.who); bubble(ctx, l && l.scene === 'clues' && t >= cur.t0 - 0.05 ? cur : null, t, x, y, { maxW: 640, minY: 450, size: 72 });
   } else if (sc.id === 'count') {
     const ln = L('L10'); const go = clamp((t - ln.t1 + 0.05) / 0.16); const c = C(520, 1.0 + 0.12 * easeOut(go), 1300);
     cam(ctx, c, () => { room(ctx, t, {}); family(ctx, t, {
@@ -424,12 +456,14 @@ function sceneDraw(ctx, t) {
       jake: { face: { eyes: go > 0 ? 'narrow' : 'normal', brows: go > 0 ? 'angry' : 'none', mouth: 'flat' }, lookX: -10 * go, tilt: -0.07 * go },
       dad: { face: go > 0 ? { eyes: 'wide', brows: 'sad', mouth: 'grit' } : { eyes: 'normal', brows: 'up', mouth: 'smile' }, sy: 1 - 0.08 * go, sx: 1 + 0.04 * go, sweat: go > 0 ? 2 : 1 } }); table(ctx, t); });
     if (go > 0) { const s = 0.8 + 0.35 * back(go); for (const [k, ch, dx, dy] of [['grandma', '👉', 95, 40], ['mom', '👉', 110, 40], ['jake', '👈', -100, 40]]) { const [x, y] = toScreen(c, SEAT[k][0] + dx, headTop(k, baseOf(k), SEAT[k][1]) + dy); emoji(ctx, ch, x, y, s, clamp(go * 2)); } }
-    const [x, y] = anchor(c, 'mom'); bubble(ctx, l, t, x, y, { maxW: 660, minY: 300 });
+    impTag(ctx, c, 1, 1); wordBanner(ctx, 1);
+    const [x, y] = anchor(c, 'mom'); bubble(ctx, l, t, x, y, { maxW: 660, minY: 450 });
   } else if (sc.id === 'reveal') {
     redRoom(ctx); const pin = easeOut(lt / 0.3); const shake = lt > 0.32 && lt < 0.6 ? Math.sin(lt * 90) * 10 * (1 - (lt - 0.32) / 0.28) : 0;
     const s = 1.62 + 0.05 * back(pin);
-    phone(ctx, SCR.order, 590 + shake, 1105, s, 1, null, 1);
-    phone(ctx, SCR.reveal, 590 + shake, 1105, s, clamp(lt / 0.18), null, 1);
+    phone(ctx, SCR.order, 590 + shake, 1250, s, 1, null, 1);
+    phone(ctx, SCR.reveal, 590 + shake, 1250, s, clamp(lt / 0.18), null, 1);
+    caption(ctx, 'Dad was the imposter.', clamp((lt - 0.3) / 0.2));
   } else if (sc.id === 'who') {
     const c = C(770, 1.7, 1360);
     cam(ctx, c, () => { room(ctx, t, {}); family(ctx, t, { jake: { face: { eyes: 'wide', brows: 'up', mouth: 'o' }, lookX: -4 }, dad: { face: { eyes: 'closed', brows: 'sad', mouth: 'frown' }, sweat: 1 } }); table(ctx, t); });
@@ -439,6 +473,7 @@ function sceneDraw(ctx, t) {
     const pan = easeInOut(lt / 0.4); const c = C(lerp(800, 1290, pan), lerp(1.6, 1.45, pan), lerp(1360, 1400, pan));
     const op = easeOut((lt - 0.45) / 0.35);
     cam(ctx, c, () => { room(ctx, t, { open: op, mailman: mailman() }); family(ctx, t, { jake: { face: { eyes: 'wide', mouth: 'flat' }, lookX: 9 } }); table(ctx, t); });
+    if (op > 0.6) { const [mx, my] = toScreen(c, 1290, 1372); chip(ctx, 'MAILMAN', mx, my, c.z * 0.75 * back(clamp((op - 0.6) / 0.4))); }
     const [x, y] = toScreen(c, 1290, headTop('mailman', 1322, 290) - 40); bubble(ctx, l, t, x, y, { maxW: 600, minY: 300, left: 120 });
   } else if (sc.id === 'glance') {
     // Jake looks at the mailman… down at his own square body… back at the mailman
@@ -446,6 +481,7 @@ function sceneDraw(ctx, t) {
     const ph = lt < 0.55 ? 0 : lt < 1.15 ? 1 : 2;
     const jf = [{ eyes: 'narrow', mouth: 'flat' }, { eyes: 'down', mouth: 'flat' }, { eyes: 'wide', brows: 'up', mouth: 'o' }][ph];
     cam(ctx, c, () => { room(ctx, t, { open: 1, mailman: mailman({ face: ph === 2 ? { eyes: 'wink', mouth: 'smile' } : { eyes: 'normal', mouth: 'smile' }, lookX: -6 }) }); family(ctx, t, { jake: { face: jf, lookX: ph === 1 ? 0 : 10, lookY: ph === 1 ? 7 : 0, hop: ph === 2 ? 16 * Math.sin(clamp((lt - 1.15) / 0.25) * Math.PI) : 0 }, dad: { face: { eyes: 'side', brows: 'sad', mouth: 'flat' }, lookX: 8 } }); table(ctx, t); });
+    { const [mx, my] = toScreen(c, 1290, 1372); chip(ctx, 'MAILMAN', mx, my, c.z * 0.75); }
   } else if (sc.id === 'next') {
     const c = C(420, 1.9, 1380);
     cam(ctx, c, () => { room(ctx, t, {}); family(ctx, t, { mom: { face: { eyes: 'narrow', brows: 'sad', mouth: 'smile' }, lookX: Math.sin(t * 7) * 9, sweat: 2 } }); table(ctx, t); });
