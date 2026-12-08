@@ -29,6 +29,9 @@ const argv = process.argv.slice(2);
 const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
 const [cardFile, out] = argv;
 const STYLE = (opt('--style') || 'A').toUpperCase();
+// --tease (style Q, Dec 7): the Legendary answer stays locked. The video ends on "N answers are Legendary · find one in
+// today's Daily", so the payoff is on the site, not in the feed. Only for a card that's in that day's Daily.
+const TEASE = argv.includes('--tease');
 const stillsArg = opt('--stills');
 const card = JSON.parse(fs.readFileSync(cardFile, 'utf8'));
 
@@ -1075,7 +1078,7 @@ const QCAM1 = (() => {
   return { z, fx: px, fy: py, sx: 540, sy: 1105 }; // the pick sits centred, below the result card
 })();
 function qCam(t) {
-  const k = prog(t, QT.roll, QT.rev - QT.roll + 0.15, easeInOut);
+  const k = TEASE ? 0 : prog(t, QT.roll, QT.rev - QT.roll + 0.15, easeInOut);
   const c = mix(QCAM0, QCAM1, k);
   return { ...c, z: c.z * (1 + 0.035 * clamp(t / QT.fin)) };
 }
@@ -1091,7 +1094,7 @@ function drawMapQ(ctx, t, c) {
     const p = prog(t, q.land, 0.3); if (p <= 0) continue;
     ctx.globalAlpha = p; ctx.fillStyle = TIER.c.tint; ctx.fill(q.path);
   }
-  const g = prog(t, QT.rev, 0.3);
+  const g = TEASE ? 0 : prog(t, QT.rev, 0.3);
   if (g > 0) { // the pick turns gold, with a white flash
     const x = byName.get(pickName);
     ctx.globalAlpha = g; ctx.fillStyle = GOLD_T; ctx.fill(x.path);
@@ -1191,7 +1194,7 @@ function qHeader(ctx, t) {
   const lh = Math.round(size * 1.12), top = lines.length === 1 ? 478 : 450;
   ctx.fillStyle = CREAM; ctx.textAlign = 'center';
   lines.forEach((l, i) => ctx.fillText(l, W / 2, top + i * lh));
-  const sub = t < QT.rev ? '…can you find the rarest one?' : 'The rarest one:';
+  const sub = t < QT.rev ? '…can you find the rarest one?' : TEASE ? 'Can you find one?' : 'The rarest one:';
   ctx.font = '56px Yellowtail'; ctx.fillStyle = GOLD_T; ctx.fillText(sub, W / 2, top + (lines.length - 1) * lh + 86);
 }
 function qCta(ctx, t) {
@@ -1200,7 +1203,7 @@ function qCta(ctx, t) {
   const pulse = 1 + 0.045 * Math.sin(Math.PI * clamp((t - (QT.rev + 0.9)) / 0.5));
   ctx.save(); ctx.translate(x + w / 2, y + h / 2); ctx.scale(pulse, pulse); ctx.translate(-(x + w / 2), -(y + h / 2));
   ctx.fillStyle = BTN_RED; rr(ctx, x, y, w, h, 32); ctx.fill();
-  const label = card.social ? 'Free daily map game · link in bio' : 'Today’s 5 are live · link in bio'; // social-only cards aren't today's 5 (Dec 7)
+  const label = TEASE ? (t < QT.rev ? 'Today’s Daily · link in bio' : 'See the answers · link in bio') : card.social ? 'Free daily map game · link in bio' : 'Today’s 5 are live · link in bio'; // social-only cards aren't today's 5 (Dec 7)
   let fs = 44; ctx.font = `${fs}px Fig800`; while (fs > 30 && ctx.measureText(label).width > w - 60) { fs--; ctx.font = `${fs}px Fig800`; }
   ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText(label, x + w / 2, y + h / 2 + fs * 0.36);
   ctx.restore();
@@ -1234,8 +1237,31 @@ function qCountdown(ctx, t) {
   shadowText(ctx, () => { ctx.font = '50px Fig800'; ctx.fillStyle = '#FFFFFF'; ctx.textAlign = 'center'; ctx.fillText('Comment your guess', cx, cy + r + 82); });
   ctx.restore();
 }
+const Q_LEG = (card.answers || []).filter((a) => a.tier === 'l').length;
+function qLockedCard(ctx, t) { // the Legendary answer, locked: the gold card says how many there are and where to find them
+  const s = easeOut((t - QT.card) / 0.3);
+  const x = 70, w = 940, h = 300, y = lerp(QL.mapTop - 320, QL.mapTop + 120, s);
+  const pulse = 1 + 0.03 * Math.sin(Math.PI * clamp((t - (QT.card + 0.5)) / 0.4));
+  ctx.save(); ctx.translate(540, y + h / 2); ctx.scale(pulse, pulse); ctx.translate(-540, -(y + h / 2));
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; rr(ctx, x + 8, y + 12, w, h, 30); ctx.fill();
+  ctx.fillStyle = LAND; rr(ctx, x, y, w, h, 30); ctx.fill();
+  ctx.save(); rr(ctx, x, y, w, h, 30); ctx.clip(); ctx.fillStyle = TIER.l.body; ctx.fillRect(x, y, w, 64); ctx.restore();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 3.8; rr(ctx, x, y, w, h, 30); ctx.stroke();
+  spacedJ(ctx, `LEGENDARY · +${TIER.l.pts.toLocaleString('en-US')}`, x + 30, y + 44, 700, 26, GOLD_INK, 0.15, 'left');
+  // the lock
+  const lx = x + 120, ly = y + 186;
+  ctx.fillStyle = NAVY; rr(ctx, lx - 52, ly - 30, 104, 82, 16); ctx.fill();
+  ctx.strokeStyle = NAVY; ctx.lineWidth = 15; ctx.beginPath(); ctx.arc(lx, ly - 30, 32, Math.PI, 0); ctx.stroke();
+  ctx.fillStyle = GOLD_T; ctx.beginPath(); ctx.arc(lx, ly + 6, 11, 0, Math.PI * 2); ctx.fill(); ctx.fillRect(lx - 4, ly + 6, 8, 24);
+  jost(ctx, 700, 64); ctx.fillStyle = NAVY; ctx.textAlign = 'left';
+  ctx.fillText(Q_LEG === 1 ? '1 answer is' : `${Q_LEG} answers are`, x + 220, y + 152);
+  ctx.fillText('Legendary', x + 220, y + 222);
+  jost(ctx, 500, 30); ctx.fillText('Find one in today’s Daily', x + 220, y + 272);
+  ctx.restore();
+}
 function qResultCard(ctx, t) {
   if (t < QT.card) return;
+  if (TEASE) return qLockedCard(ctx, t);
   const s = easeOut((t - QT.card) / 0.3);
   const x = 70, w = 940, h = 250, y = lerp(QL.mapTop - 280, QL.mapTop + 24, s);
   ctx.save();
@@ -1282,10 +1308,12 @@ function drawQBase(ctx, t) {
     if (a > 0) { const lt = `COMMON PICKS · +${TIER.c.pts}`, lw2 = measureJ(ctx, lt, 700, 28, 0.14) + 56; ctx.save(); ctx.globalAlpha = a; qPill(ctx, lt, W / 2 - lw2 / 2, QL.mapTop + 26, LAND, NAVY, 28); ctx.restore(); }
   }
   // the pick
-  const [px, py] = toScreen(projection(Q_PICK_LL), c);
-  qGlow(ctx, t, px, py);
-  qPin(ctx, t, QT.drop, QT.rev, px, py, 1.25, NAVY);
-  qTag(ctx, px, py - 6, tagLabel(pickName), prog(t, QT.rev + 0.1, 0.2), true, 34);
+  if (!TEASE) {
+    const [px, py] = toScreen(projection(Q_PICK_LL), c);
+    qGlow(ctx, t, px, py);
+    qPin(ctx, t, QT.drop, QT.rev, px, py, 1.25, NAVY);
+    qTag(ctx, px, py - 6, tagLabel(pickName), prog(t, QT.rev + 0.1, 0.2), true, 34);
+  }
   qCountdown(ctx, t);
   qResultCard(ctx, t);
   qHeader(ctx, t);

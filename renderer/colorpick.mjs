@@ -34,6 +34,13 @@ const SETS = {
     { thing: 'Shrek', name: 'Shrek Green', opts: ['#6FAA38', '#CFCC60', '#859444', '#A2B845'], ans: 3, a: 3, k: 3 },
     { thing: 'the Barbie logo', name: 'Barbie Pink', opts: ['#F566B0', '#DA1884', '#A30E62', '#E8395A'], ans: 1, a: 1, k: 0 },
   ],
+  // set 2 (Dec 7): real shades from the Paint Chip decks; decoys made 10–14 ΔE2000 away and 10+ apart from each other. Kim wins 3–2.
+  2: [
+    { thing: 'McDonald’s arches', name: 'Golden Arches Yellow', opts: ['#E4DF46', '#FFC72C', '#EEA531', '#C1B44E'], ans: 1, a: 1, k: 2 },
+    { thing: 'a UPS truck', name: 'Pullman Brown', opts: ['#995617', '#402B15', '#644117', '#715A22'], ans: 2, a: 3, k: 2 },
+    { thing: 'the Starbucks logo', name: 'Starbucks Green', opts: ['#00704A', '#0A872E', '#105543', '#025807'], ans: 0, a: 0, k: 0 },
+    { thing: 'the Facebook logo', name: 'Facebook Blue', opts: ['#0094FF', '#4654FF', '#1653BB', '#1877F2'], ans: 3, a: 0, k: 3 },
+  ],
 };
 const ROUNDS = SETS[SET];
 const RT = 6.2, OUTRO = 3.6, DUR = ROUNDS.length * RT + OUTRO;
