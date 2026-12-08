@@ -25,9 +25,7 @@
     "youtube"
    ]
   },
-  "tiktok": {
-   "18:00": "one new-format video a day, queued from Aman's chats; never a map card; the nightly task never creates or edits TikTok posts"
-  },
+  "tiktok": "09:00, 16:00, 19:00: recovery formats (Which is bigger?, Name the country from its shape, Who's closer?), one of each a day, order rotating",
   "since": "2026-12-07 15:00 (Aman)",
   "paused": [
    "style E",
@@ -677,7 +675,7 @@
   },
   {
    "date": "2026-12-08",
-   "slot": "18:00",
+   "slot": "16:00",
    "kind": "recovery-wib",
    "game": "map-quiz",
    "title": "Which is bigger? map quiz #1 (countries)",
@@ -690,6 +688,81 @@
     "tiktok": "6b1750558a5d2505764ad1e1"
    },
    "note": "TikTok recovery week post 1: original format, no link in the caption, no hero content."
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "09:00",
+   "kind": "recovery-shape",
+   "game": "recovery",
+   "title": "Name the country from its shape #1",
+   "file": "clips/recovery/shape-1-countries.mp4",
+   "sha": "708fe818a3d582afe9c9da907aa4b7da0b9a3181",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b175470b97aa26dc90e866b"
+   }
+  },
+  {
+   "date": "2026-12-08",
+   "slot": "19:00",
+   "kind": "recovery-closer",
+   "game": "recovery",
+   "title": "Who's closer? Ashlee vs Kim #1",
+   "file": "clips/recovery/closer-1.mp4",
+   "sha": "4c1f65d026d87db130e4b16215eeff240405b4b5",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b175522966eb50a7a266645"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "09:00",
+   "kind": "recovery-closer",
+   "game": "recovery",
+   "title": "Who's closer? Ashlee vs Kim #2",
+   "file": "clips/recovery/closer-2.mp4",
+   "sha": "4c1f65d026d87db130e4b16215eeff240405b4b5",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b17565ba8ee5de046900faa"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "16:00",
+   "kind": "recovery-shape",
+   "game": "recovery",
+   "title": "Name the country from its shape #2",
+   "file": "clips/recovery/shape-2-countries.mp4",
+   "sha": "4c1f65d026d87db130e4b16215eeff240405b4b5",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b17565c966eb50a7a26e378"
+   }
+  },
+  {
+   "date": "2026-12-09",
+   "slot": "19:00",
+   "kind": "recovery-wib",
+   "game": "recovery",
+   "title": "Which is bigger? #2 (states vs countries)",
+   "file": "clips/recovery/wib-2-states.mp4",
+   "sha": "4c1f65d026d87db130e4b16215eeff240405b4b5",
+   "channels": [
+    "tiktok"
+   ],
+   "buffer": {
+    "tiktok": "6b17565c8146f41ca3b32450"
+   }
   }
  ],
  "formatTests": {
@@ -815,6 +888,6 @@
  ],
  "tiktokRecovery": {
   "started": "2026-12-07",
-  "rule": "1 TikTok a day at 18:00, every one a different original format, no URL in captions, no template map cards. Hero videos (Imposter explainer, Opening Bid explainer, $20 Draft) stay in drafts until two posts in a row pass 300 views at 24 hours in the TikTok app."
+  "rule": "3 TikToks a day at 09:00, 16:00 and 19:00 PT (Aman, Dec 7, 4:40 pm), every video unique, no format twice in a day, no URL in captions, no template map cards. Hero videos (Imposter explainer, Opening Bid explainer, $20 Draft) stay in drafts until two posts in a row pass 300 views at 24 hours in the TikTok app."
  }
 }
