@@ -1,0 +1,56 @@
+{
+ "id": "black-sea-coast",
+ "deck": "Seas, rivers & mountains",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country on",
+ "prompt": "The Black Sea",
+ "answers": [
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "c"
+  },
+  {
+   "name": "Russia",
+   "map": "Russia",
+   "tier": "c"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "c"
+  },
+  {
+   "name": "Romania",
+   "map": "Romania",
+   "tier": "u"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "u"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "l"
+  }
+ ],
+ "count": 6,
+ "fact": "Six countries share the Black Sea.",
+ "sub": "Its deep water has almost no oxygen.",
+ "source": "CIA World Factbook",
+ "clip": {
+  "day": 9,
+  "hook": "Name a country on the Black Sea",
+  "pick": "Georgia",
+  "path": [
+   {
+    "t": 0,
+    "lon": 43.4,
+    "lat": 42.2
+   }
+  ],
+  "fact": "Six countries share the Black Sea."
+ }
+}
