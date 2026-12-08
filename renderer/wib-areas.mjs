@@ -16,6 +16,9 @@ const items = {
   Australia: clip(pick(wc,'Australia'),[112,-44,154,-10]), Greenland: pick(wc,'Greenland'), 'United Kingdom': clip(pick(wc,'United Kingdom'),[-9,49.8,2,61]), 'New Zealand': clip(pick(wc,'New Zealand'),[165,-48,179,-34]),
   France: clip(pick(wc,'France'),[-6,41,10,52]), Texas: pick(st,'Texas'), Spain: clip(pick(wc,'Spain'),[-10,35,5,44.5]), California: pick(st,'California'),
   Germany: pick(wc,'Germany'), Japan: clip(pick(wc,'Japan'),[128,30,146,46]), Italy: pick(wc,'Italy'), Arizona: pick(st,'Arizona'),
+  // set 2
+  India: pick(wc,'India'), Alaska: clip(pick(st,'Alaska'),[-180,50,-129,72]), Colorado: pick(st,'Colorado'), Chile: clip(pick(wc,'Chile'),[-76,-56,-66,-17]),
+  Oregon: pick(st,'Oregon'), Sweden: pick(wc,'Sweden'), Montana: pick(st,'Montana'),
 };
 for (const [k, f] of Object.entries(items)) console.log(k.padEnd(15), f ? Math.round(km2(f)).toLocaleString() : 'MISSING', f ? geoBounds(f).map(p=>p.map(v=>v.toFixed(1))).join(' ') : '');
 fs.writeFileSync('/home/claude/clipgen/assets/wib-shapes.json', JSON.stringify(Object.fromEntries(Object.entries(items).map(([k,f])=>[k,f]))));

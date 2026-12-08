@@ -35,6 +35,13 @@ const SETS = {
     { q: 'Odds of winning the Powerball jackpot?', a: 292, g: [100, 400], min: 0, max: 600, fmt: '1 in {v}M', dp: 0, fact: 'Exactly 1 in 292,201,338 per ticket.' },
     { q: "How fast was Usain Bolt's 100 m world record?", a: 9.58, g: [9.9, 8.5], min: 6, max: 14, fmt: '{v} sec', dp: 2, fact: 'Set in Berlin in 2009. Nobody has beaten it since.' },
   ],
+  2: [
+    { q: 'How long is a dollar bill?', a: 6.14, g: [5, 8], min: 0, max: 12, fmt: '{v} in', dp: 2, fact: 'Every US bill, from $1 to $100, is the same size.' },
+    { q: 'Odds of being born on February 29?', a: 1461, g: [4000, 365], min: 0, max: 5000, fmt: '1 in {v}', dp: 0, fact: 'Four years have 1,461 days, and only one is a leap day.' },
+    { q: "What's the hottest it's ever been in Las Vegas?", a: 120, g: [125, 112], min: 90, max: 140, fmt: '{v}°F', dp: 0, fact: 'July 7, 2024, beating the old record of 117°F.' },
+    { q: 'How fast does a Tesla Model S Plaid go 0 to 60?', a: 1.99, g: [3.2, 1.5], min: 0, max: 8, fmt: '{v} sec', dp: 2, fact: "Tesla's time uses a 1-foot 'rollout', a drag-racing timing rule." },
+    { q: 'How long did the fastest F1 pit stop ever take?', a: 1.8, g: [2.5, 1.0], min: 0, max: 6, fmt: '{v} sec', dp: 1, fact: 'McLaren changed all four tires on Lando Norris\'s car in 2023.' },
+  ],
 };
 const ROUNDS = SETS[SET];
 const RT = 5.4, OUTRO = 3.6, DUR = ROUNDS.length * RT + OUTRO;
@@ -104,7 +111,7 @@ function numberLine(ctx, r, tq) {
   ctx.save(); ctx.globalAlpha *= p;
   ctx.strokeStyle = 'rgba(246,238,223,0.35)'; ctx.lineWidth = 6; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(NL.x0, NL.y); ctx.lineTo(NL.x0 + (NL.x1 - NL.x0) * p, NL.y); ctx.stroke();
   for (let k = 0; k <= 10; k++) { const x = NL.x0 + (NL.x1 - NL.x0) * k / 10; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x, NL.y - (k % 5 ? 8 : 14)); ctx.lineTo(x, NL.y + (k % 5 ? 8 : 14)); ctx.stroke(); }
-  ctx.fillStyle = MUTED; ctx.font = '700 24px Fig700'; ctx.textAlign = 'center'; ctx.fillText(fmtV(r, r.min), NL.x0, NL.y + 52); ctx.fillText(fmtV(r, r.max), NL.x1, NL.y + 52);
+  ctx.fillStyle = MUTED; ctx.font = '700 24px Fig700'; ctx.textAlign = 'center'; const end = (v) => fmtV(r, v).replace(/^1 in /, ''); ctx.fillText(end(r.min), NL.x0, NL.y + 52); ctx.fillText(end(r.max), NL.x1, NL.y + 52); // '1 in 0' reads oddly
   // the two guesses
   r.g.forEach((v, k) => { ctx.fillStyle = P[k].col; ctx.beginPath(); ctx.arc(X(v), NL.y, 15, 0, 7); ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = BG2; ctx.stroke(); });
   // the answer drops in

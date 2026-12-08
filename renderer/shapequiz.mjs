@@ -40,6 +40,16 @@ const SETS = {
     ['Iceland', 'Iceland', '🇮🇸', 'HARD', null],
     ['South Korea', 'South Korea', '🇰🇷', 'IMPOSSIBLE', null],
   ],
+  2: [
+    ['Italy', 'Italy', '🇮🇹', 'VERY EASY', null],
+    ['Japan', 'Japan', '🇯🇵', 'EASY', [128, 30, 146, 46]],
+    ['United Kingdom', 'UK', '🇬🇧', 'EASY', [-9, 49.8, 2, 61]],
+    ['Argentina', 'Argentina', '🇦🇷', 'MEDIUM', [-74, -56, -53, -21]],
+    ['Vietnam', 'Vietnam', '🇻🇳', 'MEDIUM', [102, 8, 110, 24]],
+    ['Norway', 'Norway', '🇳🇴', 'HARD', [4, 57, 32, 72]],
+    ['Turkey', 'Turkey', '🇹🇷', 'HARD', null],
+    ['Philippines', 'Philippines', '🇵🇭', 'IMPOSSIBLE', null],
+  ],
 };
 const ROUNDS = SETS[SET];
 const RT = 3.6, Q = 2.4, OUTRO = 3.2, DUR = ROUNDS.length * RT + OUTRO;

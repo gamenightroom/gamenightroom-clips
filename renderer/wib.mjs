@@ -33,14 +33,28 @@ const lerp = (a, b, k) => a + (b - a) * k;
 // rounds: [left, right, answer index, level, result line, fact]. Percentages from official total areas:
 // Australia 7,688,287 / Greenland 2,166,086 km²; New Zealand 268,021 / UK 243,610; Texas 695,662 / metropolitan France 551,695;
 // Spain 505,990 / California 423,970; Japan 377,975 / Germany 357,592; Italy 301,340 / Arizona 295,234.
-const ROUNDS = [
-  ['Greenland', 'Australia', 1, 'EASY', '3.5× bigger', 'Greenland only looks huge on flat maps'],
-  ['New Zealand', 'United Kingdom', 0, 'MEDIUM', '10% bigger', null],
-  ['France', 'Texas', 1, 'MEDIUM', '26% bigger', null],
-  ['Spain', 'California', 0, 'HARD', '19% bigger', null],
-  ['Germany', 'Japan', 1, 'HARD', '6% bigger', null],
-  ['Italy', 'Arizona', 0, 'IMPOSSIBLE', 'just 2% bigger', 'Basically a tie'],
-];
+const SET = opt('--set') || '1';
+const SETS = {
+  1: [
+    ['Greenland', 'Australia', 1, 'EASY', '3.5× bigger', 'Greenland only looks huge on flat maps'],
+    ['New Zealand', 'United Kingdom', 0, 'MEDIUM', '10% bigger', null],
+    ['France', 'Texas', 1, 'MEDIUM', '26% bigger', null],
+    ['Spain', 'California', 0, 'HARD', '19% bigger', null],
+    ['Germany', 'Japan', 1, 'HARD', '6% bigger', null],
+    ['Italy', 'Arizona', 0, 'IMPOSSIBLE', 'just 2% bigger', 'Basically a tie'],
+  ],
+  // set 2 (official totals; the order also holds on land area alone): India 3,287,263 / Alaska 1,717,856; Oregon 254,806 / UK 243,610;
+  // Chile 756,102 / Texas 695,662; Sweden 450,295 / California 423,970; Montana 380,831 / Germany 357,592; Colorado 269,837 / New Zealand 268,021
+  2: [
+    ['India', 'Alaska', 0, 'EASY', 'almost 2× bigger', null],
+    ['United Kingdom', 'Oregon', 1, 'MEDIUM', '5% bigger', null],
+    ['Chile', 'Texas', 0, 'MEDIUM', '9% bigger', 'Skinny, but very, very long'],
+    ['California', 'Sweden', 1, 'HARD', '6% bigger', null],
+    ['Montana', 'Germany', 0, 'HARD', '6% bigger', null],
+    ['New Zealand', 'Colorado', 1, 'IMPOSSIBLE', 'just 1% bigger', 'Basically a tie'],
+  ],
+};
+const ROUNDS = SETS[SET];
 const LABEL = { 'United Kingdom': 'UK' };
 const RT = 4.4, Q = 2.7, MORPH = 0.6, OUTRO = 3.4, DUR = ROUNDS.length * RT + OUTRO;
 
