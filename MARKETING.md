@@ -65,12 +65,12 @@ Buffer numbers lag up to about 24 hours; check metricsUpdatedAt.
    - Each experiment gets at least 3 posts, or 3 days, before anyone judges it.
    - Kill a format that sits in the bottom quarter on both views and average-watch % after 3 posts.
    - Scale a winner to at most 1 in 4 posts, so the feed never repeats.
-5. **Site asks** (owned by the site councils; the marketing council files them and follows up):
-   - one page per game that people can find by searching (holiday intent);
+5. **Site asks** (owned by the site councils; filed Dec 8 as pull request #11 in gamenightroom/gamenightroom, a new project in its docs/PROJECTS.md queue):
+   - one page per game that people can find by searching, plus a holiday party games page;
    - a one-tap "send to the group chat" at every game ending;
    - a Wordle-style Daily result people can paste.
 
-   File these as one growth plan pull request in gamenightroom/gamenightroom, following its AGENTS.md (docs only, labeled for council review), if no such pull request is open yet.
+   The marketing council doesn't open pull requests or change the site. Once those features are live, use them in videos and captions.
 
 ## Format library (renderer/, run from renderer/ after npm install)
 
@@ -128,8 +128,10 @@ Written by the council each review; seeded Dec 8.
   - A holiday-party angle for the Imposter and Opening Bid explainers' captions.
   - No-voice versions of The Last Slice / Couples Therapy if no voice pack arrives.
   - The Fri Dec 11 Daily tease (set #10) may go in a map slot.
-- **Instagram and YouTube:** taken over from the old map-card engine on Dec 8. Bring the same non-map variety there, with at most one map card in every 4–5 posts. Decide YouTube's cadence at the first council review.
-- **First council review:** Dec 9. It also files the site growth plan pull request.
+- **Instagram and YouTube:** the older scheduled task "GameNightRoom · queue Rarest Finds clips" still fills them nightly with map cards. Aman has been asked to turn it off so this council can run them.
+  - Until it's off (check list_triggers if you can; if you can't tell, assume it's on), don't create Instagram or YouTube posts. Only report their numbers.
+  - Once it's off, bring the same non-map variety there, with at most one map card in every 4–5 posts, and decide YouTube's cadence.
+- **First council review:** Dec 9.
 
 ## Decision log
 
