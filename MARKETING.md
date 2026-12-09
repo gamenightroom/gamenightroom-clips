@@ -128,11 +128,11 @@ Written by the council each review; seeded Dec 8.
   - A holiday-party angle for the Imposter and Opening Bid explainers' captions.
   - No-voice versions of The Last Slice / Couples Therapy if no voice pack arrives.
   - The Fri Dec 11 Daily tease (set #10) may go in a map slot.
-- **Instagram and YouTube:** the older scheduled task "GameNightRoom · queue Rarest Finds clips" still fills them nightly with map cards. Aman has been asked to turn it off so this council can run them.
-  - Until it's off (check list_triggers if you can; if you can't tell, assume it's on), don't create Instagram or YouTube posts. Only report their numbers.
-  - Once it's off, bring the same non-map variety there, with at most one map card in every 4–5 posts, and decide YouTube's cadence.
+- **Instagram and YouTube:** the council runs them from Dec 9. Aman deleted the old map-card task on Dec 8.
+  - Their queues still hold map cards that the old task scheduled. Keep at most one map video in every 4–5 posts per channel: move the extras to drafts and fill those slots with non-map videos.
+  - Decide YouTube's cadence at the first review (81 views on 15 Shorts so far).
 - **First council review:** Dec 9.
 
 ## Decision log
 
-- **Dec 8 (Aman):** council created; 4 TikToks a day, each a different format; map videos at most every 4th–5th post; hands off. Instagram/YouTube join this council once the old map-card task is turned off. Site asks filed as gamenightroom pull request #11.
+- **Dec 8 (Aman):** council created; 4 TikToks a day, each a different format; map videos at most every 4th–5th post; hands off. Aman deleted the old Instagram/YouTube map-card task; the council runs those channels too. Site asks filed as gamenightroom pull request #11.
