@@ -135,4 +135,4 @@ Written by the council each review; seeded Dec 8.
 
 ## Decision log
 
-- **Dec 8 (Aman):** council created; 4 TikToks a day, each a different format; map videos at most every 4th–5th post; hands off. Old Instagram/YouTube map engine folded into this council.
+- **Dec 8 (Aman):** council created; 4 TikToks a day, each a different format; map videos at most every 4th–5th post; hands off. Instagram/YouTube join this council once the old map-card task is turned off. Site asks filed as gamenightroom pull request #11.
