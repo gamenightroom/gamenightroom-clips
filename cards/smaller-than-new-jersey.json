@@ -1,0 +1,267 @@
+{
+ "id": "smaller-than-new-jersey",
+ "deck": "Size, time & people",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country",
+ "prompt": "Smaller than New Jersey",
+ "answers": [
+  {
+   "name": "Vatican City",
+   "map": "Vatican",
+   "tier": "c"
+  },
+  {
+   "name": "Monaco",
+   "map": "Monaco",
+   "tier": "c"
+  },
+  {
+   "name": "Singapore",
+   "map": "Singapore",
+   "tier": "c"
+  },
+  {
+   "name": "Luxembourg",
+   "map": "Luxembourg",
+   "tier": "c"
+  },
+  {
+   "name": "Malta",
+   "map": "Malta",
+   "tier": "c"
+  },
+  {
+   "name": "Liechtenstein",
+   "map": "Liechtenstein",
+   "tier": "u"
+  },
+  {
+   "name": "San Marino",
+   "map": "San Marino",
+   "tier": "u"
+  },
+  {
+   "name": "Andorra",
+   "map": "Andorra",
+   "tier": "u"
+  },
+  {
+   "name": "Bahamas",
+   "map": "Bahamas",
+   "tier": "u"
+  },
+  {
+   "name": "Jamaica",
+   "map": "Jamaica",
+   "tier": "u"
+  },
+  {
+   "name": "Lebanon",
+   "map": "Lebanon",
+   "tier": "u"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "u"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "r"
+  },
+  {
+   "name": "Bahrain",
+   "map": "Bahrain",
+   "tier": "r"
+  },
+  {
+   "name": "Kuwait",
+   "map": "Kuwait",
+   "tier": "r"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "r"
+  },
+  {
+   "name": "Maldives",
+   "map": "Maldives",
+   "tier": "r"
+  },
+  {
+   "name": "Slovenia",
+   "map": "Slovenia",
+   "tier": "r"
+  },
+  {
+   "name": "Palestine",
+   "map": "Palestine",
+   "tier": "r"
+  },
+  {
+   "name": "Trinidad and Tobago",
+   "map": "Trinidad and Tobago",
+   "tier": "r"
+  },
+  {
+   "name": "Mauritius",
+   "map": "Mauritius",
+   "tier": "r"
+  },
+  {
+   "name": "El Salvador",
+   "map": "El Salvador",
+   "tier": "r"
+  },
+  {
+   "name": "Barbados",
+   "map": "Barbados",
+   "tier": "e"
+  },
+  {
+   "name": "Brunei",
+   "map": "Brunei",
+   "tier": "e"
+  },
+  {
+   "name": "Kosovo",
+   "map": "Kosovo",
+   "tier": "e"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "e"
+  },
+  {
+   "name": "Seychelles",
+   "map": "Seychelles",
+   "tier": "e"
+  },
+  {
+   "name": "Saint Lucia",
+   "map": "Saint Lucia",
+   "tier": "e"
+  },
+  {
+   "name": "Cape Verde",
+   "map": "Cabo Verde",
+   "tier": "e"
+  },
+  {
+   "name": "Antigua and Barbuda",
+   "map": "Antigua and Barb.",
+   "tier": "e"
+  },
+  {
+   "name": "Gambia",
+   "map": "Gambia",
+   "tier": "e"
+  },
+  {
+   "name": "Fiji",
+   "map": "Fiji",
+   "tier": "e"
+  },
+  {
+   "name": "Comoros",
+   "map": "Comoros",
+   "tier": "e"
+  },
+  {
+   "name": "Grenada",
+   "map": "Grenada",
+   "tier": "e"
+  },
+  {
+   "name": "Eswatini",
+   "map": "eSwatini",
+   "tier": "l"
+  },
+  {
+   "name": "Saint Kitts and Nevis",
+   "map": "St. Kitts and Nevis",
+   "tier": "l"
+  },
+  {
+   "name": "Saint Vincent and the Grenadines",
+   "map": "St. Vin. and Gren.",
+   "tier": "l"
+  },
+  {
+   "name": "East Timor",
+   "map": "Timor-Leste",
+   "tier": "l"
+  },
+  {
+   "name": "Samoa",
+   "map": "Samoa",
+   "tier": "l"
+  },
+  {
+   "name": "São Tomé and Príncipe",
+   "map": "São Tomé and Principe",
+   "tier": "l"
+  },
+  {
+   "name": "Marshall Islands",
+   "map": "Marshall Is.",
+   "tier": "l"
+  },
+  {
+   "name": "Nauru",
+   "map": "Nauru",
+   "tier": "l"
+  },
+  {
+   "name": "Tonga",
+   "map": "Tonga",
+   "tier": "l"
+  },
+  {
+   "name": "Vanuatu",
+   "map": "Vanuatu",
+   "tier": "l"
+  },
+  {
+   "name": "Micronesia",
+   "map": "Micronesia",
+   "tier": "l"
+  },
+  {
+   "name": "Dominica",
+   "map": "Dominica",
+   "tier": "l"
+  },
+  {
+   "name": "Palau",
+   "map": "Palau",
+   "tier": "l"
+  },
+  {
+   "name": "Kiribati",
+   "map": "Kiribati",
+   "tier": "l"
+  }
+ ],
+ "count": 48,
+ "fact": "New Jersey covers about 8,700 square miles.",
+ "sub": "48 countries are smaller. Zoom in to find the tiniest.",
+ "source": "World Bank / CIA World Factbook (total area); US Census Bureau (New Jersey)",
+ "clip": {
+  "day": 11,
+  "slot": 2,
+  "hook": "Name a country smaller than New Jersey",
+  "pick": "eSwatini",
+  "path": [
+   {
+    "t": 0,
+    "lon": 31.5,
+    "lat": -26.5
+   }
+  ],
+  "fact": "New Jersey covers about 8,700 square miles."
+ }
+}

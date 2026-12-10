@@ -1,0 +1,328 @@
+{
+ "id": "wild-flamingos",
+ "deck": "Animals",
+ "level": 2,
+ "eyebrow": "Drop a pin in any country with",
+ "prompt": "Wild flamingos",
+ "answers": [
+  {
+   "name": "Bahamas",
+   "map": "Bahamas",
+   "tier": "c"
+  },
+  {
+   "name": "Mexico",
+   "map": "Mexico",
+   "tier": "c"
+  },
+  {
+   "name": "Kenya",
+   "map": "Kenya",
+   "tier": "c"
+  },
+  {
+   "name": "Chile",
+   "map": "Chile",
+   "tier": "c"
+  },
+  {
+   "name": "Bolivia",
+   "map": "Bolivia",
+   "tier": "c"
+  },
+  {
+   "name": "Spain",
+   "map": "Spain",
+   "tier": "c"
+  },
+  {
+   "name": "France",
+   "map": "France",
+   "tier": "u"
+  },
+  {
+   "name": "Cuba",
+   "map": "Cuba",
+   "tier": "u"
+  },
+  {
+   "name": "Peru",
+   "map": "Peru",
+   "tier": "u"
+  },
+  {
+   "name": "USA",
+   "map": "United States of America",
+   "tier": "u"
+  },
+  {
+   "name": "Tanzania",
+   "map": "Tanzania",
+   "tier": "u"
+  },
+  {
+   "name": "India",
+   "map": "India",
+   "tier": "u"
+  },
+  {
+   "name": "Brazil",
+   "map": "Brazil",
+   "tier": "u"
+  },
+  {
+   "name": "Italy",
+   "map": "Italy",
+   "tier": "u"
+  },
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "u"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "r"
+  },
+  {
+   "name": "Pakistan",
+   "map": "Pakistan",
+   "tier": "r"
+  },
+  {
+   "name": "Argentina",
+   "map": "Argentina",
+   "tier": "r"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "r"
+  },
+  {
+   "name": "South Africa",
+   "map": "South Africa",
+   "tier": "r"
+  },
+  {
+   "name": "Iran",
+   "map": "Iran",
+   "tier": "r"
+  },
+  {
+   "name": "Colombia",
+   "map": "Colombia",
+   "tier": "r"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "r"
+  },
+  {
+   "name": "United Arab Emirates",
+   "map": "United Arab Emirates",
+   "tier": "r"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "r"
+  },
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "r"
+  },
+  {
+   "name": "Kazakhstan",
+   "map": "Kazakhstan",
+   "tier": "r"
+  },
+  {
+   "name": "Ethiopia",
+   "map": "Ethiopia",
+   "tier": "e"
+  },
+  {
+   "name": "Portugal",
+   "map": "Portugal",
+   "tier": "e"
+  },
+  {
+   "name": "Morocco",
+   "map": "Morocco",
+   "tier": "e"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "e"
+  },
+  {
+   "name": "Ecuador",
+   "map": "Ecuador",
+   "tier": "e"
+  },
+  {
+   "name": "Venezuela",
+   "map": "Venezuela",
+   "tier": "e"
+  },
+  {
+   "name": "Sri Lanka",
+   "map": "Sri Lanka",
+   "tier": "e"
+  },
+  {
+   "name": "Dominican Republic",
+   "map": "Dominican Rep.",
+   "tier": "e"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "e"
+  },
+  {
+   "name": "Uganda",
+   "map": "Uganda",
+   "tier": "e"
+  },
+  {
+   "name": "Kuwait",
+   "map": "Kuwait",
+   "tier": "e"
+  },
+  {
+   "name": "Oman",
+   "map": "Oman",
+   "tier": "e"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "e"
+  },
+  {
+   "name": "Uruguay",
+   "map": "Uruguay",
+   "tier": "e"
+  },
+  {
+   "name": "Senegal",
+   "map": "Senegal",
+   "tier": "l"
+  },
+  {
+   "name": "Turkmenistan",
+   "map": "Turkmenistan",
+   "tier": "l"
+  },
+  {
+   "name": "Paraguay",
+   "map": "Paraguay",
+   "tier": "l"
+  },
+  {
+   "name": "Mozambique",
+   "map": "Mozambique",
+   "tier": "l"
+  },
+  {
+   "name": "Haiti",
+   "map": "Haiti",
+   "tier": "l"
+  },
+  {
+   "name": "Madagascar",
+   "map": "Madagascar",
+   "tier": "l"
+  },
+  {
+   "name": "Bahrain",
+   "map": "Bahrain",
+   "tier": "l"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "l"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "l"
+  },
+  {
+   "name": "Botswana",
+   "map": "Botswana",
+   "tier": "l"
+  },
+  {
+   "name": "Namibia",
+   "map": "Namibia",
+   "tier": "l"
+  },
+  {
+   "name": "Mauritania",
+   "map": "Mauritania",
+   "tier": "l"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "l"
+  },
+  {
+   "name": "Djibouti",
+   "map": "Djibouti",
+   "tier": "l"
+  },
+  {
+   "name": "Eritrea",
+   "map": "Eritrea",
+   "tier": "l"
+  },
+  {
+   "name": "Netherlands",
+   "map": "Netherlands",
+   "tier": "l"
+  },
+  {
+   "name": "Turks and Caicos Islands",
+   "map": "Turks and Caicos Is.",
+   "tier": "l"
+  },
+  {
+   "name": "British Virgin Islands",
+   "map": "British Virgin Is.",
+   "tier": "l"
+  }
+ ],
+ "count": 60,
+ "fact": "Flamingos get their pink color from the food they eat.",
+ "sub": "Their chicks are born gray.",
+ "source": "IUCN Red List range maps (all six flamingo species); BirdLife International",
+ "note": "Places where wild flamingos live or regularly gather. Overseas islands count for their country.",
+ "clip": {
+  "day": 10,
+  "slot": 2,
+  "hook": "Name a country with wild flamingos",
+  "pick": "Madagascar",
+  "path": [
+   {
+    "t": 0,
+    "lon": 46.9,
+    "lat": -19.0
+   }
+  ],
+  "fact": "Flamingos get their pink color from the food they eat."
+ }
+}

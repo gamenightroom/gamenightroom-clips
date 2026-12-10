@@ -1,0 +1,203 @@
+{
+ "id": "ottoman-empire",
+ "deck": "History & government",
+ "level": 3,
+ "eyebrow": "Drop a pin in any country that",
+ "prompt": "Was part of the Ottoman Empire",
+ "answers": [
+  {
+   "name": "Turkey",
+   "map": "Turkey",
+   "tier": "c"
+  },
+  {
+   "name": "Greece",
+   "map": "Greece",
+   "tier": "c"
+  },
+  {
+   "name": "Egypt",
+   "map": "Egypt",
+   "tier": "c"
+  },
+  {
+   "name": "Bulgaria",
+   "map": "Bulgaria",
+   "tier": "c"
+  },
+  {
+   "name": "Iraq",
+   "map": "Iraq",
+   "tier": "u"
+  },
+  {
+   "name": "Syria",
+   "map": "Syria",
+   "tier": "u"
+  },
+  {
+   "name": "Saudi Arabia",
+   "map": "Saudi Arabia",
+   "tier": "u"
+  },
+  {
+   "name": "Hungary",
+   "map": "Hungary",
+   "tier": "u"
+  },
+  {
+   "name": "Israel",
+   "map": "Israel",
+   "tier": "u"
+  },
+  {
+   "name": "Romania",
+   "map": "Romania",
+   "tier": "r"
+  },
+  {
+   "name": "Algeria",
+   "map": "Algeria",
+   "tier": "r"
+  },
+  {
+   "name": "Ukraine",
+   "map": "Ukraine",
+   "tier": "r"
+  },
+  {
+   "name": "Qatar",
+   "map": "Qatar",
+   "tier": "r"
+  },
+  {
+   "name": "Sudan",
+   "map": "Sudan",
+   "tier": "r"
+  },
+  {
+   "name": "Slovakia",
+   "map": "Slovakia",
+   "tier": "r"
+  },
+  {
+   "name": "Kuwait",
+   "map": "Kuwait",
+   "tier": "r"
+  },
+  {
+   "name": "Serbia",
+   "map": "Serbia",
+   "tier": "e"
+  },
+  {
+   "name": "Azerbaijan",
+   "map": "Azerbaijan",
+   "tier": "e"
+  },
+  {
+   "name": "Croatia",
+   "map": "Croatia",
+   "tier": "e"
+  },
+  {
+   "name": "Jordan",
+   "map": "Jordan",
+   "tier": "e"
+  },
+  {
+   "name": "Tunisia",
+   "map": "Tunisia",
+   "tier": "e"
+  },
+  {
+   "name": "Libya",
+   "map": "Libya",
+   "tier": "e"
+  },
+  {
+   "name": "Yemen",
+   "map": "Yemen",
+   "tier": "e"
+  },
+  {
+   "name": "Georgia",
+   "map": "Georgia",
+   "tier": "e"
+  },
+  {
+   "name": "Lebanon",
+   "map": "Lebanon",
+   "tier": "e"
+  },
+  {
+   "name": "Bosnia and Herzegovina",
+   "map": "Bosnia and Herz.",
+   "tier": "l"
+  },
+  {
+   "name": "Armenia",
+   "map": "Armenia",
+   "tier": "l"
+  },
+  {
+   "name": "Cyprus",
+   "map": "Cyprus",
+   "tier": "l"
+  },
+  {
+   "name": "Albania",
+   "map": "Albania",
+   "tier": "l"
+  },
+  {
+   "name": "Palestine",
+   "map": "Palestine",
+   "tier": "l"
+  },
+  {
+   "name": "Moldova",
+   "map": "Moldova",
+   "tier": "l"
+  },
+  {
+   "name": "North Macedonia",
+   "map": "Macedonia",
+   "tier": "l"
+  },
+  {
+   "name": "Kosovo",
+   "map": "Kosovo",
+   "tier": "l"
+  },
+  {
+   "name": "Montenegro",
+   "map": "Montenegro",
+   "tier": "l"
+  },
+  {
+   "name": "Eritrea",
+   "map": "Eritrea",
+   "tier": "l"
+  }
+ ],
+ "count": 35,
+ "fact": "The empire lasted more than 600 years, from about 1299 to 1922.",
+ "sub": "At its peak it reached into three continents.",
+ "source": "Encyclopaedia Britannica (Ottoman Empire)",
+ "note": "Any part of the country ruled by the Ottomans at any time.",
+ "clip": {
+  "day": 12,
+  "slot": 4,
+  "hook": "Name a country the Ottoman Empire once ruled",
+  "pick": "Albania",
+  "path": [
+   {
+    "t": 0,
+    "lon": 20.0,
+    "lat": 41.1
+   }
+  ],
+  "fact": "The empire lasted more than 600 years, from about 1299 to 1922."
+ }
+}
