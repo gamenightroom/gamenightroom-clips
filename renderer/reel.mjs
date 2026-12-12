@@ -28,7 +28,7 @@ const opt = (k) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : un
 const out = argv[0], V = opt('--v'), stillsArg = opt('--stills'), voiceDir = opt('--voice');
 // --jingle: cuts land on the music's bar grid, words pop on 8th notes, the phone pulses on the beat (Aman, Dec 11: 'like a jingle')
 const JINGLE = argv.includes('--jingle'), JBPM = 128, JBEAT = 60 / JBPM, JBAR = 4 * JBEAT;
-const JKEY = { ottoman: 4, xmas5: 0, imposter: 2, mafia: -3, chat: 5, bid: -2, pin: 3, flamingos: 1, jersey: -1 };
+const JKEY = { glaciers: 2, quake: -2, nato: 1, bears: 3, ottoman: 4, xmas5: 0, imposter: 2, mafia: -3, chat: 5, bid: -2, pin: 3, flamingos: 1, jersey: -1 };
 
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const lerp = (a, b, k) => a + (b - a) * k;
@@ -391,7 +391,7 @@ function dailyPin(c, t, p) {
   c.fillStyle = NAVY; c.strokeStyle = '#FFF'; c.lineWidth = 2.4; c.beginPath(); c.arc(0, -6, 6, 0, 7); c.fill(); c.stroke(); c.fillStyle = '#FFF'; c.beginPath(); c.arc(0, -6, 2, 0, 7); c.fill();
   c.restore();
   const a = clamp((t - p.t - 0.3) / 0.25); if (a <= 0) return;
-  c.globalAlpha = a; c.font = '10px Fig900'; const label = p.name.toUpperCase(); const tw = c.measureText(label).width + 20;
+  c.globalAlpha = a; c.font = '10px Fig900'; const label = (p.lab || p.name).toUpperCase(); const tw = c.measureText(label).width + 20;
   const tx = p.side < 0 ? x - 10 - tw : x + 10, ty = gy - 18 + (p.dy || 0);
   c.fillStyle = LAND; rr(c, tx, ty, tw, 22, 11); c.fill(); c.strokeStyle = NAVY; c.lineWidth = 1.2; rr(c, tx, ty, tw, 22, 11); c.stroke();
   c.fillStyle = NAVY; c.textAlign = 'center'; c.fillText(label, tx + tw / 2, ty + 15); c.globalAlpha = 1;
@@ -497,6 +497,30 @@ const VIDEOS = {
     commons: [['Turkey', [35, 39], 1], ['Greece', [22, 39.3], -1], ['Egypt', [30, 26.8], -1]],
     sayCommon: 'Turkey, Greece, Egypt. That’s what *everyone* says',
   }),
+  glaciers: () => dailyVideo({
+    label: 'RAREST FINDS #13 · DEC 14', eyebrow: 'Drop a pin in any country with', prompt: 'Glaciers', legendary: 13,
+    hook: 'Name a country with *glaciers*',
+    commons: [['Canada', [-100, 58], -1], ['Iceland', [-18.5, 64.9], -1], ['Switzerland', [8.2, 46.8], 1]],
+    sayCommon: 'Canada, Iceland, Switzerland. That’s what *everyone* says',
+  }),
+  quake: () => dailyVideo({
+    label: 'RAREST FINDS #14 · DEC 15', eyebrow: 'Drop a pin in any country that has', prompt: 'Had a 7.0+ earthquake since 2000', legendary: 11,
+    hook: 'Name a country that’s had a *7.0 earthquake* since 2000',
+    commons: [['Japan', [138, 36.5], -1], ['Indonesia', [117, -2], -1], ['Chile', [-71, -30], 1]],
+    sayCommon: 'Japan, Indonesia, Chile. That’s what *everyone* says',
+  }),
+  nato: () => dailyVideo({
+    label: 'RAREST FINDS #15 · DEC 16', eyebrow: 'Drop a pin in any country that is', prompt: 'In NATO', legendary: 10,
+    hook: 'Name a country *in NATO*',
+    commons: [['United States of America', [-98, 39], -1, 0, 'USA'], ['United Kingdom', [-2, 54], -1, 0, 'UK'], ['France', [2.5, 46.5], 1]],
+    sayCommon: 'The US, the UK, France. That’s what *everyone* says',
+  }),
+  bears: () => dailyVideo({
+    label: 'RAREST FINDS #16 · DEC 17', eyebrow: 'Drop a pin in any country with', prompt: 'Wild bears', legendary: 19,
+    hook: 'Name a country with *wild bears*',
+    commons: [['United States of America', [-98, 39], -1, 0, 'USA'], ['Canada', [-100, 58], 1], ['Russia', [95, 62], -1]],
+    sayCommon: 'The US, Canada, Russia. That’s what *everyone* says',
+  }),
   jersey: () => dailyVideo({
     label: 'RAREST FINDS #11 · DEC 12', eyebrow: 'Drop a pin in any country', prompt: 'Smaller than New Jersey', legendary: 14,
     hook: 'Name a country *smaller than New Jersey*',
@@ -558,7 +582,7 @@ const DUR = tt;
 const END_T = allBeats[allBeats.length - 1].t0;
 if (vid.daily) { // pins and the lock follow the beats
   const d = vid.daily; const b1 = allBeats[1].t0, b2 = allBeats[2].t0, b3 = allBeats[3].t0;
-  d.pins = vid.commons.map(([name, ll, side, dy], i) => ({ name, ll, side, dy, t: b1 + 0.2 + i * (allBeats[1].speak / 3.2), f: byName.get(name) || null }));
+  d.pins = vid.commons.map(([name, ll, side, dy, lab], i) => ({ name, lab, ll, side, dy, t: b1 + 0.2 + i * (allBeats[1].speak / 3.2), f: byName.get(name) || null }));
   d.hl = (t, i) => (t >= b2 && t < b3 ? (i === 0 ? 1 : 0) : t >= b3 ? (i === 4 ? 1 : 0) : null);
   d.lock = b3 + 0.3;
 }
