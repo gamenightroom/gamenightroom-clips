@@ -380,6 +380,132 @@ def soft_effects(events):
     return ducks
 
 
+
+# ------------------------------------------------------------------ the Christmas jingle (Aman, Dec 11: "like a jingle so it's like a song almost")
+# An original bouncy holiday tune: sleigh bells, glockenspiel melody, celesta, oom-pah bass and piano stabs, kick and claps.
+# Written here, not a carol, so it is safe to post anywhere. The video's cuts sit on this bar grid.
+def sleigh(accent=1.0):
+    """One shake of a strap of small bells: a few jittered strikes of inharmonic metal partials plus a hiss."""
+    d = 0.22
+    t = tt(d)
+    y = np.zeros(len(t))
+    for k in range(5):
+        o = int((k * 0.004 + rng.random() * 0.006) * SR)
+        f0 = 2600 + rng.random() * 900
+        part = sum(a * np.sin(2 * np.pi * f0 * m * t + rng.random() * 6.28) for m, a in ((1, 1), (1.52, 0.7), (2.1, 0.5), (2.9, 0.35)))
+        part *= np.exp(-t / (0.045 + 0.03 * rng.random()))
+        y[o:] += part[: len(y) - o]
+    y += filt(noise(d), "high", 6500) * np.exp(-t / 0.03) * 1.2
+    return filt(y, "high", 2200) * accent / 5
+
+
+def glock(f, d=0.9):
+    t = tt(d)
+    y = np.sin(2 * np.pi * f * t) * np.exp(-t / 0.42) + 0.32 * np.sin(2 * np.pi * f * 2.76 * t) * np.exp(-t / 0.12) + 0.12 * np.sin(2 * np.pi * f * 5.4 * t) * np.exp(-t / 0.05)
+    return y * np.minimum(1, t / 0.0015)
+
+
+def celesta(f, d=0.7):
+    t = tt(d)
+    y = np.sin(2 * np.pi * f * t) + 0.3 * np.sin(2 * np.pi * 2 * f * t) * np.exp(-t / 0.15) + 0.15 * np.sin(2 * np.pi * 4 * f * t) * np.exp(-t / 0.06)
+    return y * np.exp(-t / 0.35) * np.minimum(1, t / 0.002)
+
+
+def stab(ms, d=0.22):
+    """A short bright piano-ish chord on the off-beat."""
+    t = tt(d)
+    y = np.zeros(len(t))
+    for m in ms:
+        f = mf(m)
+        y += (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * 2 * f * t) + 0.25 * np.sin(2 * np.pi * 3 * f * t)) * np.exp(-t / 0.09)
+    return filt(y * np.minimum(1, t / 0.003) * np.clip((d - t) / 0.04, 0, 1), "low", 5000) / len(ms)
+
+
+def pluck_bass(f, d=0.4):
+    t = tt(d)
+    y = np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * 2 * f * t) + 0.2 * np.sin(2 * np.pi * 3 * f * t)
+    y *= np.exp(-t / 0.22) * np.minimum(1, t / 0.004) * np.clip((d - t) / 0.05, 0, 1)
+    return filt(np.tanh(1.3 * y), "low", 900)
+
+
+# C major, one bar per entry: (bass root, chord); bar 7 splits Dm | G
+J_PROG = [(48, [60, 64, 67]), (45, [57, 60, 64]), (41, [57, 60, 65]), (43, [55, 59, 62]),
+          (48, [60, 64, 67]), (45, [57, 60, 64]), (50, [57, 62, 65], 43, [55, 59, 62]), (48, [60, 64, 67])]
+# melody, 8th-note grid: (start, length in 8ths, midi)
+J_MEL = [
+    [(0, 1, 76), (1, 1, 79), (2, 2, 81), (4, 1, 79), (5, 1, 76), (6, 2, 72)],
+    [(0, 1, 72), (1, 1, 76), (2, 2, 79), (4, 3, 76), (7, 1, 74)],
+    [(0, 1, 77), (1, 1, 81), (2, 2, 84), (4, 1, 81), (5, 1, 77), (6, 2, 74)],
+    [(0, 2, 79), (2, 1, 77), (3, 1, 74), (4, 4, 71)],
+    [(0, 1, 76), (1, 1, 79), (2, 2, 81), (4, 1, 84), (5, 1, 81), (6, 2, 79)],
+    [(0, 1, 81), (1, 1, 79), (2, 2, 76), (4, 2, 72), (6, 2, 76)],
+    [(0, 2, 77), (2, 2, 74), (4, 2, 79), (6, 2, 83)],
+    [(0, 6, 84), (6, 1, 79), (7, 1, 83)],
+]
+
+
+def jingle_bed(bpm, key, end_t, cuts):
+    beat = 60 / bpm
+    bar_d = 4 * beat
+    e8 = beat / 2
+    n_bars = int(np.ceil(end_t / bar_d))
+    for bar in range(n_bars):
+        t0 = bar * bar_d
+        pr = J_PROG[bar % 8]
+        halves = [(pr[0], pr[1])] * 2 if len(pr) == 2 else [(pr[0], pr[1]), (pr[2], pr[3])]
+        # quiet first bar so the hook lands: bells and glock only, the band comes in on bar 2
+        band = bar > 0
+        for b in range(4):
+            tb = t0 + b * beat
+            if tb >= end_t - 0.02:
+                break
+            root, ch = halves[b // 2]
+            ch = [m + key for m in ch]
+            root += key
+            if band:
+                add(music, tb, pluck_bass(mf(root - 12 + (0 if b % 2 == 0 else 7)), 0.42), 0.5)
+                add(music, tb + e8, stab([m + 12 for m in ch], 0.2), 0.16, pan=0.2, send=0.2)
+                if b % 2 == 0:
+                    add(music, tb, kick(), 0.42)
+                else:
+                    add(music, tb, clap(), 0.3, pan=-0.05, send=0.25)
+            for h in range(2):  # sleigh bells on every 8th, accented on the beat
+                add(music, tb + h * e8 + 0.004 * rng.random(), sleigh(1.0 if h == 0 else 0.55), 0.55, pan=0.35, send=0.2)
+        for st, ln, m in J_MEL[bar % 8]:
+            tm = t0 + st * e8
+            if tm >= end_t - 0.02:
+                continue
+            add(music, tm, glock(mf(m + key), 0.9), 0.24 if band else 0.3, pan=-0.15, send=0.45)
+            if band:
+                add(music, tm, celesta(mf(m + key - 12), 0.6), 0.08, pan=0.1, send=0.3)
+        if band:
+            add(music, t0, pad([mf(m + key) for m in J_PROG[bar % 8][1]], bar_d + 0.3), 0.05, send=0.5)
+    # a small fill into every cut: two glock notes on the last 8ths before it, and a sleigh-bell swell
+    for c in cuts[1:]:
+        if c <= 0.3 or c >= end_t - 0.05:
+            continue
+        add(music, c - 0.3, filt(sweep_noise(0.32, 3000, 9000, 0.3, lambda p: p ** 2), "high", 2500), 0.06, pan=0.3)
+        add(music, c, glock(mf(91 + key), 0.8), 0.1, send=0.5)
+    # the button: a full chord hit on the end card's downbeat, ringing out
+    I = [m + key for m in [60, 64, 67, 72]]
+    add(music, end_t, brass([mf(m) for m in I], 1.6), 0.35, send=0.35)
+    add(music, end_t, kick(), 0.6)
+    add(music, end_t, crash(2.6), 0.22, send=0.3)
+    add(music, end_t, pluck_bass(mf(36 + key), 1.2), 0.6)
+    for k, m in enumerate([72, 76, 79, 84, 88]):
+        add(music, end_t + k * 0.06, glock(mf(m + key), 2.0), 0.18, pan=-0.4 + 0.2 * k, send=0.6)
+    for k in range(10):  # bells shaking down after the hit
+        add(music, end_t + 0.5 + k * 0.12, sleigh(0.9 - k * 0.08), 0.5, pan=0.35, send=0.3)
+    # a soft tail chord under the end card so it isn't silent
+    add(music, end_t + 0.1, pad([mf(m) for m in I[:3]], DUR - end_t), 0.06, send=0.6)
+
+
+if ev.get("v") == 7:
+    jingle_bed(float(ev["bpm"]), int(ev.get("key", 0)), float(ev["endT"]), ev.get("cuts", []))
+    evs = [e for e in ev["events"] if e["k"] not in ("whoosh", "ding")]  # the jingle's own button replaces them
+    write_mix(tuple(soft_effects(evs)), 0.0)
+    sys.exit(0)
+
 if ev.get("v") == 5:  # style Q, the Daily
     cd0, rv = T["cd0"], T["rev"]
     lofi_bed([(cd0, rv)])
