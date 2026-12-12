@@ -709,7 +709,7 @@ if (stillsArg) {
     const args = ['-y', '-loglevel', 'error', '-i', wav]; vfiles.forEach(([f]) => args.push('-i', f));
     const delays = vfiles.map(([, t0], j) => `[${j + 1}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${Math.round(t0 * 1000)}|${Math.round(t0 * 1000)}[v${j}]`).join(';');
     const vm = `${vfiles.map((_, j) => `[v${j}]`).join('')}amix=inputs=${vfiles.length}:normalize=0,volume=1.0[vo]`;
-    const fc = `${delays};${vm};[vo]asplit=2[vo1][vo2];[0:a]aresample=44100[mu];[mu][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];[duck][vo2]amix=inputs=2:normalize=0[mix]`;
+    const fc = `${delays};${vm};[vo]apad,asplit=2[vo1][vo2];[0:a]aresample=44100[mu];[mu][vo1]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=350[duck];[duck][vo2]amix=inputs=2:normalize=0[mix]`;
     const vw = b + '.voice.wav';
     const r = spawnSync('ffmpeg', [...args, '-filter_complex', fc, '-map', '[mix]', '-t', String(DUR), vw], { stdio: 'inherit' });
     if (r.status !== 0) { console.error('voice mix failed'); process.exit(1); }
