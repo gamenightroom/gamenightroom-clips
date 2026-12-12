@@ -2,6 +2,8 @@
 
 Aman handed all of social media to this council on Dec 8, 2026 (7:14 PM): "you're basically gonna be my autonomous marketing guru". He wants to be completely hands off. The council makes every decision, makes the videos and runs Buffer.
 
+**Since Dec 12:** the scheduled task "GameNightRoom (Social)" runs this playbook every day at 5:59 PM PT, and it is the only thing that schedules posts (Claude Duet stopped). It keeps a Scoreboard and an Experiment ledger in this file. Site changes are asked for as issues labeled `growth` in gamenightroom/gamenightroom, which the site engine picks up.
+
 ## The goal
 
 **Real users on gamenightroom.com: people who land on the site and play.** Views only matter when they turn into visits. On Dec 2–8, about 10,500 views brought roughly one regular player. Fixing that conversion is the job.
@@ -11,14 +13,15 @@ Aman handed all of social media to this council on Dec 8, 2026 (7:14 PM): "you'r
 Don't ask him anything else, and don't wait on him.
 - Logins, 2FA and connector permissions.
 - The TikTok "Disclose commercial content → Your brand" toggle, which Buffer can't set.
-- Relaying a Runway voice pack through ChatGPT. Prefer formats the council can finish alone.
 - Spending money: vidIQ credits, paid creators, ads.
-- Hiding or archiving posts by hand.
+- Hiding or archiving posts, if he wants to. Nothing waits on it.
+
+Runway voices relayed through ChatGPT were dropped on Dec 12. Use vidIQ voiceover when credits allow; otherwise use captions.
 
 ## Hard rules (from Aman, all still in force)
 
 - **Variety.** Every TikTok day has 4 different formats. Map videos count as one family: Daily teases, fail of the day, obvious answers lose, the 5-second clock, shape quiz, which is bigger. At most one map video in every 4–5 posts on each channel (Aman, Dec 8, repeated after more map cards went out). Never two look-alike videos in a row. No either/or formats ("A or B?"), because none of our games play that way (Dec 7).
-- **Never delete a post.** Move it to drafts. Aman hides or archives by hand.
+- **Never delete a post.** Move it to drafts.
 - **Links.** No URLs in TikTok captions: say "link in bio". Bio links stay plain gamenightroom.com, never ?ref= (Dec 7).
 - **Faceless.** Aman never appears on camera. Never show his name. Nothing may hint that the site is AI-made, and never name the hosting provider.
 - **Looks world-class, not AI-made.**
@@ -29,7 +32,7 @@ Don't ask him anything else, and don't wait on him.
 - **AI label.** Set isAiGenerated true on clips with synthetic voices or AI-generated video.
 - **Audience.** A mixed US game night, ages 14–35. Edgier is fine when it fits that crowd. Nothing hateful. No fake quotes from real people. No copyrighted characters, logos used as characters, or music.
 - **Trivia ads.** No Pin Drop gameplay in trivia ads. Trivia ads follow how the real game plays. Paint Chip: "Which is the real color of X?" with four shades A–D to pick from.
-- **Never touch the site.** No code, production data, /admin, the dashboard, secrets or hosting. Site changes go to the site councils as a council-review pull request in gamenightroom/gamenightroom, following its AGENTS.md.
+- **Never touch the site.** No code, production data, /admin, the dashboard, secrets or hosting. Site changes are asked for as an issue labeled `growth` in gamenightroom/gamenightroom: what to build and why. The site engine builds them.
 
 ## Channels and limits
 
@@ -79,7 +82,7 @@ Buffer numbers lag up to about 24 hours; check metricsUpdatedAt.
 - **Daily tease:** render.mjs <card> <out> --style Q --no-intro --tease, using the card from that day's Daily. Spoiler rule: Rarest Finds #n plays on Dec (n+1). Never tease a future day. Map family.
 - **Fail of the day:** formats.mjs posts/x-fail-<id>.json <out> --style F. Map family.
 - **Explainers:** imposter-explainer.mjs, ob-explainer.mjs, micdrop-explainer.mjs. Social Gamebox format: real screens in a phone. They need captures from the local site (renderer/capture/*.py against gamenightroom/gamenightroom run locally). New games' explainers need new captures.
-- **Skits:** dna.mjs, pizza.mjs (The Last Slice, High Noon), therapy.mjs (Couples Therapy, Top Five), family.mjs, built on skitkit.mjs, dining.mjs and skit_audio.py. Real voices come from Runway via ChatGPT, which needs Aman. Without them, skits use babble and captions.
+- **Skits:** dna.mjs, pizza.mjs (The Last Slice, High Noon), therapy.mjs (Couples Therapy, Top Five), family.mjs, built on skitkit.mjs, dining.mjs and skit_audio.py. Voices come from vidIQ voiceover when credits allow. Without them, skits use babble and captions.
 - **Number guess, shape quiz, which is bigger:** paused or map family; see the rules above.
 - **Any new format:** build it in this repo. Draw a few full-size stills at the busiest moments and look at them before any full render.
 
